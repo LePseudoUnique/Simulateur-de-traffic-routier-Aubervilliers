@@ -1,0 +1,4 @@
+const L=require('./lib'),fs=require('fs'),K=Object.keys(require('./contextes.json')),R=fs.existsSync('valB.json')?[require('./valA.json'),require('./valB.json')]:[require('./valA.json')];
+const s=(R_,a,b)=>['q','int','vcom'].map(m=>{const x=[].concat(...R_.map(r=>Object.values(r).map(o=>o[a][m]-o[b][m]))),z=L.st(x);return m+' '+(z[0].toFixed(1)+' ± '+(z[1]/Math.sqrt(x.length)).toFixed(1)).padEnd(13)}).join(' ');
+for(const c of K)for(const p of c==='sans'?['actuel','garde']:['actuel','garde','recalcul_'+c]){console.log((c+' '+p+' - rien').padEnd(34),s(R,c+'/'+p,c+'/rien'));if(p.startsWith('rec'))console.log('   recalcul - garde'.padEnd(34),s(R,c+'/'+p,c+'/garde'))}
+console.log('--- recalcul - publié (actuel)');for(const c of K)if(c!=='sans')console.log(c.padEnd(12),s(R,c+'/recalcul_'+c,c+'/actuel'));

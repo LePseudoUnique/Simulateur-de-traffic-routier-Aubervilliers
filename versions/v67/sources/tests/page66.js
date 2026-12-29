@@ -1,0 +1,16 @@
+// parcours de la v66 : les deux plans, comparaison, contrôle des filtres. node page66.js <page.html> <dossier images> <ordi|tel> [donnees_plan2.json moteur.js]
+const fs=require('fs'),{chromium,devices}=require('playwright');(async()=>{const[,,F,O,Q,DE,EN]=process.argv,b=await chromium.launch(),x=await b.newContext(Q==='tel'?{...devices['iPhone 13']}:{viewport:{width:1440,height:900}}),p=await x.newPage();
+p.on('pageerror',e=>console.log(Q,'ERREUR',e.message));p.on('console',m=>m.type()==='error'&&console.log(Q,'console',m.text()));
+const wt=async()=>{await p.waitForTimeout(150);await p.waitForFunction(()=>window.__bundle&&!document.body.classList.contains('busy'),null,{timeout:200000})},s=n=>p.screenshot({path:`${O}/${Q}_${n}.png`}),menu=async(m,k)=>{await p.click(`[data-m=${m}]`);await p.click(`[data-k="${k}"]`);await wt()},txt=async i=>(await p.locator(i).innerText()).replace(/\s*\n\s*/g,' | ');
+const flux=()=>p.evaluate(()=>[...window.__bundle.ev.segFlow]);
+await p.goto('file://'+require('path').resolve(F));await wt();console.log(Q,'défaut',await txt('#ask'));const d0=await flux();
+await p.click('[data-m=sc]');await s('0_menu');await p.keyboard.press('Escape');
+const R={};for(const k of[2,4,3,5,1]){await menu('sc','sc:'+k);R[k]=await flux();console.log(Q,k,await txt('#ask'),'\n   ',await txt('#say'),'\n   ',await txt('#res'));if(k===2||k===4)await s('1_cas'+k);if(k===4){await p.click('[data-l=amen]');await p.waitForTimeout(200);await s('2_carte');console.log('   panneaux filtre',await p.locator('.leaflet-marker-icon').count());await p.click('[data-l=delta]')}}
+await menu('sc','sc:2');console.log(Q,'retour au plan complet identique',JSON.stringify(await flux())===JSON.stringify(d0));
+if(DE)for(const[c,sc]of[[4,2],[5,3]]){const d=JSON.parse(fs.readFileSync(DE)),e=new Function(fs.readFileSync(EN,'utf8')+';return createTrafficEngine')()(d.sim,d.cat.length).simulate(sc,'peak',[],false,false,false,'symetrique',undefined).ev.segFlow;console.log(Q,'cas',c,'écart maxi page / calcul séparé',Math.max(...e.map((v,i)=>Math.abs(v-R[c][i]))))}
+await menu('sc','sc:4');await menu('prd','prd:offpeak');console.log(Q,'heure creuse',await txt('#say'),await txt('#res'));await menu('prd','prd:peak');
+await p.click('#b_det');await p.waitForTimeout(200);console.log((await p.locator('#pane').innerText()).slice(0,1300));await s('3_detail');await p.click('[data-t=cmp]');await p.waitForTimeout(200);await s('4_comparer');console.log((await p.locator('#pane').innerText()).slice(0,3500));await p.click('#dlgx');
+const rue=async q=>{await p.click('[data-m=ru]');await p.fill('#find',q);await p.click('.hit >> nth=0');await p.waitForTimeout(300)};
+for(const[q,a]of[['trevet','reopen'],['paul bert','ferme']]){await rue(q);await p.click(`[data-a=${a}]`);await wt();console.log(Q,'équilibré',q,a,'|',await p.locator('#al').innerText().catch(()=>'')) ;await p.click('[data-m=ru]');await p.click('[data-k=clr]');await wt()}
+await p.click('[data-m=pj]');await p.click('[data-k=rep]');await wt();await p.keyboard.press('Escape');console.log(Q,'équilibré + République',await txt('#say'),await txt('#res'));
+console.log(Q,'débordement',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth));await b.close()})()

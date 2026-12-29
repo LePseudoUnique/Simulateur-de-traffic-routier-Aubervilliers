@@ -1,0 +1,1587 @@
+  function createTrafficEngine(simNet, catalogLen) {
+    var nodes = simNet.nodes;
+    var names = simNet.names;
+    var rawEdges = simNet.edges;
+    var od = simNet.od;
+    var P = simNet.params;
+
+    var N = nodes.length;
+    var M = rawEdges.length;
+
+    var nodeLat = new Float64Array(N);
+    var nodeLon = new Float64Array(N);
+    var nodeInside = new Uint8Array(N);
+    for (var i = 0; i < N; i++) {
+      nodeLat[i] = nodes[i][0];
+      nodeLon[i] = nodes[i][1];
+      nodeInside[i] = nodes[i][2];
+    }
+
+    var edgeU = new Int32Array(M);
+    var edgeV = new Int32Array(M);
+    var edgeOpenMask = new Uint8Array(M);
+    var edgeLocMask = new Uint8Array(M);
+    var edgeLen = new Float64Array(M);
+    var edgeSpd0 = new Float64Array(M);
+    var edgeSpd3 = new Float64Array(M);
+    var edgeJDel = new Float64Array(M);
+    var edgeCapL = new Float64Array(M);
+    var edgeLanes = new Float64Array(M);
+    var edgeDefL = new Float64Array(M);
+    var edgeFlags = new Uint32Array(M);
+    var edgeHPen = new Float64Array(M);
+    var edgeCatIdx = new Int32Array(M);
+    var edgeNameIdx = new Int32Array(M);
+    var edgeCap2 = new Float64Array(M);
+    var edgeCap1 = new Float64Array(M);
+    var edgeBgOff = new Float64Array(M);
+    var edgeBgPk = new Float64Array(M);
+
+    var headOut = new Int32Array(N);
+    for (var n = 0; n < N; n++) headOut[n] = -1;
+    var nextOut = new Int32Array(M);
+
+    var dirPairMap = {};
+    for (var e = 0; e < M; e++) {
+      var r = rawEdges[e];
+      var u = r[0], v = r[1];
+      edgeU[e] = u;
+      edgeV[e] = v;
+      edgeOpenMask[e] = r[2];
+      edgeLocMask[e] = r[3];
+      edgeLen[e] = r[4];
+      edgeSpd0[e] = r[5];
+      edgeSpd3[e] = r[6];
+      edgeJDel[e] = r[7];
+      edgeCapL[e] = r[8];
+      edgeLanes[e] = r[9];
+      edgeDefL[e] = r[10];
+      edgeFlags[e] = r[11];
+      edgeHPen[e] = r[12];
+      edgeCatIdx[e] = r[13];
+      edgeNameIdx[e] = r[14];
+      edgeCap2[e] = r[15];
+      edgeCap1[e] = r[16];
+      edgeBgOff[e] = r[17];
+      edgeBgPk[e] = r[18];
+
+      nextOut[e] = headOut[u];
+      headOut[u] = e;
+
+      var keyUV = u + '_' + v;
+      if (!dirPairMap[keyUV]) dirPairMap[keyUV] = [];
+      dirPairMap[keyUV].push(e);
+    }
+
+    var edgeRevList = new Array(M);
+    for (var e2 = 0; e2 < M; e2++) {
+      var revKey = edgeV[e2] + '_' + edgeU[e2];
+      edgeRevList[e2] = dirPairMap[revKey] || null;
+    }
+
+    /* Indices des rues liées à la Rue du Landy et longueur de référence de l'Avenue de la République */
+    var isLandyName = new Uint8Array(Math.max(1, names.length));
+    var isRepName = new Uint8Array(Math.max(1, names.length));
+    for (var ni0 = 0; ni0 < names.length; ni0++) {
+      var nl = String(names[ni0] || '').toLowerCase();
+      if (nl.indexOf('landy') >= 0 && nl.indexOf('tunnel') < 0 && nl.indexOf('autoroute') < 0) {
+        isLandyName[ni0] = 1;
+      }
+      var nNorm = nl.replace(/[éèêë]/g, 'e');
+      if (nNorm.indexOf('republique') >= 0 && (nNorm.indexOf('avenue') >= 0 || nNorm.indexOf('av.') >= 0 || nNorm.indexOf('av ') >= 0)) {
+        isRepName[ni0] = 1;
+      }
+    }
+    var repAxisLen = 0.0;
+    for (var er0 = 0; er0 < M; er0++) {
+      if ((edgeFlags[er0] & 128) !== 0) repAxisLen += edgeLen[er0];
+    }
+
+    /* v54 : pré-calcul topologique des corridors inter-carrefours (degré != 2), listes entrantes & ancre BFS */
+    var headIn = new Int32Array(N);
+    for (var niIn = 0; niIn < N; niIn++) headIn[niIn] = -1;
+    var nextIn = new Int32Array(M);
+    var undirNbrs = new Array(N);
+    var incCatsByNode = new Array(N);
+    for (var niU = 0; niU < N; niU++) { undirNbrs[niU] = []; incCatsByNode[niU] = []; }
+    var catEndpoints = new Array(catalogLen);
+    var catBidirS0 = new Uint8Array(catalogLen);
+    var catFwdVec = new Float64Array(catalogLen * 2);
+    for (var eTop = 0; eTop < M; eTop++) {
+      var uT = edgeU[eTop], vT = edgeV[eTop];
+      nextIn[eTop] = headIn[vT];
+      headIn[vT] = eTop;
+      var cT = edgeCatIdx[eTop];
+      if ((edgeFlags[eTop] & (1024 | 4096)) === 0) {
+        if (undirNbrs[uT].indexOf(vT) < 0) undirNbrs[uT].push(vT);
+        if (undirNbrs[vT].indexOf(uT) < 0) undirNbrs[vT].push(uT);
+        if (cT >= 0 && cT < catalogLen) {
+          if (incCatsByNode[uT].indexOf(cT) < 0) incCatsByNode[uT].push(cT);
+          if (incCatsByNode[vT].indexOf(cT) < 0) incCatsByNode[vT].push(cT);
+          if (!catEndpoints[cT]) {
+            catEndpoints[cT] = [uT, vT];
+            catFwdVec[cT * 2] = (nodeLon[vT] - nodeLon[uT]) * 0.657;
+            catFwdVec[cT * 2 + 1] = nodeLat[vT] - nodeLat[uT];
+          } else if (catEndpoints[cT][0] === vT && catEndpoints[cT][1] === uT) {
+            catBidirS0[cT] = 1;
+          }
+        }
+      }
+    }
+    var isJunctionNode = new Uint8Array(N);
+    var g0JuncNodes = [];
+    var bfsAnchor = -1;
+    for (var nj0 = 0; nj0 < N; nj0++) {
+      if (undirNbrs[nj0].length !== 2) isJunctionNode[nj0] = 1;
+      if (nodeInside[nj0] && isJunctionNode[nj0]) {
+        var hasG0E = false, hasStructE = false;
+        for (var eoJ = headOut[nj0]; eoJ !== -1; eoJ = nextOut[eoJ]) {
+          if ((edgeOpenMask[eoJ] & 1) !== 0 && (edgeFlags[eoJ] & 8) !== 0) {
+            hasG0E = true;
+            if ((edgeFlags[eoJ] & 4) !== 0) hasStructE = true;
+          }
+        }
+        if (hasG0E) {
+          g0JuncNodes.push(nj0);
+          if (bfsAnchor < 0 && hasStructE) bfsAnchor = nj0;
+        }
+      }
+    }
+    if (bfsAnchor < 0 && g0JuncNodes.length > 0) bfsAnchor = g0JuncNodes[0];
+
+    /* Regroupe tous les sous-brins consécutifs entre deux vrais carrefours (isJunctionNode === 1) */
+    var corridorCats = new Array(catalogLen);
+    for (var ciC = 0; ciC < catalogLen; ciC++) {
+      var epC = catEndpoints[ciC];
+      if (!epC) { corridorCats[ciC] = [ciC]; continue; }
+      var grpSet = [ciC];
+      var qN = [];
+      if (!isJunctionNode[epC[0]]) qN.push(epC[0]);
+      if (!isJunctionNode[epC[1]]) qN.push(epC[1]);
+      var seenN = {};
+      seenN[epC[0]] = 1; seenN[epC[1]] = 1;
+      while (qN.length > 0) {
+        var curN = qN.pop();
+        var cList = incCatsByNode[curN];
+        for (var kC = 0; kC < cList.length; kC++) {
+          var nbCat = cList[kC];
+          if (grpSet.indexOf(nbCat) < 0) grpSet.push(nbCat);
+          var epNb = catEndpoints[nbCat];
+          if (epNb) {
+            for (var z = 0; z < 2; z++) {
+              var nxtN = epNb[z];
+              if (!seenN[nxtN]) {
+                seenN[nxtN] = 1;
+                if (!isJunctionNode[nxtN]) qN.push(nxtN);
+              }
+            }
+          }
+        }
+      }
+      corridorCats[ciC] = grpSet;
+    }
+
+    var bfsQueue = new Int32Array(N + 4);
+    var bfsSeenF = new Uint8Array(N);
+    var bfsSeenB = new Uint8Array(N);
+    function countMutuallyReachableJuncs(openArr) {
+      if (bfsAnchor < 0 || g0JuncNodes.length === 0) return g0JuncNodes.length;
+      for (var i = 0; i < N; i++) { bfsSeenF[i] = 0; bfsSeenB[i] = 0; }
+      var qh = 0, qt = 0;
+      bfsSeenF[bfsAnchor] = 1; bfsQueue[qt++] = bfsAnchor;
+      while (qh < qt) {
+        var u = bfsQueue[qh++];
+        for (var eo = headOut[u]; eo !== -1; eo = nextOut[eo]) {
+          if (!openArr[eo]) continue;
+          var v = edgeV[eo];
+          if (!bfsSeenF[v]) { bfsSeenF[v] = 1; bfsQueue[qt++] = v; }
+        }
+      }
+      qh = 0; qt = 0;
+      bfsSeenB[bfsAnchor] = 1; bfsQueue[qt++] = bfsAnchor;
+      while (qh < qt) {
+        var v2 = bfsQueue[qh++];
+        for (var ei = headIn[v2]; ei !== -1; ei = nextIn[ei]) {
+          if (!openArr[ei]) continue;
+          var u2 = edgeU[ei];
+          if (!bfsSeenB[u2]) { bfsSeenB[u2] = 1; bfsQueue[qt++] = u2; }
+        }
+      }
+      var okCnt = 0;
+      for (var j = 0; j < g0JuncNodes.length; j++) {
+        var jn = g0JuncNodes[j];
+        if (bfsSeenF[jn] && bfsSeenB[jn]) okCnt++;
+      }
+      return okCnt;
+    }
+    var baseS0Open = new Uint8Array(M);
+    for (var eB0 = 0; eB0 < M; eB0++) baseS0Open[eB0] = (edgeOpenMask[eB0] & 1) ? 1 : 0;
+    var baseReachableJuncs = Math.max(1, countMutuallyReachableJuncs(baseS0Open));
+
+    var CATS = ['transit_pur', 'echange_sortant', 'echange_entrant', 'interne'];
+    var groupedOd = [];
+    var catPairCounts = [];
+    var catWeightSums = [1.0, 1.0, 1.0, 1.0];
+    var catMeanAff = [0.0, 0.0, 0.0, 0.0];
+    var catMeanAffEff = [0.0, 0.0, 0.0, 0.0]; /* v46 : moyenne pondérée par catégorie de capture_factor(dt) * aff */
+    var catMeanRepAff = [0.0, 0.0, 0.0, 0.0];
+    for (var c = 0; c < 4; c++) {
+      var pairs = od[CATS[c]] || [];
+      catPairCounts.push(Math.max(1, pairs.length));
+      var sumAff = 0.0, sumAffEff = 0.0, sumRepAff = 0.0, sumWBase = 0.0;
+      var byO = {};
+      var origList = [];
+      var rawHpmW = new Float64Array(Math.max(1, pairs.length));
+      var rawHpsW = new Float64Array(Math.max(1, pairs.length));
+      var sumHpm = 0.0, sumHps = 0.0;
+      for (var pi0 = 0; pi0 < pairs.length; pi0++) {
+        var pCos0 = pairs[pi0].length > 4 ? pairs[pi0][4] : 0.0;
+        var wB0 = (pairs[pi0].length > 6 && pairs[pi0][6] > 0) ? pairs[pi0][6] : 1.0;
+        var wM = (c === 0) ? Math.max(0.35, 1.0 + P.pendular_dir_boost * pCos0) : 1.0;
+        var wS = (c === 0) ? Math.max(0.35, 1.0 - P.pendular_dir_boost * pCos0) : 1.0;
+        rawHpmW[pi0] = wM;
+        rawHpsW[pi0] = wS;
+        sumWBase += wB0;
+        sumHpm += wM * wB0;
+        sumHps += wS * wB0;
+      }
+      var meanHpm = sumWBase > 0 ? (sumHpm / sumWBase) : 1.0;
+      var meanHps = sumWBase > 0 ? (sumHps / sumWBase) : 1.0;
+      for (var pi = 0; pi < pairs.length; pi++) {
+        var o = pairs[pi][0], d = pairs[pi][1];
+        var aff = pairs[pi].length > 2 ? pairs[pi][2] : 0.0;
+        var rAff = pairs[pi].length > 3 ? pairs[pi][3] : 0.0;
+        var distM = pairs[pi].length > 5 ? pairs[pi][5] : 0.0; /* v47 : distance OD à vol d'oiseau (m) pour le logit EDP */
+        var wBase = (pairs[pi].length > 6 && pairs[pi][6] > 0) ? pairs[pi][6] : 1.0; /* v54 : poids capillaire */
+        var affEff = aff * (1.0 - Math.exp(-(P.ms_cap_k || 4.0) * (P.l15_gt_rel_gain || 0.30) * aff)); /* v46 : aff * capture_factor(dt) */
+        sumAff += aff * wBase;
+        sumAffEff += affEff * wBase;
+        sumRepAff += rAff * wBase;
+        var gF = (c === 0 && pairs[pi].length > 7 ) ? (pairs[pi][7] | 0) : 0; /* v57 : profil (1 = guidé GPS) */
+        var oKey = o + '|' + gF;
+        if (!byO[oKey]) {
+          byO[oKey] = [];
+          origList.push([o, gF, oKey]);
+        }
+        byO[oKey].push({
+          d: d,
+          wBase: wBase,
+          aff: aff,
+          rAff: rAff,
+          distM: distM,
+          idx: pi, /* v47 : index dans la catégorie (lookup edpByCat) */
+          wHpm: Math.round((rawHpmW[pi] / meanHpm) * 1e6) / 1e6,
+          wHps: Math.round((rawHpsW[pi] / meanHps) * 1e6) / 1e6
+        });
+      }
+      catWeightSums[c] = sumWBase > 0 ? sumWBase : 1.0;
+      catMeanAff[c] = sumWBase > 0 ? (sumAff / sumWBase) : 0.0;
+      catMeanAffEff[c] = sumWBase > 0 ? (sumAffEff / sumWBase) : 0.0;
+      catMeanRepAff[c] = sumWBase > 0 ? (sumRepAff / sumWBase) : 0.0;
+      var groups = [];
+      for (var oi = 0; oi < origList.length; oi++) {
+        var orig = origList[oi];
+        groups.push({ o: orig[0], g: orig[1], items: byO[orig[2]] });
+      }
+      groupedOd.push(groups);
+    }
+
+    var dist = new Float64Array(N);
+    var prevEdge = new Int32Array(N);
+    var heapNode = new Int32Array(N + 8);
+    var heapDist = new Float64Array(N + 8);
+    var seenNameStamp = new Int32Array(Math.max(1, names.length));
+    var stampCounter = 1;
+
+    function runSingleSourceDijkstra(src, openArr, costArr) {
+      for (var i = 0; i < N; i++) {
+        dist[i] = 1e30;
+        prevEdge[i] = -1;
+      }
+      dist[src] = 0.0;
+      var hSize = 1;
+      heapNode[0] = src;
+      heapDist[0] = 0.0;
+
+      while (hSize > 0) {
+        var u = heapNode[0];
+        var dU = heapDist[0];
+        hSize--;
+        if (hSize > 0) {
+          var lastN = heapNode[hSize];
+          var lastD = heapDist[hSize];
+          var idx = 0;
+          var half = hSize >> 1;
+          while (idx < half) {
+            var left = (idx << 1) + 1;
+            var right = left + 1;
+            var best = left;
+            if (right < hSize && heapDist[right] < heapDist[left]) best = right;
+            if (lastD <= heapDist[best]) break;
+            heapNode[idx] = heapNode[best];
+            heapDist[idx] = heapDist[best];
+            idx = best;
+          }
+          heapNode[idx] = lastN;
+          heapDist[idx] = lastD;
+        }
+
+        if (dU > dist[u]) continue;
+
+        for (var e = headOut[u]; e !== -1; e = nextOut[e]) {
+          if (!openArr[e]) continue;
+          var v = edgeV[e];
+          var nd = dU + costArr[e];
+          if (nd < dist[v]) {
+            dist[v] = nd;
+            prevEdge[v] = e;
+            var cur = hSize++;
+            if (cur >= heapNode.length) {
+              var nHN = new Int32Array(heapNode.length * 2);
+              var nHD = new Float64Array(heapDist.length * 2);
+              nHN.set(heapNode);
+              nHD.set(heapDist);
+              heapNode = nHN;
+              heapDist = nHD;
+            }
+            while (cur > 0) {
+              var parent = (cur - 1) >> 1;
+              if (heapDist[parent] <= nd) break;
+              heapNode[cur] = heapNode[parent];
+              heapDist[cur] = heapDist[parent];
+              cur = parent;
+            }
+            heapNode[cur] = v;
+            heapDist[cur] = nd;
+          }
+        }
+      }
+    }
+
+    function getFixedCatUnitsJs() {
+      var locTot = P.local_ref_equiv_units || 20.0;
+      var trU = (typeof P.transit_equiv_units === 'number') ? P.transit_equiv_units : 80.0;
+      var sp = P.insee_local_split || [0.426, 0.434, 0.140];
+      return [trU, locTot * sp[0], locTot * sp[1], locTot * sp[2]];
+    }
+
+    function getFixedSharesJs() {
+      var u = getFixedCatUnitsJs();
+      var tot = Math.max(1e-9, u[0] + u[1] + u[2] + u[3]);
+      return [u[0] / tot, u[1] / tot, u[2] / tot, u[3] / tot];
+    }
+
+    function buildScenarioState(scIdx, liveRulesList, repOnewayActive, repParvisActive) {
+      var openEval = new Uint8Array(M);
+      var openLoc = new Uint8Array(M);
+      var spd = new Float64Array(M);
+      var bit = 1 << scIdx;
+
+      for (var e = 0; e < M; e++) {
+        openEval[e] = (edgeOpenMask[e] & bit) ? 1 : 0;
+        openLoc[e] = (edgeLocMask[e] & bit) ? 1 : 0;
+        spd[e] = (scIdx === 3) ? edgeSpd3[e] : edgeSpd0[e];
+      }
+
+      function endpointStillConnected(eCut, arr) {
+        var uC = edgeU[eCut], vC = edgeV[eCut];
+        var uHasOut = false, vHasIn = false;
+        for (var eo = headOut[uC]; eo !== -1; eo = nextOut[eo]) {
+          if (eo !== eCut && arr[eo]) { uHasOut = true; break; }
+        }
+        if (!uHasOut) return false;
+        for (var ei2 = 0; ei2 < M; ei2++) {
+          if (ei2 !== eCut && arr[ei2] && edgeV[ei2] === vC) { vHasIn = true; break; }
+        }
+        return vHasIn;
+      }
+
+      /* Projet RD 20 : coupe le sens auto 4-Chemins -> Mairie (voie réservée BUS) + apaisement Mairie -> 4-Chemins */
+      if (repOnewayActive) {
+        for (var er = 0; er < M; er++) {
+          if ((edgeFlags[er] & 64) !== 0) {
+            var inG0r = (edgeFlags[er] & 8) !== 0;
+            if (endpointStillConnected(er, openEval)) openEval[er] = 0;
+            if (!inG0r || endpointStillConnected(er, openLoc)) openLoc[er] = 0;
+          } else if ((edgeFlags[er] & 128) !== 0) {
+            spd[er] = Math.min(spd[er], P.rep_calm_kmh);
+          }
+        }
+        /* Variante étude de pôle M15 : ouverture du sens de report Ouest->Est sur rue Ferragus + piétonnisation parvis Mairie */
+        if (repParvisActive) {
+          for (var efv = 0; efv < M; efv++) {
+            if ((edgeFlags[efv] & 1024) !== 0) {
+              openEval[efv] = 1;
+              if ((edgeFlags[efv] & 8) !== 0) openLoc[efv] = 1;
+            }
+          }
+          for (var epv = 0; epv < M; epv++) {
+            if ((edgeFlags[epv] & 512) !== 0) {
+              var inG0p = (edgeFlags[epv] & 8) !== 0;
+              if (endpointStillConnected(epv, openEval)) openEval[epv] = 0;
+              if (!inG0p || endpointStillConnected(epv, openLoc)) openLoc[epv] = 0;
+            }
+          }
+        }
+      }
+
+      var blockedRules = {};
+      if (liveRulesList && liveRulesList.length > 0) {
+        for (var ri = 0; ri < liveRulesList.length; ri++) {
+          var rule = liveRulesList[ri];
+          var targetCatMap = null;
+          if (!(rule.scope === 'street' && rule.nameIdx >= 0) && rule.catIdx >= 0 && rule.catIdx < catalogLen) {
+            targetCatMap = {};
+            var cGrp = corridorCats[rule.catIdx] || [rule.catIdx];
+            for (var cg = 0; cg < cGrp.length; cg++) targetCatMap[cGrp[cg]] = 1;
+          }
+          var matchedEdges = [];
+          var sxx = 0.0, sxy = 0.0, syy = 0.0;
+          for (var e2 = 0; e2 < M; e2++) {
+            if ((edgeFlags[e2] & 1024) !== 0) continue;
+            var match = (rule.scope === 'street' && rule.nameIdx >= 0)
+              ? (edgeNameIdx[e2] === rule.nameIdx)
+              : !!(targetCatMap && targetCatMap[edgeCatIdx[e2]]);
+            if (!match) continue;
+            matchedEdges.push(e2);
+            if ((edgeFlags[e2] & 4096) === 0) {
+              var dx0 = (nodeLon[edgeV[e2]] - nodeLon[edgeU[e2]]) * 0.657;
+              var dy0 = nodeLat[edgeV[e2]] - nodeLat[edgeU[e2]];
+              sxx += dx0 * dx0; sxy += dx0 * dy0; syy += dy0 * dy0;
+            }
+          }
+          if (!matchedEdges.length) continue;
+
+          var bakEval = new Uint8Array(matchedEdges.length);
+          var bakLoc = new Uint8Array(matchedEdges.length);
+          var bakSpd = new Float64Array(matchedEdges.length);
+          for (var bi = 0; bi < matchedEdges.length; bi++) {
+            var em0 = matchedEdges[bi];
+            bakEval[bi] = openEval[em0]; bakLoc[bi] = openLoc[em0]; bakSpd[bi] = spd[em0];
+          }
+
+          var dirc = rule.direction || 'ns';
+          var wantX = (dirc === 'we') ? 1.0 : ((dirc === 'ew') ? -1.0 : 0.0);
+          var wantY = (dirc === 'sn') ? 1.0 : ((dirc === 'ns') ? -1.0 : 0.0);
+          var tr = sxx + syy;
+          var det = sxx * syy - sxy * sxy;
+          var lam1 = 0.5 * tr + Math.sqrt(Math.max(0.0, 0.25 * tr * tr - det));
+          var axX = wantX, axY = wantY;
+          if (tr > 1e-12) {
+            var vx = (Math.abs(sxy) > 1e-12) ? sxy : ((sxx >= syy) ? 1.0 : 0.0);
+            var vy = (Math.abs(sxy) > 1e-12) ? (lam1 - sxx) : ((sxx >= syy) ? 0.0 : 1.0);
+            var vn = Math.hypot(vx, vy) || 1.0;
+            vx /= vn; vy /= vn;
+            var proj = vx * wantX + vy * wantY;
+            if (Math.abs(proj) >= 0.22) {
+              axX = (proj >= 0) ? vx : -vx;
+              axY = (proj >= 0) ? vy : -vy;
+            }
+          }
+
+          for (var mi = 0; mi < matchedEdges.length; mi++) {
+            var eM = matchedEdges[mi];
+            var inG0 = (edgeFlags[eM] & 8) !== 0;
+            var isVirtRev = (edgeFlags[eM] & 4096) !== 0;
+            var isMwy = (edgeFlags[eM] & 2) !== 0;
+            if (rule.action === 'filter') {
+              if (!isMwy) {
+                openEval[eM] = 0;
+                openLoc[eM] = 0;
+              }
+            } else if (rule.action === 'calm20') {
+              spd[eM] = Math.min(spd[eM], P.apaise_kmh);
+            } else if (rule.action === 'reopen') {
+              if (!isVirtRev) {
+                openEval[eM] = 1;
+                if (inG0) openLoc[eM] = 1;
+                spd[eM] = edgeSpd0[eM];
+              } else {
+                openEval[eM] = 0;
+                openLoc[eM] = 0;
+              }
+            } else if (rule.action === 'twoway') {
+              openEval[eM] = 1;
+              if (inG0) openLoc[eM] = 1;
+              spd[eM] = edgeSpd0[eM];
+            } else if (rule.action === 'oneway') {
+              if (isMwy) continue;
+              var dxE = (nodeLon[edgeV[eM]] - nodeLon[edgeU[eM]]) * 0.657;
+              var dyE = nodeLat[edgeV[eM]] - nodeLat[edgeU[eM]];
+              var dotAxis = dxE * axX + dyE * axY;
+              if (Math.abs(dotAxis) < 1e-9) dotAxis = dxE * wantX + dyE * wantY;
+              if (dotAxis < 0) {
+                openEval[eM] = 0;
+                openLoc[eM] = 0;
+              } else {
+                openEval[eM] = 1;
+                if (inG0) openLoc[eM] = 1;
+              }
+            }
+          }
+
+          if (rule.action === 'filter' || rule.action === 'oneway') {
+            var reachNow = countMutuallyReachableJuncs(openEval);
+            if (reachNow < Math.floor(0.90 * baseReachableJuncs)) {
+              for (var rbi = 0; rbi < matchedEdges.length; rbi++) {
+                var emR = matchedEdges[rbi];
+                openEval[emR] = bakEval[rbi]; openLoc[emR] = bakLoc[rbi]; spd[emR] = bakSpd[rbi];
+              }
+              blockedRules[rule.key] = "Coupure annulée : isolerait un secteur entier sans itinéraire de sortie (" + reachNow + "/" + baseReachableJuncs + " carrefours reliés).";
+            }
+          }
+        }
+      }
+
+      return { openEval: openEval, openLoc: openLoc, spd: spd, blockedRules: blockedRules };
+    }
+
+    function evaluateCore(state, periodMode, shiftsArr, l15Active, repOnewayActive, evapRate, edpByCat, itersForce) {
+      var evapRateV = (typeof evapRate === 'number') ? Math.min(1.0, Math.max(0.0, evapRate)) : 0.0; /* v46 : retrait évaporatif de Cairns (transit pur uniquement) */
+      var prdM = periodMode || 'peak';
+      var isPeak = (prdM !== 'offpeak');
+      var exclMwy = (P.exclude_mwy_commune !== false);
+      var minTouchM = P.min_commune_touch_m || 200.0;
+      var openEval = state.openEval;
+      var spd = state.spd;
+
+      var tMove = new Float64Array(M);
+      var cap = new Float64Array(M);
+      var bg = new Float64Array(M);
+      var jDelEff = new Float64Array(M);
+      var revIdx = new Int32Array(M);
+      var isOne = new Uint8Array(M);
+      var latConfW = new Float64Array(M);
+      var extraHPen = new Float64Array(M);
+
+      for (var e = 0; e < M; e++) {
+        var s = Math.max(5.0, spd[e]);
+        tMove[e] = edgeLen[e] / (s / 3.6);
+        var rv = -1;
+        var revs = edgeRevList[e];
+        if (revs && edgeU[e] !== edgeV[e]) {
+          for (var rIdx = 0; rIdx < revs.length; rIdx++) {
+            if (openEval[revs[rIdx]]) { rv = revs[rIdx]; break; }
+          }
+        }
+        revIdx[e] = rv;
+        var osmOne = (edgeFlags[e] & 1) !== 0;
+        var isStructE = (edgeFlags[e] & 4) !== 0;
+        var one = osmOne || (rv < 0);
+        isOne[e] = one ? 1 : 0;
+        var isRepKeep = (edgeFlags[e] & 128) !== 0;
+        var isRepVHugo = (edgeFlags[e] & 256) !== 0;
+        var rawCap = one ? edgeCap1[e] : edgeCap2[e];
+        if (repOnewayActive && isRepKeep) {
+          /* 1 seule voie auto conservée (l'autre file est dédiée aux BUS à contre-sens + piste cyclable 2 sens rive SO) */
+          rawCap = edgeCap2[e] * P.rep_keep_cap_factor;
+        }
+        cap[e] = Math.max(50.0, rawCap);
+        var bgMult = (l15Active && ((edgeFlags[e] & 32) !== 0)) ? (1.0 - P.l15_bg_relief) : 1.0;
+        bg[e] = openEval[e] ? ((isPeak ? edgeBgPk[e] : edgeBgOff[e]) * cap[e] * bgMult) : 0.0;
+        var jMult = (((edgeFlags[e] & 16) !== 0) && one && (edgeJDel[e] < 10.0)) ? P.oneway_static_jdel_factor : 1.0;
+        if (repOnewayActive) {
+          if (isRepKeep && one) jMult *= P.rep_oneway_jdel_factor;
+          else if (isRepVHugo && !isRepKeep) jMult *= P.rep_vhugo_jdel_factor;
+        }
+        jDelEff[e] = edgeJDel[e] * jMult;
+        latConfW[e] = one ? P.oneway_shear_factor : 1.0;
+        var sbOw = (!isStructE) && one && (!osmOne);
+        var calmE = (!isStructE) && (s <= 21.0);
+        extraHPen[e] = (sbOw ? P.sb_oneway_transit_pen : 0.0) + (calmE ? P.calm_transit_pen : 0.0);
+      }
+
+      var qTot = new Float64Array(M);
+      var rhoArr = new Float64Array(M);
+      var inAll = new Float64Array(N);
+      var inLoc = new Float64Array(N);
+      var outLoc = new Float64Array(N);
+      var busInNodes = new Float64Array(N);
+      if (repOnewayActive) {
+        var qBusContra = isPeak ? P.rep_bus_uvp_peak : P.rep_bus_uvp_offpeak;
+        for (var eb = 0; eb < M; eb++) {
+          if ((edgeFlags[eb] & 64) !== 0) {
+            busInNodes[edgeV[eb]] += qBusContra;
+          }
+        }
+      }
+
+      function computeTimes(usage, scaleMult, outTt) {
+        var i, n;
+        for (n = 0; n < N; n++) { inAll[n] = busInNodes[n]; inLoc[n] = 0.0; outLoc[n] = 0.0; }
+        for (i = 0; i < M; i++) {
+          if (!openEval[i]) { qTot[i] = 0.0; rhoArr[i] = 0.0; continue; }
+          var q = usage[i] * scaleMult + bg[i];   // v62 : fond régional figé sur S0, une voiture renvoyée sur l'A1 s'y ajoute
+          qTot[i] = q;
+          var r = q / cap[i];
+          if (r > P.rho_cap) r = P.rho_cap;
+          rhoArr[i] = r;
+          inAll[edgeV[i]] += q;
+          if ((edgeFlags[i] & 4) === 0) {
+            var qw = q * latConfW[i];
+            inLoc[edgeV[i]] += qw;
+            outLoc[edgeU[i]] += qw;
+          }
+        }
+        for (i = 0; i < M; i++) {
+          if (!openEval[i]) { outTt[i] = 1e9; continue; }
+          var rho = rhoArr[i];
+          var isStruct = (edgeFlags[i] & 4) !== 0;
+          var fac;
+          if (isStruct) {
+            fac = 1.0 + P.str_a * Math.pow(rho, P.str_b) + P.str_c * Math.pow(Math.max(0.0, rho - P.str_rho0), 3);
+          } else {
+            fac = 1.0 + P.loc_a * Math.pow(rho, P.loc_b) + P.loc_c * Math.pow(Math.max(0.0, rho - P.loc_rho0), 2);
+          }
+          var t = tMove[i] * fac + jDelEff[i];
+          var rr = revIdx[i];
+          if (((edgeFlags[i] & 16) !== 0) && rr >= 0) {
+            var rhoOpp = Math.min(P.rho_cap, qTot[rr] / cap[rr]);
+            t += tMove[i] * P.cross_k * rhoOpp * (1.0 + P.cross_rho * rho);
+          }
+          var vv = edgeV[i];
+          if (isStruct) {
+            if ((edgeFlags[i] & 2) === 0) {
+              var qLat = inLoc[vv] + outLoc[vv];
+              t += Math.min(P.shear_max, P.shear_t0 * Math.pow(qLat / P.shear_qref, P.shear_exp) * (P.shear_base + P.shear_rho * rho));
+            }
+          } else {
+            var qConf = Math.max(0.0, inAll[vv] - qTot[i]);
+            var cf = Math.min(P.conf_max, P.conf_t0 * Math.pow(qConf / P.conf_qref, P.shear_exp) * (P.shear_base + P.shear_rho * rho));
+            t += cf * (isOne[i] ? P.oneway_junction_factor : 1.0);
+          }
+          outTt[i] = t;
+        }
+      }
+
+      var curTt = new Float64Array(M);
+      var routeCost = new Float64Array(M);
+      var hWeight = P.hierarchy_weight;
+
+      var iters = itersForce || (isPeak ? Math.max(1, P.bpr_iters) : Math.max(1, P.offpeak_iters));
+      var demandMult = isPeak ? P.peak_demand_factor : P.offpeak_demand_factor;
+      var scaleMultAll = demandMult * P.demand_scale_h;
+
+      var usageEdges = new Float64Array(M);
+      var usageTransit = new Float64Array(M);
+      var usageNames = new Float64Array(Math.max(1, names.length));
+      var catEdges = [
+        new Float64Array(M),
+        new Float64Array(M),
+        new Float64Array(M),
+        new Float64Array(M)
+      ];
+      var catMsaTrips = [0.0, 0.0, 0.0, 0.0];
+      /* v58 : mêmes trajets qu'en S0 (poids constants), pour un temps moyen comparable entre scénarios */
+      var fixEdges = [new Float64Array(M), new Float64Array(M), new Float64Array(M), new Float64Array(M)];
+      var curFixEdges = [new Float64Array(M), new Float64Array(M), new Float64Array(M), new Float64Array(M)];
+      var fixMsaTrips = [0.0, 0.0, 0.0, 0.0];
+      var catNOk = [0, 0, 0, 0];
+      var vehReseauEq = 0.0;
+      var vehCommuneEq = 0.0;
+      var trTotalEq = 0.0;
+      var trCrossEq = 0.0;
+      var trCrossMsaTrips = 0.0;
+      var trCrossEdges = new Float64Array(M);
+      var curTrCrossEdges = new Float64Array(M);
+      var catUnitsArr = getFixedCatUnitsJs();
+      var prdMults = (prdM === 'hpm') ? [1.0, 1.28, 1.22, 0.85]
+                   : ((prdM === 'hps') ? [1.0, 0.88, 1.26, 1.05] : [1.0, 1.0, 1.0, 1.0]);
+      var freightFloor = (typeof P.freight_incompressible_share === 'number') ? P.freight_incompressible_share : 0.18;
+
+      var curUsageEdges = new Float64Array(M);
+      var curUsageTransit = new Float64Array(M);
+      var curUsageNames = new Float64Array(Math.max(1, names.length));
+      var curCatEdges = [
+        new Float64Array(M),
+        new Float64Array(M),
+        new Float64Array(M),
+        new Float64Array(M)
+      ];
+
+      /* v55 (SRC-26) : graphe d'états de virage sélectif côté navigateur (parité exacte avec _FastPaths Python) */
+      var rawTurnBans = simNet.forbidden_turns || [];
+      var useTurnAug = false;
+      var destStateAug = null;
+      var augHead = null, augNext = null, augTo = null, augRealE = null;
+      var nAugStates = N;
+      var stopMark62 = null, stopId62 = 0, stopN62 = 0;
+      var distAug = null, prevStateAug = null, prevRealEAug = null;
+      if (rawTurnBans.length > 0) {
+        var rawBanMap = {};
+        var validRawBans = [];
+        for (var tbi = 0; tbi < rawTurnBans.length; tbi++) {
+          var eiB = rawTurnBans[tbi][0], eoB = rawTurnBans[tbi][1];
+          if (eiB >= 0 && eiB < M && eoB >= 0 && eoB < M && openEval[eiB] && openEval[eoB] && edgeV[eiB] === edgeU[eoB]) {
+            var bk0 = eiB + '_' + eoB;
+            if (!rawBanMap[bk0]) {
+              rawBanMap[bk0] = 1;
+              validRawBans.push(rawTurnBans[tbi]);
+            }
+          }
+        }
+        if (validRawBans.length > 0) {
+          var outByU = new Array(N);
+          for (var nu0 = 0; nu0 < N; nu0++) outByU[nu0] = [];
+          for (var eOrd = 0; eOrd < M; eOrd++) {
+            if (openEval[eOrd]) outByU[edgeU[eOrd]].push(eOrd);
+          }
+          var safeBanMap = {};
+          var isRestNode = new Uint8Array(N);
+          var nRestN = 0;
+          for (var sbi = 0; sbi < validRawBans.length; sbi++) {
+            var eiS = validRawBans[sbi][0], eoS = validRawBans[sbi][1];
+            var vMid = edgeV[eiS], uPrv = edgeU[eiS];
+            var outsV = outByU[vMid];
+            var hasAltExit = false;
+            for (var ovi = 0; ovi < outsV.length; ovi++) {
+              var fAlt = outsV[ovi];
+              if (fAlt !== eoS && edgeV[fAlt] !== uPrv && !rawBanMap[eiS + '_' + fAlt]) {
+                hasAltExit = true;
+                break;
+              }
+            }
+            if (hasAltExit) {
+              safeBanMap[eiS + '_' + eoS] = 1;
+              if (!isRestNode[vMid]) { isRestNode[vMid] = 1; nRestN++; }
+            }
+          }
+          if (nRestN > 0) {
+            useTurnAug = true;
+            destStateAug = new Int32Array(N);
+            var nxtSt = N;
+            for (var vr = 0; vr < N; vr++) {
+              destStateAug[vr] = isRestNode[vr] ? (nxtSt++) : vr;
+            }
+            var arrStateE = new Int32Array(M);
+            for (var ea = 0; ea < M; ea++) {
+              arrStateE[ea] = (openEval[ea] && isRestNode[edgeV[ea]]) ? (nxtSt++) : -1;
+            }
+            nAugStates = nxtSt;
+            var adjBuckets = new Array(nAugStates);
+            for (var ab = 0; ab < nAugStates; ab++) adjBuckets[ab] = [];
+            for (var eDep = 0; eDep < M; eDep++) {
+              if (!openEval[eDep]) continue;
+              var uD = edgeU[eDep], vD = edgeV[eDep];
+              var tgtD = isRestNode[vD] ? arrStateE[eDep] : vD;
+              adjBuckets[uD].push(tgtD, eDep);
+            }
+            for (var eIn = 0; eIn < M; eIn++) {
+              var sE = arrStateE[eIn];
+              if (sE < 0) continue;
+              var vIn = edgeV[eIn];
+              adjBuckets[sE].push(destStateAug[vIn], -1);
+              var outsIn = outByU[vIn];
+              for (var foI = 0; foI < outsIn.length; foI++) {
+                var fOut = outsIn[foI];
+                if (safeBanMap[eIn + '_' + fOut]) continue;
+                var vfO = edgeV[fOut];
+                var tgtF = isRestNode[vfO] ? arrStateE[fOut] : vfO;
+                adjBuckets[sE].push(tgtF, fOut);
+              }
+            }
+            var totArcs = 0;
+            for (var st0 = 0; st0 < nAugStates; st0++) totArcs += (adjBuckets[st0].length >> 1);
+            augHead = new Int32Array(nAugStates);
+            var augEnd = new Int32Array(nAugStates);
+            augTo = new Int32Array(totArcs);
+            augRealE = new Int32Array(totArcs);
+            var ptrA = 0;
+            for (var st1 = 0; st1 < nAugStates; st1++) {
+              augHead[st1] = ptrA;
+              var bkt = adjBuckets[st1];
+              for (var bi2 = 0; bi2 < bkt.length; bi2 += 2) {
+                augTo[ptrA] = bkt[bi2];
+                augRealE[ptrA] = bkt[bi2 + 1];
+                ptrA++;
+              }
+              augEnd[st1] = ptrA;
+            }
+            augNext = augEnd;
+            distAug = new Float64Array(nAugStates);
+            stopMark62 = new Int32Array(nAugStates);
+            prevStateAug = new Int32Array(nAugStates);
+            prevRealEAug = new Int32Array(nAugStates);
+          }
+        }
+      }
+
+      function runSingleSourceDijkstraTurnAug(src, costArr) {
+        for (var i = 0; i < nAugStates; i++) {
+          distAug[i] = 1e30;
+          prevStateAug[i] = -1;
+          prevRealEAug[i] = -1;
+        }
+        distAug[src] = 0.0;
+        var hSize = 1;
+        heapNode[0] = src;
+        heapDist[0] = 0.0;
+        while (hSize > 0) {
+          var u = heapNode[0];
+          var dU = heapDist[0];
+          hSize--;
+          if (hSize > 0) {
+            var lastN = heapNode[hSize];
+            var lastD = heapDist[hSize];
+            var idx = 0;
+            var half = hSize >> 1;
+            while (idx < half) {
+              var left = (idx << 1) + 1;
+              var right = left + 1;
+              var best = left;
+              if (right < hSize && heapDist[right] < heapDist[left]) best = right;
+              if (lastD <= heapDist[best]) break;
+              heapNode[idx] = heapNode[best];
+              heapDist[idx] = heapDist[best];
+              idx = best;
+            }
+            heapNode[idx] = lastN;
+            heapDist[idx] = lastD;
+          }
+          if (dU > distAug[u]) continue;
+          if (stopMark62[u] === stopId62 && --stopN62 === 0) break;
+          var aStart = augHead[u], aStop = augNext[u];
+          for (var ai = aStart; ai < aStop; ai++) {
+            var vSt = augTo[ai];
+            var reI = augRealE[ai];
+            var wArc = (reI >= 0) ? Math.max(1e-6, costArr[reI]) : 1e-9;
+            var nd = dU + wArc;
+            if (nd < distAug[vSt]) {
+              distAug[vSt] = nd;
+              prevStateAug[vSt] = u;
+              prevRealEAug[vSt] = reI;
+              var cur = hSize++;
+              if (cur >= heapNode.length) {
+                var nHN = new Int32Array(heapNode.length * 2);
+                var nHD = new Float64Array(heapDist.length * 2);
+                nHN.set(heapNode);
+                nHD.set(heapDist);
+                heapNode = nHN;
+                heapDist = nHD;
+              }
+              while (cur > 0) {
+                var parent = (cur - 1) >> 1;
+                if (heapDist[parent] <= nd) break;
+                heapNode[cur] = heapNode[parent];
+                heapDist[cur] = heapDist[parent];
+                cur = parent;
+              }
+              heapNode[cur] = vSt;
+              heapDist[cur] = nd;
+            }
+          }
+        }
+      }
+
+      computeTimes(usageEdges, scaleMultAll, curTt);
+
+      for (var it = 0; it < iters; it++) {
+        var msaW = 2.0 / (it + 2.0);
+        var keepW = 1.0 - msaW;
+
+        for (var ei = 0; ei < M; ei++) {
+          routeCost[ei] = (hWeight > 0)
+            ? (curTt[ei] * Math.max(0.2, 1.0 + hWeight * (edgeHPen[ei] + extraHPen[ei])))
+            : curTt[ei];
+          curUsageEdges[ei] = 0.0;
+          curUsageTransit[ei] = 0.0;
+          curCatEdges[0][ei] = 0.0;
+          curCatEdges[1][ei] = 0.0;
+          curCatEdges[2][ei] = 0.0;
+          curCatEdges[3][ei] = 0.0;
+          curTrCrossEdges[ei] = 0.0;
+        }
+        for (var cf0 = 0; cf0 < 4; cf0++) curFixEdges[cf0].fill(0.0);
+        for (var ni = 0; ni < curUsageNames.length; ni++) curUsageNames[ni] = 0.0;
+        var curVehReseauEq = 0.0;
+        var curVehCommuneEq = 0.0;
+        var curTrTotalEq = 0.0;
+        var curTrCrossEq = 0.0;
+        var curTrCrossTrips = 0.0;
+
+        for (var c = 0; c < 4; c++) {
+          var unitW = (catUnitsArr[c] * prdMults[c]) / catWeightSums[c];
+          var msRate = shiftsArr[c] || 0.0;
+          /* v46 : les plafonds de captation deviennent des asymptotes pilotées par le gain de temps relatif (SRC-19) */
+          var l15CapMax = l15Active ? (P.l15_max_capture[c] || 0.0) : 0.0;
+          var repCapMax = repOnewayActive ? (P.rep_corridor_max_capture[c] || 0.0) : 0.0;
+          var repCapP = repOnewayActive ? (repCapMax * (1.0 - Math.exp(-(P.ms_cap_k || 4.0) * Math.max(0.0, P.rep_dt_bus_rel || 0.0)))) : 0.0;
+          var evapF = (c === 0 && evapRateV > 0.0) ? evapRateV : 0.0;
+          var activeWeight = (c === 0) ? routeCost : curTt;
+          var groups = groupedOd[c];
+          var nOk = 0;
+          var remSum = 0.0;
+          var fixSum = 0.0;
+
+          for (var gi = 0; gi < groups.length; gi++) {
+            var grp = groups[gi];
+            activeWeight = (c === 0 && grp.g !== 1) ? routeCost : curTt;
+            if (useTurnAug) {
+              /* v62 : arrêt dès que toutes les destinations sont atteintes (résultat identique, calcul plus court) */
+              stopId62++; stopN62 = 0;
+              for (var dm = 0; dm < grp.items.length; dm++) {
+                var sm = destStateAug[grp.items[dm].d];
+                if (stopMark62[sm] !== stopId62) { stopMark62[sm] = stopId62; stopN62++; }
+              }
+              runSingleSourceDijkstraTurnAug(grp.o, activeWeight);
+            } else {
+              runSingleSourceDijkstra(grp.o, openEval, activeWeight);
+            }
+            var items = grp.items;
+            for (var di = 0; di < items.length; di++) {
+              var dstObj = items[di];
+              var dst = dstObj.d;
+              var tDst = useTurnAug ? destStateAug[dst] : dst;
+              if (dst === grp.o || (useTurnAug ? (prevStateAug[tDst] === -1) : (prevEdge[dst] === -1))) continue;
+              nOk++;
+              var dirW = (prdM === 'hpm') ? dstObj.wHpm : ((prdM === 'hps') ? dstObj.wHps : 1.0);
+              var shiftableF = (c !== 3) ? (1.0 - freightFloor) : (1.0 - 0.5 * freightFloor);
+              var l15CapP = l15Active ? (l15CapMax * (1.0 - Math.exp(-(P.ms_cap_k || 4.0) * (P.l15_gt_rel_gain || 0.30) * dstObj.aff))) : 0.0;
+              /* v48 : pull EDP incrémental par paire (SRC-20) et push TC scalaire combinés en vraie forme produit */
+              var edpPull = (edpByCat && edpByCat[c] && dstObj.idx !== undefined && edpByCat[c][dstObj.idx] !== undefined) ? edpByCat[c][dstObj.idx] : 0.0;
+              var remF = (dstObj.wBase || 1.0) * dirW * (1.0 - shiftableF * msRate) * (1.0 - shiftableF * edpPull) * (1.0 - shiftableF * l15CapP * dstObj.aff) * (1.0 - shiftableF * repCapP * dstObj.rAff) * (1.0 - evapF);
+              remSum += remF;
+              var fixF = (dstObj.wBase || 1.0) * dirW;
+              fixSum += fixF;
+              var wTrip = unitW * remF;
+              curVehReseauEq += wTrip;
+              if (c === 0) curTrTotalEq += wTrip;
+              var touchesCommune = false;
+              var communeUrbM = 0.0;
+              var communeAnyM = 0.0;
+              var crossesInside = false;
+              var pathUrbList = (c === 0) ? [] : null;
+              stampCounter++;
+              var curSt = tDst;
+              var guard = 0;
+              var maxGuard = useTurnAug ? (nAugStates + 4) : N;
+              while (curSt !== grp.o && guard < maxGuard) {
+                guard++;
+                var pe;
+                if (useTurnAug) {
+                  pe = prevRealEAug[curSt];
+                  curSt = prevStateAug[curSt];
+                  if (curSt === -1) break;
+                  if (pe === -1) continue;
+                } else {
+                  pe = prevEdge[curSt];
+                  if (pe === -1) break;
+                  curSt = edgeU[pe];
+                }
+                var uIn = nodeInside[edgeU[pe]] !== 0;
+                var vIn = nodeInside[edgeV[pe]] !== 0;
+                var isMwyE = (edgeFlags[pe] & 2048) !== 0;
+                if (uIn && vIn) {
+                  communeAnyM += edgeLen[pe];
+                  if (!(exclMwy && isMwyE)) {
+                    communeUrbM += edgeLen[pe];
+                    if (c === 0) pathUrbList.push(pe);
+                  }
+                }
+                curUsageEdges[pe] += wTrip;
+                curCatEdges[c][pe] += remF;
+                curFixEdges[c][pe] += fixF;
+                if (c === 0) curUsageTransit[pe] += wTrip;
+                var nmI = edgeNameIdx[pe];
+                if (nmI >= 0 && seenNameStamp[nmI] !== stampCounter) {
+                  seenNameStamp[nmI] = stampCounter;
+                  curUsageNames[nmI] += wTrip;
+                }
+              }
+              if (exclMwy) {
+                touchesCommune = (communeUrbM >= minTouchM);
+                crossesInside = (communeUrbM >= minTouchM);
+              } else {
+                touchesCommune = ((nodeInside[grp.o] !== 0) || (nodeInside[dst] !== 0) || (communeAnyM > 0.0));
+                crossesInside = (communeAnyM > 0.0);
+              }
+              if (touchesCommune) curVehCommuneEq += wTrip;
+              if (c === 0 && crossesInside) {
+                curTrCrossEq += wTrip;
+                curTrCrossTrips += remF;
+                for (var pui = 0; pui < pathUrbList.length; pui++) {
+                  curTrCrossEdges[pathUrbList[pui]] += remF;
+                }
+              }
+            }
+          }
+          catNOk[c] = nOk;
+          catMsaTrips[c] = keepW * catMsaTrips[c] + msaW * remSum;
+          fixMsaTrips[c] = keepW * fixMsaTrips[c] + msaW * fixSum;
+        }
+
+        for (var ej = 0; ej < M; ej++) {
+          usageEdges[ej] = keepW * usageEdges[ej] + msaW * curUsageEdges[ej];
+          usageTransit[ej] = keepW * usageTransit[ej] + msaW * curUsageTransit[ej];
+          catEdges[0][ej] = keepW * catEdges[0][ej] + msaW * curCatEdges[0][ej];
+          catEdges[1][ej] = keepW * catEdges[1][ej] + msaW * curCatEdges[1][ej];
+          catEdges[2][ej] = keepW * catEdges[2][ej] + msaW * curCatEdges[2][ej];
+          catEdges[3][ej] = keepW * catEdges[3][ej] + msaW * curCatEdges[3][ej];
+          for (var cf1 = 0; cf1 < 4; cf1++) fixEdges[cf1][ej] = keepW * fixEdges[cf1][ej] + msaW * curFixEdges[cf1][ej];
+          trCrossEdges[ej] = keepW * trCrossEdges[ej] + msaW * curTrCrossEdges[ej];
+        }
+        for (var nj = 0; nj < usageNames.length; nj++) {
+          usageNames[nj] = keepW * usageNames[nj] + msaW * curUsageNames[nj];
+        }
+        vehReseauEq = keepW * vehReseauEq + msaW * curVehReseauEq;
+        vehCommuneEq = keepW * vehCommuneEq + msaW * curVehCommuneEq;
+        trTotalEq = keepW * trTotalEq + msaW * curTrTotalEq;
+        trCrossEq = keepW * trCrossEq + msaW * curTrCrossEq;
+        trCrossMsaTrips = keepW * trCrossMsaTrips + msaW * curTrCrossTrips;
+
+        computeTimes(usageEdges, scaleMultAll, curTt);
+      }
+
+      var meanRhoTr = 0.0;
+      var totTrW = 0.0, sumRhoW = 0.0;
+      var inMailleTr = 0.0;
+      var vkmTrQuartiers = 0.0;
+      var repFlowLen = 0.0;
+      for (var em = 0; em < M; em++) {
+        if ((edgeFlags[em] & 192) !== 0 && usageEdges[em] > 0) {
+          repFlowLen += usageEdges[em] * edgeLen[em];
+        }
+        var trFlow = usageTransit[em];
+        if (trFlow > 0) {
+          sumRhoW += rhoArr[em] * trFlow;
+          totTrW += trFlow;
+          if (((edgeFlags[em] & 8) !== 0) && ((edgeFlags[em] & 4) === 0)) {
+            inMailleTr += trFlow;
+          }
+          if (nodeInside[edgeU[em]] && nodeInside[edgeV[em]] && ((edgeFlags[em] & 4) === 0)) {
+            vkmTrQuartiers += trFlow * scaleMultAll * edgeLen[em] / 1000.0;
+          }
+        }
+      }
+      if (totTrW > 0) meanRhoTr = sumRhoW / totTrW;
+
+      var times = [0.0, 0.0, 0.0, 0.0];
+      var timesRestants = [0.0, 0.0, 0.0, 0.0];
+      var partRestante = [1.0, 1.0, 1.0, 1.0];
+      for (var c2 = 0; c2 < 4; c2++) {
+        var denom = catMsaTrips[c2];
+        if (denom > 0) {
+          var totT = 0.0;
+          var ceArr = catEdges[c2];
+          for (var en = 0; en < M; en++) {
+            if (ceArr[en] > 0) totT += ceArr[en] * curTt[en];
+          }
+          timesRestants[c2] = totT / denom;
+          var totFix = 0.0;
+          var feArr = fixEdges[c2];
+          for (var enf = 0; enf < M; enf++) {
+            if (feArr[enf] > 0) totFix += feArr[enf] * curTt[enf];
+          }
+          times[c2] = totFix / fixMsaTrips[c2];
+          partRestante[c2] = denom / fixMsaTrips[c2];
+        }
+      }
+
+      var transitCommuneS = 0.0;
+      if (trCrossMsaTrips > 1e-6) {
+        var totInTrT = 0.0;
+        var ceTr = exclMwy ? trCrossEdges : catEdges[0];
+        for (var eti = 0; eti < M; eti++) {
+          if (ceTr[eti] > 0 && nodeInside[edgeU[eti]] && nodeInside[edgeV[eti]]) {
+            if (exclMwy && ((edgeFlags[eti] & 2048) !== 0)) continue;
+            totInTrT += ceTr[eti] * curTt[eti];
+          }
+        }
+        transitCommuneS = totInTrT / trCrossMsaTrips;
+      }
+
+      /* Loi de Little exacte évaluée sur l'état MSA final convergé (identique à Python) */
+      var urbVkmFinalH = 0.0;
+      var urbVhtFinalH = 0.0;
+      for (var eu2 = 0; eu2 < M; eu2++) {
+        if (nodeInside[edgeU[eu2]] && nodeInside[edgeV[eu2]] && !(exclMwy && ((edgeFlags[eu2] & 2048) !== 0))) {
+          var qEh = usageEdges[eu2] * scaleMultAll;
+          if (qEh > 0.0) {
+            urbVkmFinalH += qEh * (edgeLen[eu2] / 1000.0);
+            urbVhtFinalH += qEh * (curTt[eu2] / 3600.0);
+          }
+        }
+      }
+      var trCrossShare = catMsaTrips[0] > 1e-6 ? (trCrossMsaTrips / catMsaTrips[0]) : 0.0;
+
+      var totUnitsEff = Math.max(1e-9, catUnitsArr[0] + catUnitsArr[1] + catUnitsArr[2] + catUnitsArr[3]);
+      var effSharesW = [
+        catUnitsArr[0] / totUnitsEff,
+        catUnitsArr[1] / totUnitsEff,
+        catUnitsArr[2] / totUnitsEff,
+        catUnitsArr[3] / totUnitsEff
+      ];
+      var allWeighted = (
+        effSharesW[0] * times[0] +
+        effSharesW[1] * times[1] +
+        effSharesW[2] * times[2] +
+        effSharesW[3] * times[3]
+      );
+
+      var segFlow = new Float64Array(catalogLen);
+      var segTrFlow = new Float64Array(catalogLen);
+      for (var ep = 0; ep < M; ep++) {
+        var ci = edgeCatIdx[ep];
+        if (ci >= 0 && ci < catalogLen) {
+          segFlow[ci] += usageEdges[ep];
+          segTrFlow[ci] += usageTransit[ep];
+        }
+      }
+
+      var bGates = simNet.border_gates || [];
+      var gateInH = new Float64Array(bGates.length);
+      var gateOutH = new Float64Array(bGates.length);
+      for (var bgI = 0; bgI < bGates.length; bgI++) {
+        var gObj = bGates[bgI];
+        var sInG = 0.0, sOutG = 0.0;
+        for (var gi1 = 0; gi1 < gObj.in_e.length; gi1++) sInG += usageEdges[gObj.in_e[gi1]] * scaleMultAll;
+        for (var go1 = 0; go1 < gObj.out_e.length; go1++) sOutG += usageEdges[gObj.out_e[go1]] * scaleMultAll;
+        gateInH[bgI] = sInG;
+        gateOutH[bgI] = sOutG;
+      }
+
+      var landyFlow = 0.0;
+      var repFallbackFlow = 0.0;
+      var nameIdxList = [];
+      for (var nk = 0; nk < names.length; nk++) {
+        if (usageNames[nk] > 0.01) {
+          nameIdxList.push(nk);
+          if (isLandyName[nk]) landyFlow += usageNames[nk];
+          if (isRepName[nk]) repFallbackFlow += usageNames[nk];
+        }
+      }
+      var republiqueFlow = (repAxisLen > 1.0) ? (repFlowLen / repAxisLen) : repFallbackFlow;
+      /* Temps commercial BUS dans le sens Quatre-Chemins -> Mairie (voie réservée RD 20 vs chaussée mixte S0) */
+      var busRep4cMairieS = 0.0;
+      var hasRepForbid = false;
+      var qBusNow = isPeak ? P.rep_bus_uvp_peak : P.rep_bus_uvp_offpeak;
+      var rhoBusNow = Math.min(0.5, qBusNow / 600.0);
+      for (var ebr = 0; ebr < M; ebr++) {
+        if ((edgeFlags[ebr] & 64) !== 0) {
+          hasRepForbid = true;
+          if (!repOnewayActive && openEval[ebr]) {
+            var spdCar = Math.max(5.0, spd[ebr]);
+            var tCarMove = Math.max(0.0, curTt[ebr] - edgeJDel[ebr]);
+            var tCarFree = edgeLen[ebr] / (spdCar / 3.6);
+            var congRatioC = Math.max(1.0, tCarMove / Math.max(0.1, tCarFree));
+            var tBusBase = edgeLen[ebr] / (Math.min(spdCar, P.rep_bus_mixed_max_kmh) / 3.6);
+            busRep4cMairieS += tBusBase * (1.0 + 0.85 * (congRatioC - 1.0)) + edgeJDel[ebr];
+          } else {
+            busRep4cMairieS += (edgeLen[ebr] / (P.rep_bus_free_kmh / 3.6)) * (1.0 + 0.15 * rhoBusNow) + P.rep_bus_signal_factor * edgeJDel[ebr];
+          }
+        }
+      }
+      if (hasRepForbid) busRep4cMairieS += P.rep_bus_stop_dwell_s;
+      nameIdxList.sort(function (a, b) { return usageNames[b] - usageNames[a]; });
+      var top5 = [];
+      for (var tk = 0; tk < Math.min(5, nameIdxList.length); tk++) {
+        var idxN = nameIdxList[tk];
+        top5.push({ nom: names[idxN], val: usageNames[idxN] });
+      }
+
+      return {
+        times: times,
+        timesRestants: timesRestants,
+        partRestante: partRestante,
+        nOk: catNOk.slice(),
+        allWeighted: allWeighted,
+        meanRhoTransit: meanRhoTr,
+        inMailleTransit: inMailleTr,
+        totTrSteps: totTrW,
+        transitCommuneS: transitCommuneS,
+        trCrossShare: trCrossShare,
+        vehTrReseauH: trTotalEq * scaleMultAll,
+        vkmTrQuartiers: vkmTrQuartiers,
+        vehReseauH: vehReseauEq * scaleMultAll,
+        vehCommuneH: vehCommuneEq * scaleMultAll,
+        vehLocauxH: Math.max(0.0, vehReseauEq - trTotalEq) * scaleMultAll,
+        vehKmUrbainH: urbVkmFinalH,
+        stockVehUrbain: urbVhtFinalH,
+        vitMoyUrbaineKmh: urbVhtFinalH > 1e-4 ? (urbVkmFinalH / urbVhtFinalH) : 0.0,
+        landyFlow: landyFlow,
+        republiqueFlow: republiqueFlow,
+        busRep4cMairieS: busRep4cMairieS,
+        scaleMult: scaleMultAll,
+        segFlow: segFlow,
+        segTrFlow: segTrFlow,
+        usageTransit: usageTransit, catEdges: catEdges, catMsaTrips: catMsaTrips.slice(),
+        gateInH: gateInH,
+        gateOutH: gateOutH,
+        top5: top5
+      };
+    }
+
+    var CAT_SHIFT_MULTS = [1.00, 0.75, 0.85, 1.10];
+    var evalCache = {}, planId = [0, 0, 0, 0];
+
+    function computeExogenousPulls(scIdx, nCustomRules, repOnewayActive) {
+      /* v47 : la bascule EDP (vélo/trottinette) est un logit par paire (computeEdpPairFactors) ; les pulls
+         scalaires restants se limitent au bonus des aménagements manuels (flux locaux/échanges, c > 0). */
+      var liveBonus = (scIdx === 0 && nCustomRules > 0) ? Math.min(0.035, 0.012 * nCustomRules) : 0.0;
+      return [
+        0.0,
+        Math.min(P.modal_shift_max, Math.max(0.0, liveBonus * CAT_SHIFT_MULTS[1])),
+        Math.min(P.modal_shift_max, Math.max(0.0, liveBonus * CAT_SHIFT_MULTS[2])),
+        Math.min(P.modal_shift_max, Math.max(0.0, liveBonus * CAT_SHIFT_MULTS[3]))
+      ];
+    }
+
+    /* v48 : logit EDP incrémental par sous-flottes (vélo + trottinette électrique) & confort RD 20 spatialisé
+       — miroir exact bit-à-bit des helpers Python (SRC-20). */
+    function fBikeDist(dM) {
+      var d = dM / 1000.0;
+      if (d <= (P.edp_bike_min_km || 3.0)) return 1.0;
+      if (d >= (P.edp_bike_max_km || 6.0)) return 0.0;
+      return ((P.edp_bike_max_km || 6.0) - d) / ((P.edp_bike_max_km || 6.0) - (P.edp_bike_min_km || 3.0));
+    }
+    function fTrotDist(dM) {
+      var d = dM / 1000.0;
+      if (d <= (P.trot_min_km || 4.0)) return 1.0;
+      if (d >= (P.trot_max_km || 8.0)) return 0.0;
+      return ((P.trot_max_km || 8.0) - d) / ((P.trot_max_km || 8.0) - (P.trot_min_km || 4.0));
+    }
+    function edpModeLogitShare(dM, vKmh, kComfort) {
+      var dKm = Math.max(0.05, dM / 1000.0);
+      var tCar = dKm / (P.car_ref_speed_kmh || 16.0) * 60.0 + (P.car_access_min || 3.0);
+      var tMode = dKm / Math.max(1.0, vKmh) * 60.0 * kComfort + (P.edp_access_min || 2.5);
+      var z = Math.max(-60.0, Math.min(60.0, (P.theta_edp || 0.80) * (tMode - tCar)));
+      return 1.0 / (1.0 + Math.exp(z));
+    }
+    function edpIncrementalUnit(dM, kEff) {
+      if (dM <= 0.0) return 0.0;
+      var k0 = (P.edp_comfort || [1.25, 1.16, 1.08, 1.02])[0] || 1.25;
+      if (kEff >= k0 - 1e-12) return 0.0;
+      var w = (P.edp_w_trott === undefined) ? 0.45 : P.edp_w_trott;
+      var phi = (P.edp_phi_car === undefined) ? 0.71 : P.edp_phi_car;
+      var vBike = P.edp_v_bike || 13.5;
+      var vTrot = P.edp_v_trott || 18.0;
+      var fb = fBikeDist(dM);
+      var ft = fTrotDist(dM);
+      var dpBike = fb > 0.0 ? (Math.max(0.0, edpModeLogitShare(dM, vBike, kEff) - edpModeLogitShare(dM, vBike, k0)) * fb) : 0.0;
+      var dpTrot = ft > 0.0 ? (phi * Math.max(0.0, edpModeLogitShare(dM, vTrot, kEff) - edpModeLogitShare(dM, vTrot, k0)) * ft) : 0.0;
+      return (1.0 - w) * dpBike + w * dpTrot;
+    }
+    function normNiveauVelo(niveau) {
+      return (P.edp_lambda_levels && P.edp_lambda_levels[niveau]) ? niveau : (P.niveau_velo || 'central');
+    }
+    function computeEdpPairFactors(scIdx, nCustomRules, repOnewayActive, niveauVelo) {
+      var lamTab = (P.edp_lambda_levels && P.edp_lambda_levels[normNiveauVelo(niveauVelo)]) || P.edp_lambda;
+      var out = [];
+      var kArr = P.edp_comfort || [1.25, 1.16, 1.08, 1.02];
+      var kBase = kArr[Math.max(0, Math.min(3, scIdx))] || 1.25;
+      var kRepMin = P.edp_rep_comfort || 0.93;
+      for (var c = 0; c < 4; c++) {
+        var pairs = od[CATS[c]] || [];
+        var asc = (P.edp_asc || [0, 0.16, 0.16, 0.30])[c] || 0.0;
+        var lam = (lamTab && lamTab[scIdx] && lamTab[scIdx][c] !== undefined) ? lamTab[scIdx][c] : 1.0;
+        var arr = [];
+        for (var i = 0; i < pairs.length; i++) {
+          var dM = pairs[i].length > 5 ? pairs[i][5] : 0.0;
+          var v = 0.0;
+          if (asc > 0.0 && lam > 0.0 && dM > 0.0) {
+            var rAff = (repOnewayActive && pairs[i].length > 3) ? Math.min(1.0, Math.max(0.0, pairs[i][3])) : 0.0;
+            var kEff = (repOnewayActive && rAff > 0.0) ? (kBase * (1.0 - (1.0 - kRepMin) * rAff)) : kBase;
+            var uInc = edpIncrementalUnit(dM, kEff);
+            if (uInc > 0.0) v = Math.min(asc, lam * uInc);
+          }
+          arr.push(Math.round(v * 1e6) / 1e6);
+        }
+        out.push(arr);
+      }
+      return out;
+    }
+
+    function computeEndogenousPushes(exoEv, refEv, isPeak) {
+      /* v46 : le « bonus ratrun » (report modal) est supprimé — l'évaporation de Cairns est un retrait de
+         demande appliqué dans solveEquilibriumWithWardrop/evaluateCore, pas un report vers un mode. */
+      var rhoDiff = Math.max(0.0, exoEv.meanRhoTransit - Math.max(0.65, refEv.meanRhoTransit));
+      var pushes = [0.0, 0.0, 0.0, 0.0];
+      for (var c = 0; c < 4; c++) {
+        var notFaster = exoEv.times[c] >= refEv.times[c] * 0.999;
+        var pen = Math.max(0.0, (exoEv.times[c] / Math.max(1.0, refEv.times[c])) - 1.0);
+        var pushTime = P.modal_shift_elasticity * Math.max(0.0, pen - P.modal_shift_threshold) * CAT_SHIFT_MULTS[c];
+        var pushCong = (isPeak && notFaster) ? (P.modal_shift_cong_sens * rhoDiff * CAT_SHIFT_MULTS[c]) : 0.0;
+        pushes[c] = pushTime + pushCong;
+      }
+      return pushes;
+    }
+
+    function solveEquilibriumWithWardrop(scState, periodMode, refEv, scIdx, nCustom, l15Active, repOnewayActive, wardropMode, niveauVelo) {
+      var prdM = periodMode || 'peak';
+      var isPeak = (prdM !== 'offpeak');
+      var wMode = wardropMode || P.wardrop_mode || 'symetrique';
+      var pullExo = computeExogenousPulls(scIdx, nCustom, repOnewayActive);
+      var edpByCat = computeEdpPairFactors(scIdx, nCustom, repOnewayActive, niveauVelo);
+      var exoEv = evaluateCore(scState, prdM, pullExo, l15Active, repOnewayActive, undefined, edpByCat);
+      if (scIdx === 0 && nCustom === 0 && !repOnewayActive && !l15Active) {
+        return { ev: exoEv, shifts: pullExo };
+      }
+      var penTrEvap = Math.max(0.0, (exoEv.times[0] / Math.max(1.0, refEv.times[0])) - 1.0);
+      var ratShareS0Ev = Math.min(1.0, (refEv.inMailleTransit || 0.0) / Math.max(25.0, refEv.totTrSteps || 25.0));
+      var evapRate = (penTrEvap > (P.evap_trigger_pen || 0.15) && ratShareS0Ev > 0.05)
+        ? ((P.evap_cairns_rate || 0.175) * ratShareS0Ev * Math.min(1.0, (penTrEvap - P.evap_trigger_pen) / 0.35)) : 0.0;
+      if (evapRate > 0.0) {
+        exoEv = evaluateCore(scState, prdM, pullExo, l15Active, repOnewayActive, evapRate, edpByCat);
+      }
+      var pushEndo = computeEndogenousPushes(exoEv, refEv, isPeak);
+      var anyEndo = (pushEndo[0] > 0.0005 || pushEndo[1] > 0.0005 || pushEndo[2] > 0.0005 || pushEndo[3] > 0.0005);
+      if (!anyEndo) {
+        return { ev: exoEv, shifts: pullExo };
+      }
+      var trialShifts = [0, 0, 0, 0];
+      for (var c = 0; c < 4; c++) {
+        trialShifts[c] = Math.min(P.modal_shift_max, Math.max(0.0, pullExo[c] + pushEndo[c]));
+      }
+      var trialEv = evaluateCore(scState, prdM, trialShifts, l15Active, repOnewayActive, evapRate, edpByCat);
+
+      if (wMode === 'off') {
+        return { ev: trialEv, shifts: trialShifts };
+      }
+
+      var needReeval = false;
+      var maxCat = (wMode === 'transit') ? 1 : 4;
+      for (var cw = 0; cw < maxCat; cw++) {
+        if (wMode === 'transit' && l15Active) continue;
+        if (pushEndo[cw] <= 0.0005) continue;
+        var dRaw = exoEv.times[cw] - refEv.times[cw];
+        var dDrop = Math.max(0.0, exoEv.times[cw] - trialEv.times[cw]);
+        var alphaC = 1.0;
+        if (dRaw <= 0.0 && trialEv.times[cw] < Math.min(refEv.times[cw], exoEv.times[cw])) {
+          alphaC = 0.0;
+        } else if (dRaw > 0.0 && dDrop > 0.0) {
+          alphaC = dRaw / (dRaw + dDrop);
+        }
+        if (alphaC < 0.92) {
+          trialShifts[cw] = Math.min(P.modal_shift_max, Math.max(0.0, pullExo[cw] + alphaC * pushEndo[cw]));
+          needReeval = true;
+        }
+      }
+      if (needReeval) {
+        trialEv = evaluateCore(scState, prdM, trialShifts, l15Active, repOnewayActive, evapRate, edpByCat);
+      }
+      return { ev: trialEv, shifts: trialShifts };
+    }
+
+    function rulesSignature(rulesList) {
+      if (!rulesList || !rulesList.length) return 'none';
+      return rulesList
+        .map(function (r) { return r.key + ':' + r.action + ':' + (r.direction || '') + ':' + (r.scope || ''); })
+        .sort()
+        .join('|');
+    }
+
+    function simulate(scIdx, periodMode, liveRulesList, l15Active, repOnewayActive, repParvisActive, wardropMode, niveauVelo) {
+      /* v58 : niveauVelo = 'prudent' | 'central' | 'optimiste' (défaut : P.niveau_velo) */
+      var nivV = normNiveauVelo(niveauVelo);
+      var prdM = periodMode || 'peak';
+      var isPeak = (prdM !== 'offpeak');
+      var wMode = wardropMode || P.wardrop_mode || 'symetrique';
+      var effParvis = !!(repOnewayActive && repParvisActive);
+      var rSig = rulesSignature(liveRulesList);
+      var l15Tag = l15Active ? 'l1' : 'l0';
+      var repTag = repOnewayActive ? (effParvis ? 'r2' : 'r1') : 'r0';
+      var cacheKey = scIdx + 'p' + planId[scIdx] + '_' + prdM + '_' + rSig + '_' + l15Tag + '_' + repTag + '_' + wMode + '_' + nivV;
+      if (evalCache[cacheKey]) return evalCache[cacheKey];
+
+      var t0Perf = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      var shares = getFixedSharesJs();
+      var nCustom = liveRulesList ? liveRulesList.length : 0;
+
+      var s0BaseKey = '0_' + prdM + '_none_l0_r0';
+      var refS0Ev;
+      if (evalCache[s0BaseKey]) {
+        refS0Ev = evalCache[s0BaseKey].ev;
+      } else {
+        var s0State = buildScenarioState(0, null, false, false);
+        var edpS0 = computeEdpPairFactors(0, 0, false);
+        var s0Core = evaluateCore(s0State, prdM, [0, 0, 0, 0], false, false, undefined, edpS0);
+        var s0OffForPk = isPeak ? evaluateCore(s0State, 'offpeak', [0, 0, 0, 0], false, false, undefined, edpS0) : s0Core;
+        evalCache[s0BaseKey] = {
+          ev: s0Core,
+          refS0: s0Core,
+          offEv: s0OffForPk,
+          shares: shares,
+          periodMode: prdM,
+          localFixed: true,
+          modalShiftPct: 0.0,
+          l15TransitShiftPct: 0.0,
+          l15ExchShiftPct: 0.0,
+          l15Active: false,
+          repOnewayActive: false,
+          repParvisActive: false,
+          elapsedMs: 0
+        };
+        refS0Ev = s0Core;
+      }
+
+      if (scIdx === 0 && rSig === 'none' && !l15Active && !repOnewayActive) {
+        var tEnd0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+        evalCache[s0BaseKey].elapsedMs = Math.round(tEnd0 - t0Perf);
+        return evalCache[s0BaseKey];
+      }
+
+      var scState = buildScenarioState(scIdx, liveRulesList, repOnewayActive, effParvis);
+      var solvedMain = solveEquilibriumWithWardrop(scState, prdM, refS0Ev, scIdx, nCustom, l15Active, repOnewayActive, wMode, nivV);
+      var finalEv = solvedMain.ev;
+      var shifts = solvedMain.shifts;
+
+      var offEv = finalEv;
+      if (isPeak) {
+        var s0OffKey = '0_offpeak_none_l0_r0';
+        var refOff = evalCache[s0OffKey] ? evalCache[s0OffKey].ev : evaluateCore(buildScenarioState(0, null, false, false), 'offpeak', [0, 0, 0, 0], false, false, undefined, computeEdpPairFactors(0, 0, false));
+        offEv = solveEquilibriumWithWardrop(scState, 'offpeak', refOff, scIdx, nCustom, l15Active, repOnewayActive, wMode, nivV).ev;
+      }
+
+      /* v46 : captations effectives moyennes = cap_max * capture_factor(Delta-t) * aff (publication au manifeste) */
+      var l15TrCap = l15Active ? (P.l15_max_capture[0] * catMeanAffEff[0]) : 0.0;
+      var repTrCap = repOnewayActive ? (P.rep_corridor_max_capture[0] * (1.0 - Math.exp(-(P.ms_cap_k || 4.0) * Math.max(0.0, P.rep_dt_bus_rel || 0.0))) * catMeanRepAff[0]) : 0.0;
+      var l15ExchCap = l15Active ? (0.5 * (P.l15_max_capture[1] * catMeanAffEff[1] + P.l15_max_capture[2] * catMeanAffEff[2])) : 0.0;
+      var totTrShift = 1.0 - (1.0 - shifts[0]) * (1.0 - l15TrCap) * (1.0 - repTrCap);
+
+      var tEnd = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      var bundle = {
+        ev: finalEv,
+        refS0: refS0Ev,
+        offEv: offEv,
+        shares: shares,
+        modalShiftPct: Math.round(totTrShift * 1000) / 10,
+        l15TransitShiftPct: Math.round(l15TrCap * 1000) / 10,
+        l15ExchShiftPct: Math.round(l15ExchCap * 1000) / 10,
+        l15Active: !!l15Active,
+        repOnewayActive: !!repOnewayActive,
+        repParvisActive: effParvis,
+        wardropMode: wMode,
+        niveauVelo: nivV,
+        periodMode: prdM,
+        localFixed: true,
+        blockedRules: scState.blockedRules || {},
+        elapsedMs: Math.round(tEnd - t0Perf)
+      };
+      evalCache[cacheKey] = bundle;
+      return bundle;
+    }
+
+    function findNameIndex(streetNameStr) {
+      if (!streetNameStr || streetNameStr === '(sans nom)') return -1;
+      for (var i = 0; i < names.length; i++) {
+        if (names[i] === streetNameStr) return i;
+      }
+      return -1;
+    }
+
+    function getSegmentAxisInfo(catIdx) {
+      if (catIdx < 0 || catIdx >= catalogLen) return { bidir: true, dx: 0.0, dy: -1.0, corridorLen: 1 };
+      var cGrp = corridorCats[catIdx] || [catIdx];
+      return {
+        bidir: !!catBidirS0[catIdx],
+        dx: catFwdVec[catIdx * 2] || 0.0,
+        dy: catFwdVec[catIdx * 2 + 1] || 0.0,
+        corridorLen: cGrp.length
+      };
+    }
+
+    /* v63 (essai) : règle S1 de la v58 (scenario1), portée dans la page et recalculable sur n'importe quel réseau de départ.
+       K = simNet.plan : {t:[1 si rue traversante candidate], b:[quartier], r:[1 si résidentielle ou non classée]} par brin.
+       ctx = {regles, rep, parvis, fixe:{indices de brins à ne pas toucher}} ; sources = moteurs dont on moyenne le trafic (un par tirage). */
+    var NB_RUES = 10, VAGUES = 3, ITER_VAGUE = 7, PART_MAX = 0.16;
+    function traficBase(state, rep, iters) {
+      var ev = evaluateCore(state, 'peak', [0, 0, 0, 0], false, rep, undefined, computeEdpPairFactors(0, 0, rep), iters);
+      var loc = new Float64Array(M), w = [0, 0.2, 0.2, 0.6];
+      for (var c = 1; c < 4; c++) { var d = ev.catMsaTrips[c]; if (d > 0) for (var e = 0; e < M; e++) loc[e] += P.transit_equiv_units * w[c] * ev.catEdges[c][e] / d; }
+      return { tr: ev.usageTransit, loc: loc, u: P.transit_equiv_units };
+    }
+    var edpMemo = {};
+    function edpPlan(sc, rep) { var k = sc + '_' + rep; return edpMemo[k] || (edpMemo[k] = computeEdpPairFactors(sc, 0, rep)); }
+    function evalPlan0() { var ev = evaluateCore(buildScenarioState(0, null, false, false), 'peak', [0, 0, 0, 0], false, false, undefined, edpPlan(0, false)); return { q: ev.vkmTrQuartiers, t: ev.times[3], v: ev.vehCommuneH }; }
+    function evalPlan(brins, ctx) { /* pointe, sans report de dissuasion : sert seulement à classer les plans */
+      var st = buildScenarioState(0, ctx.regles || [], !!ctx.rep, !!ctx.parvis);
+      brins.forEach(function (e) { st.openEval[e] = 0; st.openLoc[e] = 0; });
+      var ev = evaluateCore(st, 'peak', [0, 0, 0, 0], false, !!ctx.rep, undefined, edpPlan(1, !!ctx.rep));
+      return { q: ev.vkmTrQuartiers, t: ev.times[3], v: ev.vehCommuneH };
+    }
+    function candidats(ctx) { /* rues à double sens, hors bus et hors brins fixés ; 4 façons de les orienter ; chaque carrefour reste relié */
+      var K = simNet.plan, st = buildScenarioState(0, ctx.regles || [], !!ctx.rep, !!ctx.parvis), open = st.openLoc, by = {}, out = [], fixe = ctx.fixe || {};
+      for (var e = 0; e < M; e++) if (K.t[e] && !K.bus[e] && !fixe[e] && open[e]) {
+        var L = edgeRevList[e], r = -1; if (L) for (var i = 0; i < L.length; i++) if (open[L[i]] && !K.bus[L[i]]) { r = L[i]; break; }
+        if (r > e) (by[edgeNameIdx[e]] = by[edgeNameIdx[e]] || []).push([e, r]);
+      }
+      for (var nm in by) {
+        var p = by[nm], y = p.map(function (z) { return (nodeLat[edgeU[z[0]]] + nodeLat[edgeV[z[0]]]) / 2; }), x = p.map(function (z) { return (nodeLon[edgeU[z[0]]] + nodeLon[edgeV[z[0]]]) / 2; });
+        var ns = Math.max.apply(0, y) - Math.min.apply(0, y) > (Math.max.apply(0, x) - Math.min.apply(0, x)) * 0.657, o = p.map(function (_, i) { return i; }).sort(function (a, b) { return ns ? y[a] - y[b] : x[a] - x[b]; });
+        for (var m = 0; m < (p.length >= 3 ? 4 : 2); m++) out.push({ nom: +nm, mode: m, brins: o.map(function (j, i) {
+          var e = p[j][0], d = ns ? nodeLat[edgeV[e]] - nodeLat[edgeU[e]] : nodeLon[edgeV[e]] - nodeLon[edgeU[e]], s = (m & 1 ? 1 : -1) * (m >= 2 && i >= Math.floor(p.length / 2) ? -1 : 1);
+          return d * s < 0 ? p[j][0] : p[j][1]; }) });
+      }
+      return out;
+    }
+    function relie(brins, ctx) { /* retire du plan les brins qui isoleraient un carrefour */
+      var st = buildScenarioState(0, ctx.regles || [], !!ctx.rep, !!ctx.parvis), open = st.openLoc, base = nbRelies(open);
+      return brins.filter(function (e) { open[e] = 0; if (nbRelies(open) < base) { open[e] = 1; return false; } return true; });
+    }
+    function nbRelies(open) {
+      var F = new Uint8Array(N), B = new Uint8Array(N), q = [bfsAnchor], n = 0, u, x; F[bfsAnchor] = 1;
+      while (q.length) { u = q.pop(); for (x = headOut[u]; x !== -1; x = nextOut[x]) if (open[x] && !F[edgeV[x]]) { F[edgeV[x]] = 1; q.push(edgeV[x]); } }
+      q = [bfsAnchor]; B[bfsAnchor] = 1;
+      while (q.length) { u = q.pop(); for (x = headIn[u]; x !== -1; x = nextIn[x]) if (open[x] && !B[edgeU[x]]) { B[edgeU[x]] = 1; q.push(edgeU[x]); } }
+      for (u = 0; u < N; u++) n += F[u] & B[u]; return n;
+    }
+    function poserPlan(sc, brins) {
+      var bit = 1 << sc, off = {};
+      brins.forEach(function (e) { off[e] = 1; });
+      for (var e = 0; e < M; e++) {
+        edgeOpenMask[e] = (edgeOpenMask[e] & ~bit) | (((edgeOpenMask[e] & 1) && !off[e]) ? bit : 0);
+        edgeLocMask[e] = (edgeLocMask[e] & ~bit) | (((edgeLocMask[e] & 1) && !off[e]) ? bit : 0);
+      }
+      planId[sc]++;
+    }
+    function planSensUniques(ctx, trafic) {
+      var K = simNet.plan, st = buildScenarioState(0, ctx.regles || [], !!ctx.rep, !!ctx.parvis), open = st.openLoc, removed = [], actives = [], seenA = {}, fixe = ctx.fixe || {};
+      trafic = trafic || function (state, iters) { return traficBase(state, !!ctx.rep, iters); };
+      var base = accessibles(), byName = {};
+      for (var e = 0; e < M; e++) if (K.t[e] && open[e] && !fixe[e] && !(ctx.bus && K.bus[e])) (byName[edgeNameIdx[e]] = byName[edgeNameIdx[e]] || []).push(e);
+      function accessibles() { return nbRelies(open); }
+      function rev(e) { var L = edgeRevList[e]; if (L) for (var i = 0; i < L.length; i++) if (open[L[i]]) return L[i]; return -1; }
+      function couper(e, nm) { open[e] = 0; if (accessibles() < base) { open[e] = 1; return false; } st.openEval[e] = 0; removed.push(e); return true; }
+      var t = trafic(st, 0);
+      for (var w = 0; w < VAGUES && actives.length < NB_RUES; w++) {
+        var quota = Math.ceil((NB_RUES - actives.length) / (VAGUES - w)), cap = 0.55 * PART_MAX * t.u, S = [];
+        for (var nm in byName) {
+          if (seenA[nm]) continue;
+          var sc = 0, ml = 0, mt = 0;
+          byName[nm].forEach(function (e) {
+            var c = t.tr[e]; if (!open[e] || rev(e) < 0 || c <= 0.05) return;
+            var l = t.loc[e], q = c / (c + l + 1e-6); ml = Math.max(ml, l); mt = Math.max(mt, c);
+            sc += c * q * q * (K.b[e] > 0 ? 1.35 : 1) * (K.r[e] ? 1.30 : 1.05);
+          });
+          if (sc > 0 && (ml <= cap || (ml <= 1.6 * cap && mt >= 1.35 * ml))) S.push([nm, sc]);
+        }
+        S.sort(function (a, b) { return b[1] - a[1]; });
+        for (var k = 0, placed = 0; k < S.length && placed < quota; k++) {
+          var seen = {}, pr = [], nmK = S[k][0], x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+          byName[nmK].forEach(function (e) {
+            var a = edgeU[e], b = edgeV[e], key = Math.min(a, b) + '_' + Math.max(a, b), r = open[e] ? rev(e) : -1; if (r < 0 || seen[key]) return; seen[key] = 1;
+            var y = (nodeLat[a] + nodeLat[b]) / 2, x = (nodeLon[a] + nodeLon[b]) / 2; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); pr.push({ e: e, r: r, x: x, y: y });
+          });
+          if (!pr.length) continue;
+          var ns = (y1 - y0) > (x1 - x0) * 0.657, f = 0, bk = 0;
+          var da = function (e) { return ns ? nodeLat[edgeV[e]] - nodeLat[edgeU[e]] : nodeLon[edgeV[e]] - nodeLon[edgeU[e]]; };
+          pr.sort(function (a, b) { return ns ? a.y - b.y : a.x - b.x; });
+          pr.forEach(function (p) { if (da(p.e) >= 0) { f += t.tr[p.e]; bk += t.tr[p.r]; } else { bk += t.tr[p.e]; f += t.tr[p.r]; } });
+          var anti = f >= bk ? -1 : 1, ok = false;
+          pr.forEach(function (p, i) {
+            var sg = anti * (pr.length >= 3 && i >= Math.floor(pr.length / 2) ? -1 : 1), cut = da(p.e) * sg < 0 ? p.e : p.r, oth = cut === p.e ? p.r : p.e;
+            if (couper(cut)) ok = true; else if (t.tr[oth] > 0.15 && couper(oth)) ok = true;
+          });
+          if (ok) { seenA[nmK] = 1; actives.push(+nmK); placed++; }
+        }
+        if (w < VAGUES - 1 && actives.length < NB_RUES) t = trafic(st, ITER_VAGUE);
+      }
+      return { brins: removed, rues: actives.map(function (i) { return names[i]; }) };
+    }
+
+    return {
+      simulate: simulate, planSensUniques: planSensUniques, evalPlan: evalPlan, evalPlan0: evalPlan0, candidats: candidats, relie: relie, traficBase: traficBase, noms: names, poserPlan: poserPlan, etat: buildScenarioState,
+      findNameIndex: findNameIndex,
+      getSegmentAxisInfo: getSegmentAxisInfo
+    };
+  }

@@ -1,0 +1,10 @@
+// compare deux moteurs sur beaucoup de situations : node cmp.js a.js b.js tirage(s)
+const fs=require('fs'),T0=(process.env.TIRAGES||'../../projet auber circu v62/tirages')+'/od_';const raw=fs.readFileSync(__dirname+'/../sources/donnees_v64.json','utf8');
+const mk=(f,t)=>{const D=JSON.parse(raw),S=D.sim;if(t>0){const o=JSON.parse(fs.readFileSync(T0+t+'.json'));S.od=o.od;S.params.transit_equiv_units=+o.units.toFixed(4)}const E=new Function(fs.readFileSync(f,'utf8')+';return createTrafficEngine')()(S,D.cat.length);E.D=D;return E};
+let n=0,bad=0,max=0,ta=0,tb=0;const cmp=(a,b,p)=>{if(a&&typeof a==='object'){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))cmp(a[k],b[k],p+'/'+k);return}n++;if(!Object.is(a,b)){bad++;const r=typeof a==='number'?Math.abs(a-b)/Math.max(1e-9,Math.abs(a)):1;if(r>max){max=r;console.log('ecart',p,a,b)}}};
+for(const t of process.argv[4].split(',').map(Number)){const A=mk(process.argv[2],t),B=mk(process.argv[3],t),C=A.D.cat,rg=nom=>({key:C.find(c=>c.nom===nom)?.id||nom,nom,action:'filter',scope:'street',nameIdx:A.findNameIndex(nom),catIdx:C.findIndex(c=>c.nom===nom)});
+ const noms=[...new Set(C.map(c=>c.nom))].filter(x=>x!=='(sans nom)'),R=[[],[rg(noms[(7*t+3)%noms.length])],[rg(noms[(11*t+40)%noms.length]),rg(noms[(5*t+90)%noms.length])]];
+ const go=(l,f)=>{let s=Date.now();const a=f(A);ta+=Date.now()-s;s=Date.now();const b=f(B);tb+=Date.now()-s;cmp(a,b,t+':'+l)};
+ [[0,'peak',0,0,0],[1,'peak',0,0,1],[2,'hpm',1,0,0],[3,'offpeak',0,1,0],[3,'peak',1,1,2],[2,'hps',0,1,1],[1,'offpeak',1,0,2]].forEach(([s,p,l,r,q])=>go([s,p,l,r,q],E=>E.simulate(s,p,R[q],!!l,!!r,!!r,'symetrique',undefined)));
+ for(const c of[{regles:[],rep:false,parvis:false,l15:false,bus:true},{regles:R[1],rep:true,parvis:true,l15:true,bus:true}]){const P=A.planPublie();go('trafic',E=>{const x=E.traficPlan(P,c,7);return x});go('eval',E=>E.evalPlan(P,c))}
+}console.log(`tirages ${process.argv[4]} : ${n} valeurs, ${bad} differentes, ecart relatif max ${max} | v64 ${ta} ms, v65 ${tb} ms`);

@@ -1,0 +1,18 @@
+13825,13830d13824
+<     print("\nFourchette de report vélo (prudent / central / optimiste) en cours...", flush=True)
+<     _run_niveaux(
+<         pairs_by_cat, pair_l15_aff, pair_rep_aff, pair_pend_cos, pair_od_dist, {"off": base_off_nol15, "pk": base_pk_nol15},
+<         {**{("off", i): r["res"] for i, r in enumerate(results)}, **{("pk", i): r["res_peak"] for i, r in enumerate(peak_results)}},
+<         garder_bench=True,
+<     )
+13874a13869,13878
+>             _nl = {n: i for i, n in enumerate(G_full.nodes)}; _g = getattr(p_i, "guided", None) or []
+>             _od = {}
+>             for c_n in ("transit_pur", "echange_sortant", "echange_entrant", "interne"):
+>                 _w = get_cat_pair_weights(p_i, c_n)
+>                 _od[c_n] = [[_nl[o], _nl[d_], round(float(aff_l15_i[c_n][j]), 3), round(float(aff_rep_i[c_n][j]), 3), round(float(pend_i[c_n][j]), 3), int(dist_i[c_n][j]), round(float(_w[j]), 6), (int(_g[j]) if c_n == "transit_pur" and j < len(_g) else 0)] for j, (o, d_) in enumerate(p_i[c_n])]
+>             json.dump({"units": TRANSIT_EQUIV_UNITS, "scale": demand_scale_h, "nodes": [[round(float(G_full.nodes[n]["y"]), 6), round(float(G_full.nodes[n]["x"]), 6)] for n in G_full.nodes], "od": _od}, open(f"od_{rep_i}.json", "w"))
+>             TRANSIT_EQUIV_UNITS = u_main_v57
+>             print("OD", rep_i, flush=True)
+>             if rep_i == n_seeds - 1: raise SystemExit(0)
+>             continue
