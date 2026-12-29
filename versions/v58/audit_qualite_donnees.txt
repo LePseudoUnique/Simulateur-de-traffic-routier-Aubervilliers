@@ -1,0 +1,57 @@
+================================================================================
+AUDIT AUTOMATIQUE DE QUALITÉ & VALIDATION EMPIRIQUE (v58) — AUBERVILLIERS
+Intégrité mathématique interne : 15/15 OK | Validation empirique & sensibilité : 1/6 OK
+================================================================================
+
+--- A. INTÉGRITÉ MATHÉMATIQUE, TOPOLOGIQUE & COMPTABLE INTERNE ---
+[OK]   I01_CONNEXITE — Forte connexité & couverture des 4 scénarios (S0..S3)
+       460 nœuds internes fortement connexes préservés dans S0, S1, S2 et S3.
+[OK]   I02_SUPERBLOCKS — Proportionnalité des mailles Est-Canal (Lambert-93)
+       21 mailles (429 ha cumulés, min=15.0 ha, max=32.8 ha).
+[OK]   I03_OD_ROUTABILITE — Routabilité à 100 % des paires Origine-Destination
+       transit_pur: 681/681, echange_sortant: 200/200, echange_entrant: 200/200, interne: 578/578
+[OK]   I04_CONSERVATION_FLUX — Conservation des débits (voirie commune <= réseau régional)
+       S0 pointe : réseau=11645 véh/h, voirie urbaine=8285 véh/h, locaux=6009 véh/h.
+[OK]   I05_LOI_DE_LITTLE — Cohérence Loi de Little (parcours urbain / stock simultané = vitesse moyenne)
+       S0 pointe : 9997 km cumulés/h / 580.9 véh. simultanés = 17.2 km/h.
+[OK]   I06_COHERENCE_PONDERATION — Exactitude comptable des moyennes pondérées tous-motifs
+       Tous flux recomposé = 1084.15 s vs 1084.15 s ; synthèse locale = 841.59 s vs 841.59 s.
+[OK]   I07_PARAM_OFFRE_BUS_RD20 — Conformité paramétrique des constantes bus RD 20 injectées (SRC-17, non observé)
+       Paramétrage interne ~612 bus/j (seuil programme CD93 > 600) ; temps bus 4C->Mairie S0 pointe = 466 s (contrôle de paramétrage, non une validation terrain).
+[OK]   I08_INTEGRITE_FRONTIERES — Absence de confusion estimation/mesure aux portes & isolement A86
+       56 brins frontières dont 2 brin(s) A86 isolés ; zéro estimation maquillée en comptage.
+[OK]   I09_EQUILIBRE_WARDROP — Absence d'accélération artificielle du transit par sur-évaporation (Wardrop)
+       Mode Wardrop = 'symetrique' (transit hors pointe S0=961.0 s -> S2=981.4 s).
+[OK]   I10_EQUILIBRE_PORTES — Équilibre aller/retour des grandes portes urbaines (anti-couture)
+       40 portes regroupées sans déséquilibre primaire.
+[OK]   I11_TRACABILITE_SOURCES — Complétude du registre de transparence (26 blocs Officiel / Scrapé / Hypothèse)
+       26 blocs documentés (SRC-01 à SRC-26).
+[OK]   I12_EVAPORATION_CAIRNS — Évaporation de Cairns contenue dans les bornes littérature (<= 25 % du trafic affecté)
+       Retrait max = 0.0 % du transit (0.0 % du trafic affecté).
+[OK]   I13_BORNES_REPORT_MODAL — Bornes physiques du report modal (M15 <= 12 % GPE & ancrage logit EDP v48)
+       Captation M15 transit = 7.3 % (<= 12 %) ; S0 EDP = 0.00 % ; transit EDP = 0.0 %.
+[OK]   I58_FOURCHETTE_REPORT — Fourchette de report vélo ordonnée et niveau actif identique au bloc multi-graines (v58)
+       Trajets voiture internes retirés en S2 (pointe) : prudent 7.2 % / central 10.6 % / optimiste 13.9 %.
+[OK]   I14_ABSENCE_DOUBLONS_GRAPHE — Absence d'arêtes raccourcis superposées sur la voirie structurante (simplify unique)
+       0 raccourci fantôme sur 239 arêtes trunk/primary/secondary touchant Aubervilliers.
+
+--- B. VALIDATION EMPIRIQUE HORS CALAGE & ROBUSTESSE AUX HYPOTHÈSES ---
+[OK]   V01_FLUX_LOCAL_INSEE_EGT — Cohérence resserrée du socle local tous-motifs avec INSEE RP2023 + EGT ([3 600 ; 6 200] véh/h)
+       Flux local pointe S0 = 6009 véh/h (base bottom-up ~13853 VP navetteurs/j + motifs secondaires VUL/école/achats x1.38). Conforme à la fenêtre tous-motifs.
+[WARN] V02_RD20_PLAGE_NON_CIRCULAIRE — Plage observée RD 20 (10 000–15 000 véh/j) vérifiée SANS auto-validation circulaire
+       Équiv. journalier simulé RD 20 = ~9,413 véh/j (HORS 10 000–15 000 ; comptage oct. 2022 = 11 900 véh/j) — évalué hors mono-calage circulaire.
+[WARN] V03_VALIDATION_HOLDOUT — Validation empirique sur sections de comptage indépendantes mises de côté (Hold-out >= 2 sections, MdAPE <= 25 %)
+       13 section(s) indépendante(s) en hold-out : erreur médiane MdAPE = 26.7 % (<= 25 % exigé), GEH moyen = 7.45.
+[WARN] V04_COUVERTURE_FRONTIERES — Couverture minimale de comptages réels aux portes frontières (>= 3 portes mesurées)
+       0/56 brin(s) frontière(s) avec comptage réel dans comptages_frontieres.csv (WARN : échelle horaire nominale 72,0 non recalée aux portes).
+[WARN] V05_STABILITE_SENSIBILITE — Tenue des verdicts face à l'incertitude sur le transit, le socle local et la pointe (>= 70 % sur >= 9 configs)
+       Sur 9 configurations paramétriques : S2 tient dans 0 % des cas, S3 tient dans 0 % des cas (max = 0 %).
+[WARN] V06_QUALITE_CALAGE — Qualité du calage : GEH des sections de calage <= 15 et volume de transit identifié
+       41 section(s) de calage ; GEH max calage = 27.50 (seuil 15) ; extrapolation WLS = 33 u. ; volume de transit identifié par les données.
+
+SYNTHÈSE DES SOURCES & STATUT DE VALIDATION :
+  - Socle local fixe INSEE RP2023 + motifs secondaires : 34.78 u. (x1.38 tous-motifs).
+  - Transit extérieur : 32.61 u. (flux INSEE / Roissy ajustés sur 6 comptages réels par sens (RD 20, RN 2, RD 27) et 35 volumes de l'étude Systra).
+  - Sections observées : 41 en calage / 13 en validation indépendante hold-out -> validation_comptages_sections.csv.
+  - Faisceau de sensibilité : 9 configuration(s) testée(s) -> sensibilite_scenarios.csv.
+================================================================================

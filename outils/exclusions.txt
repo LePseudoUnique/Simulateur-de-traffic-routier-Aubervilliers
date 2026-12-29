@@ -1,0 +1,13 @@
+# Fichiers jamais copiés dans ce dépôt public. Un motif par ligne : <nom du dossier>/<chemin>, * accepté.
+*API_KEY*
+*/.env
+*donnees_locales_ne_pas_publier*
+*donnees_tomtom_locales_ne_pas_publier*
+*.part
+*__pycache__*
+v89/methode_direct.md                          # chiffres tirés d'un export TomTom
+v89/sources/terrain/preparer_export_tomtom.py  # taux tirés d'un export TomTom
+v55/cache/6276ab824337c4c43068f7c428f2001c896927f0.json  # emails et téléphones d'établissements
+collecteur_bus_v1/collecteur_bus_v1.zip        # doublon du dossier, avec les réponses ci-dessous
+collecteur_bus_v1/tests/exemple-reponse-*.json # réponses brutes d'IDFM : licence à vérifier
+preparation_v73/sauvegarde_v73.tgz             # doublon de la version 73

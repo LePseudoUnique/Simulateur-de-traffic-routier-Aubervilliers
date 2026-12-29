@@ -1,0 +1,43 @@
+sans actuel - rien                 q -6.0 ± 1.7    int -0.6 ± 0.1    vcom -1.4 ± 0.1   
+sans garde - rien                  q -1.9 ± 1.4    int -0.8 ± 0.1    vcom -1.3 ± 0.1   
+rep actuel - rien                  q -7.2 ± 1.3    int -0.8 ± 0.2    vcom -1.2 ± 0.1   
+rep garde - rien                   q -3.4 ± 1.5    int -0.8 ± 0.2    vcom -1.2 ± 0.1   
+rep recalcul_rep - rien            q -2.9 ± 1.8    int -1.0 ± 0.2    vcom -1.1 ± 0.1   
+   recalcul - garde                q 0.5 ± 0.7     int -0.2 ± 0.1    vcom 0.0 ± 0.0    
+travaux actuel - rien              q -8.7 ± 1.7    int 0.6 ± 0.1     vcom 0.3 ± 0.1    
+travaux garde - rien               q -5.2 ± 1.7    int 0.8 ± 0.1     vcom 0.3 ± 0.1    
+travaux recalcul_travaux - rien    q -5.2 ± 1.7    int 0.8 ± 0.1     vcom 0.3 ± 0.1    
+   recalcul - garde                q 0.0 ± 0.0     int 0.0 ± 0.0     vcom 0.0 ± 0.0    
+ferme1 actuel - rien               q -4.6 ± 1.9    int -0.2 ± 0.1    vcom -0.6 ± 0.1   
+ferme1 garde - rien                q 3.0 ± 2.0     int -0.2 ± 0.1    vcom -0.6 ± 0.1   
+ferme1 recalcul_ferme1 - rien      q -6.7 ± 2.7    int 2.5 ± 0.4     vcom -0.4 ± 0.1   
+   recalcul - garde                q -9.7 ± 3.4    int 2.7 ± 0.4     vcom 0.2 ± 0.1    
+ferme2 actuel - rien               q -7.2 ± 1.1    int -0.1 ± 0.1    vcom -0.8 ± 0.1   
+ferme2 garde - rien                q -0.9 ± 1.0    int -0.1 ± 0.1    vcom -0.6 ± 0.1   
+ferme2 recalcul_ferme2 - rien      q -0.9 ± 1.0    int -0.3 ± 0.1    vcom -0.6 ± 0.1   
+   recalcul - garde                q 0.1 ± 0.4     int -0.1 ± 0.1    vcom 0.0 ± 0.0    
+ferme3 actuel - rien               q -7.7 ± 1.1    int -0.1 ± 0.1    vcom -0.7 ± 0.1   
+ferme3 garde - rien                q -2.0 ± 1.0    int -0.0 ± 0.1    vcom -0.6 ± 0.1   
+ferme3 recalcul_ferme3 - rien      q -1.1 ± 1.3    int -0.2 ± 0.1    vcom -0.6 ± 0.1   
+   recalcul - garde                q 0.9 ± 0.6     int -0.2 ± 0.1    vcom 0.0 ± 0.0    
+ferme4 actuel - rien               q -11.6 ± 2.3   int 0.2 ± 0.2     vcom -0.8 ± 0.1   
+ferme4 garde - rien                q -3.8 ± 1.9    int -0.2 ± 0.1    vcom -0.7 ± 0.1   
+ferme4 recalcul_ferme4 - rien      q -7.4 ± 1.9    int 0.1 ± 0.2     vcom -0.7 ± 0.1   
+   recalcul - garde                q -3.6 ± 0.9    int 0.3 ± 0.1     vcom -0.0 ± 0.0   
+ferme5 actuel - rien               q -6.3 ± 1.6    int -0.6 ± 0.1    vcom -0.8 ± 0.1   
+ferme5 garde - rien                q -4.3 ± 1.3    int -0.4 ± 0.1    vcom -0.7 ± 0.1   
+ferme5 recalcul_ferme5 - rien      q -4.3 ± 1.3    int -0.4 ± 0.1    vcom -0.7 ± 0.1   
+   recalcul - garde                q 0.0 ± 0.0     int 0.0 ± 0.0     vcom 0.0 ± 0.0    
+ferme6 actuel - rien               q -9.3 ± 2.0    int -0.3 ± 0.2    vcom -0.9 ± 0.1   
+ferme6 garde - rien                q -3.9 ± 2.0    int -0.3 ± 0.2    vcom -0.7 ± 0.0   
+ferme6 recalcul_ferme6 - rien      q -3.9 ± 2.0    int -0.3 ± 0.2    vcom -0.7 ± 0.0   
+   recalcul - garde                q 0.0 ± 0.0     int 0.0 ± 0.0     vcom 0.0 ± 0.0    
+--- recalcul - publié (actuel)
+rep          q 4.4 ± 1.7     int -0.3 ± 0.2    vcom 0.0 ± 0.1    
+travaux      q 3.5 ± 1.4     int 0.1 ± 0.1     vcom 0.1 ± 0.1    
+ferme1       q -2.1 ± 2.9    int 2.8 ± 0.4     vcom 0.2 ± 0.1    
+ferme2       q 6.3 ± 1.7     int -0.1 ± 0.1    vcom 0.2 ± 0.1    
+ferme3       q 6.5 ± 1.4     int -0.1 ± 0.1    vcom 0.1 ± 0.1    
+ferme4       q 4.2 ± 1.3     int -0.1 ± 0.1    vcom 0.1 ± 0.1    
+ferme5       q 2.0 ± 1.0     int 0.2 ± 0.1     vcom 0.2 ± 0.1    
+ferme6       q 5.3 ± 1.9     int 0.0 ± 0.2     vcom 0.2 ± 0.1    

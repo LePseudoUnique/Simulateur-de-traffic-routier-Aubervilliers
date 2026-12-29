@@ -1,0 +1,21 @@
+{
+ "co2": {
+  "vmin": 10, "vmax": 130,
+  "source_consommation": "Ministère chargé des transports, fiche « Valeurs recommandées pour le calcul socio-économique », version du 3 mai 2019, page 5 (courbes COPERT). https://www.ecologie.gouv.fr/sites/default/files/documents/V.3.pdf",
+  "source_vitesse_mini": "Cerema, « Émissions routières des polluants atmosphériques : courbes et facteurs d'influence » : courbes données de 10 à 130 km/h. https://www.cerema.fr/fr/actualites/emissions-routieres-polluants-atmospheriques-courbes",
+  "milliards_km_2024": {"ess": 156.2, "die": 251.8, "hnr": 29.9, "hr": 11.25, "ele": 13.25},
+  "source_parc": "SDES, bilan de la circulation 2024, repris par le CCFA (parc x kilométrage annuel moyen). ele comprend les autres énergies hors GPL. https://ccfa.fr/wp-content/uploads/2026/05/CCFA-2025-FR-53-54.pdf",
+  "hybrides": {"hnr": 0.6667, "hr": 0.5},
+  "source_hybrides": "SDES, Datalab essentiel n° 312, juillet 2023 : une hybride émet un tiers de moins qu'une essence comparable, une hybride rechargeable moitié moins. https://www.statistiques.developpement-durable.gouv.fr/sites/default/files/2023-07/datalab_essentiel_312_freins_baisse_emissions_ges_parc_automobile_juillet2023_0.pdf",
+  "evolution_2015_2024": {"ess": 0.921, "die": 0.96},
+  "source_evolution": "Consommations moyennes du SDES (même document que le parc) : essence 7,61 L en 2012, 6,90 en 2019, 6,72 en 2024 ; gazole 6,35, 5,96 et 5,93. Valeur de 2015 interpolée entre 2012 et 2019 : hypothèse.",
+  "kg_par_unite": {"ess": 2.69, "die": 3.1, "ele": 0.0519},
+  "source_kg": "ADEME, Base Carbone, éléments 13988 (essence E10, kgCO2e par litre), 25775 (gazole B7) et 43642 (électricité 2024, mix moyen, par kWh). Combustion et production du carburant. https://data.ademe.fr/datasets/base-carboner"
+ },
+ "accidents": {
+  "annee_debut": 2018, "annee_fin": 2025, "distance_m": 40, "trafic_mini": 5,
+  "exposants": {"bas": 0.25, "central": 0.5, "haut": 0.8},
+  "source_accidents": "ONISR, base nationale des accidents corporels (accidents_aubervilliers.csv).",
+  "source_exposants": "Haut : Høye et Hesjevoll 2020, routes à deux voies, accidents corporels, 0,795 (0,741 à 0,850), https://doi.org/10.1016/j.aap.2020.105668. Central : Elvik et Bjørnskau 2017, piétons et cyclistes, trafic motorisé 0,50 (0,38 à 0,62), https://doi.org/10.1016/j.ssci.2015.07.017 ; même valeur retrouvée dans les données d'Aubervilliers toutes rues confondues. Bas : données d'Aubervilliers à type de rue égal, environ 0,26."
+ }
+}

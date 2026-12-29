@@ -1,0 +1,233 @@
+{
+ "note": "v71 : chaque tronçon ferme le sens u -> v. inverse : la rue était déjà à sens unique, elle passe de v vers u.",
+ "troncons": [
+  {
+   "u": 544469628,
+   "v": 255690075,
+   "rue": "Chemin du Haut Saint-Denis",
+   "inverse": true
+  },
+  {
+   "u": 10738186075,
+   "v": 10738186082,
+   "rue": "Cours du Fort",
+   "inverse": false
+  },
+  {
+   "u": 574738741,
+   "v": 574738782,
+   "rue": "Rue Alexandre Dumas",
+   "inverse": false
+  },
+  {
+   "u": 485598748,
+   "v": 6399996903,
+   "rue": "Rue Alfred Jarry",
+   "inverse": false
+  },
+  {
+   "u": 6399996903,
+   "v": 599914851,
+   "rue": "Rue Alfred Jarry",
+   "inverse": false
+  },
+  {
+   "u": 599914851,
+   "v": 485598745,
+   "rue": "Rue Alfred Jarry",
+   "inverse": false
+  },
+  {
+   "u": 485598745,
+   "v": 255691254,
+   "rue": "Rue Alfred Jarry",
+   "inverse": false
+  },
+  {
+   "u": 255691254,
+   "v": 255691223,
+   "rue": "Rue Alfred Jarry",
+   "inverse": false
+  },
+  {
+   "u": 255691223,
+   "v": 255691225,
+   "rue": "Rue Alfred Jarry",
+   "inverse": false
+  },
+  {
+   "u": 10738186079,
+   "v": 10738186083,
+   "rue": "Rue Anna Coleman Ladd",
+   "inverse": false
+  },
+  {
+   "u": 10738186082,
+   "v": 10738186083,
+   "rue": "Rue Anna Coleman Ladd",
+   "inverse": false
+  },
+  {
+   "u": 255691254,
+   "v": 485598810,
+   "rue": "Rue Arthur Rimbaud",
+   "inverse": true
+  },
+  {
+   "u": 255691225,
+   "v": 485598706,
+   "rue": "Rue Charles Baudelaire",
+   "inverse": true
+  },
+  {
+   "u": 256325782,
+   "v": 3801062007,
+   "rue": "Rue Ernest Prévost",
+   "inverse": true
+  },
+  {
+   "u": 574738604,
+   "v": 574737633,
+   "rue": "Rue Hélène Cochennec",
+   "inverse": false
+  },
+  {
+   "u": 574738528,
+   "v": 574738604,
+   "rue": "Rue Hélène Cochennec",
+   "inverse": false
+  },
+  {
+   "u": 574738403,
+   "v": 574738528,
+   "rue": "Rue Hélène Cochennec",
+   "inverse": false
+  },
+  {
+   "u": 574739682,
+   "v": 574738403,
+   "rue": "Rue Hélène Cochennec",
+   "inverse": false
+  },
+  {
+   "u": 1216316761,
+   "v": 574739682,
+   "rue": "Rue Hélène Cochennec",
+   "inverse": false
+  },
+  {
+   "u": 2676877826,
+   "v": 1216316761,
+   "rue": "Rue Hélène Cochennec",
+   "inverse": false
+  },
+  {
+   "u": 255094434,
+   "v": 255094446,
+   "rue": "Rue Lécuyer",
+   "inverse": true
+  },
+  {
+   "u": 255094446,
+   "v": 255094444,
+   "rue": "Rue Lécuyer",
+   "inverse": true
+  },
+  {
+   "u": 2629994430,
+   "v": 2294650373,
+   "rue": "Rue Madeleine Vionnet",
+   "inverse": false
+  },
+  {
+   "u": 574738741,
+   "v": 574738658,
+   "rue": "Rue Molière",
+   "inverse": false
+  },
+  {
+   "u": 634984881,
+   "v": 574738658,
+   "rue": "Rue Molière",
+   "inverse": false
+  },
+  {
+   "u": 1908583293,
+   "v": 1908583310,
+   "rue": "Rue Paul Lafargue",
+   "inverse": true
+  },
+  {
+   "u": 256242291,
+   "v": 256242162,
+   "rue": "Rue Schaeffer",
+   "inverse": true
+  },
+  {
+   "u": 256241842,
+   "v": 256241851,
+   "rue": "Rue Schaeffer",
+   "inverse": true
+  },
+  {
+   "u": 256241851,
+   "v": 355306921,
+   "rue": "Rue Schaeffer",
+   "inverse": true
+  },
+  {
+   "u": 256325712,
+   "v": 348221763,
+   "rue": "Rue des Cités",
+   "inverse": true
+  },
+  {
+   "u": 348221763,
+   "v": 5303751353,
+   "rue": "Rue des Cités",
+   "inverse": true
+  },
+  {
+   "u": 5303751353,
+   "v": 256325225,
+   "rue": "Rue des Cités",
+   "inverse": true
+  },
+  {
+   "u": 256325225,
+   "v": 255094630,
+   "rue": "Rue des Cités",
+   "inverse": true
+  },
+  {
+   "u": 255094630,
+   "v": 255094478,
+   "rue": "Rue des Cités",
+   "inverse": true
+  },
+  {
+   "u": 346737028,
+   "v": 866561037,
+   "rue": "Rue du Goulet",
+   "inverse": true
+  },
+  {
+   "u": 866561037,
+   "v": 256243332,
+   "rue": "Rue du Goulet",
+   "inverse": true
+  },
+  {
+   "u": 256243332,
+   "v": 256242291,
+   "rue": "Rue du Goulet",
+   "inverse": true
+  },
+  {
+   "u": 255094410,
+   "v": 574737633,
+   "rue": "Rue Élisée Reclus",
+   "inverse": true
+  }
+ ]
+}

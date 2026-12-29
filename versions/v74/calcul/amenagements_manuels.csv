@@ -1,0 +1,6 @@
+# Règles manuelles d'aménagement (séparateur ';')
+# Colonnes : actif;rue_contient;action;direction;note
+# action : oneway | twoway | filter | close | calm20 | reopen
+# direction (pour action=oneway) : ns (nord->sud), sn (sud->nord), we (ouest->est), ew (est->ouest)
+actif;rue_contient;action;direction;note
+# 0;Avenue de la République;oneway;sn;Exemple : sens unique vers Quatre-Chemins (désactivé par défaut)

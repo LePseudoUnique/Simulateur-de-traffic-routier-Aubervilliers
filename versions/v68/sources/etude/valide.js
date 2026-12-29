@@ -1,0 +1,7 @@
+/* Vérification sur les tirages mis de côté, calcul complet de la page (simulate). node valide.js plans.json sortie.json */
+const {Worker,isMainThread,parentPort,workerData:w}=require('worker_threads'),fs=require('fs'),L=require('./lib');
+if(!isMainThread){const {ctxs,plans,per}=w.job;parentPort.on('message',t=>{const M=L.moteur(t),o={};for(const c in ctxs)for(const p in plans){if(plans[p].ctx&&!plans[p].ctx.includes(c))continue;const x=ctxs[c];
+  let b;if(plans[p].brins){M.poserPlan(1,plans[p].brins)}b=M.simulate(plans[p].brins?1:0,per,x.regles||[],false,!!x.rep,!!x.parvis,M.S.params.wardrop_mode,undefined);const e=b.ev,z=b.refS0;
+  o[c+'/'+p]={q:L.pc(e.vkmTrQuartiers,z.vkmTrQuartiers),int:L.pc(e.times[3],z.times[3]),vcom:L.pc(e.vehCommuneH,z.vehCommuneH),sort:L.pc(e.times[1],z.times[1]),qa:e.vkmTrQuartiers,q0:z.vkmTrQuartiers}}parentPort.postMessage({t,o})})}
+else{const job=JSON.parse(fs.readFileSync(process.argv[2])),q=[...job.tirages],R={};let act=0;for(let i=0;i<4;i++){const k=new Worker(__filename,{workerData:{job}});act++;const nx=()=>{if(q.length)k.postMessage(q.shift());else{k.terminate();if(!--act)fin()}};k.on('error',e=>{throw e});k.on('message',({t,o})=>{R[t]=o;nx()});nx()}
+ function fin(){fs.writeFileSync(process.argv[3],JSON.stringify(R));const T=Object.keys(R);for(const k of Object.keys(R[T[0]]))console.log(k.padEnd(26),['q','int','vcom','sort'].map(m=>{const s=L.st(T.map(t=>R[t][k][m]));return m+' '+s[0].toFixed(1)+' ± '+(s[1]/Math.sqrt(T.length)).toFixed(1)}).join('   '))}}

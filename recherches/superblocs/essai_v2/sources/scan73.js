@@ -1,0 +1,4 @@
+const L=require('./outils73.js'),fs=require('fs');(async()=>{const D=L.diagonales(),p12=L.p12(),P=L.pool(4),T=[5,6,7,8];const o={};
+const A={seules:L.acces([],[]).k,avec12:L.acces(p12,[]).k};console.log(D.length,'candidats, accès',A);
+for(const [nom,b] of [['seules',[]],['avec12',p12]]){const z=await P.ev({b,it:10},T);const R=await Promise.all(D.map(async d=>{const ban=L.bans(d);const ac=L.acces(b,ban);if(ac.k>A[nom])return null;const x=await P.ev({b,ban,it:10},T);return{n:d.n,k:d.k,rues:d.rues,m:x.m,g:x.m[0]-z.m[0],dt:x.m[1]-z.m[1],j:L.J(x.m,1)-L.J(z.m,0)}}));
+o[nom]=R.filter(Boolean).sort((a,b)=>a.j-b.j);console.log('\n'+nom,'base',z.m.map(v=>v.toFixed(1)),'accès refusés',R.filter(x=>!x).length);o[nom].slice(0,14).forEach(r=>console.log(r.n+'/'+r.k,'transit',r.g.toFixed(1),'durée',r.dt.toFixed(1),'note',r.j.toFixed(1),r.rues.join(' × ')));fs.writeFileSync('scan73.json',JSON.stringify(o))}P.fin()})()

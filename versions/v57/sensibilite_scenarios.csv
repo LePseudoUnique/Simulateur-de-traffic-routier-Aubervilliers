@@ -1,0 +1,28 @@
+﻿config_id;scenario;unites_transit;mult_local_tous_motifs;unites_locales;facteur_pointe;ecart_transit_commune_pct;variation_veh_commune_pct;ecart_quartiers_pct;ecart_interne_pct;ecart_desserte_pct;ok_transit;ok_quartiers;ok_habitants;ok_global
+1;S1 - Sens uniques + DSC vélo;30.8;1.38;34.776;2.4;50.36;-2.7;6.92;6.92;0.48;OK;NON;NON;NON
+1;S2 - Filtres modaux;30.8;1.38;34.776;2.4;83.4;-2.88;39.35;12.49;1.42;OK;NON;NON;NON
+1;S3 - Filtres + 20 km/h;30.8;1.38;34.776;2.4;54.57;-5.21;-19.88;5.15;0.57;OK;OK;NON;NON
+2;S1 - Sens uniques + DSC vélo;25.0;1.38;34.776;2.4;42.62;-2.85;0.16;3.85;0.36;OK;NON;NON;NON
+2;S2 - Filtres modaux;25.0;1.38;34.776;2.4;29.87;-2.53;9.51;0.69;0.11;OK;NON;OK;NON
+2;S3 - Filtres + 20 km/h;25.0;1.38;34.776;2.4;47.27;-5.13;-23.15;4.05;0.75;OK;OK;NON;NON
+3;S1 - Sens uniques + DSC vélo;41.6;1.38;34.776;2.4;42.63;-2.06;23.39;18.52;0.83;OK;NON;NON;NON
+3;S2 - Filtres modaux;41.6;1.38;34.776;2.4;44.56;-1.87;12.5;12.91;0.84;OK;NON;NON;NON
+3;S3 - Filtres + 20 km/h;41.6;1.38;34.776;2.4;153.8;-3.91;26.1;27.04;2.66;OK;NON;NON;NON
+4;S1 - Sens uniques + DSC vélo;30.8;1.0;25.2;2.4;64.0;-1.96;53.56;12.46;1.46;OK;NON;NON;NON
+4;S2 - Filtres modaux;30.8;1.0;25.2;2.4;64.07;-2.68;38.29;11.63;1.47;OK;NON;NON;NON
+4;S3 - Filtres + 20 km/h;30.8;1.0;25.2;2.4;52.75;-4.85;-14.03;7.98;1.33;OK;NON;NON;NON
+5;S1 - Sens uniques + DSC vélo;30.8;1.65;41.58;2.4;49.73;-3.02;5.71;6.15;-0.35;OK;NON;NON;NON
+5;S2 - Filtres modaux;30.8;1.65;41.58;2.4;62.85;-3.89;31.38;6.97;-0.01;OK;NON;NON;NON
+5;S3 - Filtres + 20 km/h;30.8;1.65;41.58;2.4;53.29;-5.64;-20.82;3.21;-0.78;OK;OK;NON;NON
+6;S1 - Sens uniques + DSC vélo;30.8;1.38;34.776;2.05;48.9;-2.88;26.13;6.18;0.98;OK;NON;NON;NON
+6;S2 - Filtres modaux;30.8;1.38;34.776;2.05;28.89;-4.41;-3.0;1.57;0.85;OK;NON;NON;NON
+6;S3 - Filtres + 20 km/h;30.8;1.38;34.776;2.05;54.59;-5.72;-12.7;7.52;1.88;OK;NON;NON;NON
+7;S1 - Sens uniques + DSC vélo;30.8;1.38;34.776;2.75;56.17;-0.59;15.5;9.98;-0.11;OK;NON;NON;NON
+7;S2 - Filtres modaux;30.8;1.38;34.776;2.75;98.05;-1.64;45.96;16.02;0.9;OK;NON;NON;NON
+7;S3 - Filtres + 20 km/h;30.8;1.38;34.776;2.75;106.79;-3.91;20.96;15.21;0.58;OK;NON;NON;NON
+8;S1 - Sens uniques + DSC vélo;25.0;1.65;41.58;2.05;26.44;-2.9;4.32;1.49;-0.02;OK;NON;OK;NON
+8;S2 - Filtres modaux;25.0;1.65;41.58;2.05;17.33;-3.53;-20.81;-2.05;-0.36;OK;OK;OK;OK
+8;S3 - Filtres + 20 km/h;25.0;1.65;41.58;2.05;34.51;-5.69;-34.99;1.94;0.24;OK;OK;NON;NON
+9;S1 - Sens uniques + DSC vélo;41.6;1.0;25.2;2.75;43.6;-2.49;19.89;17.13;0.79;OK;NON;NON;NON
+9;S2 - Filtres modaux;41.6;1.0;25.2;2.75;85.09;-1.28;25.55;21.36;1.91;OK;NON;NON;NON
+9;S3 - Filtres + 20 km/h;41.6;1.0;25.2;2.75;86.64;-3.71;-14.75;14.75;0.99;OK;NON;NON;NON

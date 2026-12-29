@@ -1,0 +1,47 @@
+1 +q6 transit -0.0 interne +-1.7 160s
+2 +q41 transit -1.0 interne +-1.7 300s
+3 +q19 transit -1.8 interne +-1.5 432s
+4 +q1 transit -9.7 interne +0.7 561s
+5 +q45 transit -10.2 interne +0.8 702s
+6 +q7 transit -25.8 interne +10.7 845s
+7 +q2 transit -36.1 interne +45.5 1021s
+8 +q3 transit -48.0 interne +134.3 1192s
+9 +q46 transit -48.4 interne +134.3 1382s
+10 +q40 transit -48.5 interne +134.4 1565s
+11 +q20 transit -48.6 interne +134.5 1766s
+12 +q10 transit -48.7 interne +135.5 1953s
+13 +q5 transit -49.0 interne +136.3 2120s
+14 +q43 transit -49.4 interne +136.3 2283s
+15 +q15 transit -49.5 interne +136.3 2419s
+16 +q9 transit -49.6 interne +137.0 2556s
+17 +q17 transit -50.0 interne +138.2 2669s
+18 +q21 transit -49.3 interne +138.2 2757s
+19 +q53 transit -49.3 interne +138.3 2834s
+20 +q11 transit -48.7 interne +138.3 2904s
+21 +q8 transit -46.8 interne +139.3 2960s
+22 +q14 transit -45.0 interne +139.7 3003s
+23 +q4 transit -42.7 interne +143.2 3023s
+0 transit 2.4 interne -1.7
+1 transit -0.0 interne -1.7
+2 transit -1.0 interne -1.7
+3 transit -1.8 interne -1.5
+4 transit -9.7 interne 0.7
+5 transit -10.2 interne 0.8
+6 transit -25.8 interne 10.7
+7 transit -36.1 interne 45.5
+8 transit -48.0 interne 134.3
+9 transit -48.4 interne 134.3
+10 transit -48.5 interne 134.4
+11 transit -48.6 interne 134.5
+12 transit -48.7 interne 135.5
+13 transit -49.0 interne 136.3
+14 transit -49.4 interne 136.3
+15 transit -49.5 interne 136.3
+16 transit -49.6 interne 137.0
+17 transit -50.0 interne 138.2
+18 transit -49.3 interne 138.2
+19 transit -49.3 interne 138.3
+20 transit -48.7 interne 138.3
+21 transit -46.8 interne 139.3
+22 transit -45.0 interne 139.7
+23 transit -42.7 interne 143.2

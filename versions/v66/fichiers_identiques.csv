@@ -1,0 +1,10 @@
+fichier;identique_a;sha1
+sources/attributs_brins.json;versions/v64/sources/attributs_brins.json;4c55f0e160d4112c1885ae30aa3ef5683acb8726
+sources/donnees_v64.json;versions/v64/sources/donnees_v64.json;c43a20189a356cf4712eb2c1b1836dc9854022a8
+sources/leaflet.js;versions/v59/sources/leaflet.js;5a640ff863e7902a8cac2ce6ba37c87b30677761
+sources/moteur_v65.js;versions/v65/sources/moteur_v65.js;0e661fee33346becf61d572c887095254cf07f85
+sources/quartiers_par_troncon.json;versions/v61/sources/quartiers_par_troncon.json;5f98d571c1fe18ab8fd68c590d9f30cc25b3d724
+sources/ui_base_v65.html;versions/v65/sources/ui.html;ebd6112285fa2860f5772ef5fddd1b113e5ab4e2
+sources/etude/meta.json;versions/v62/tirages/meta.json;5bb9ceec051d6c6eac53eb7a747fb9b3a39b6747
+sources/etude/moteur.js;versions/v64/sources/etude/moteur.js;d772959a74aadc8f440d94f923e38513923f1e8a
+sources/etude/valA.json;versions/v64/sources/etude/valA.json;43b4e87aa6f7617a51b3f357816368229eef0c71

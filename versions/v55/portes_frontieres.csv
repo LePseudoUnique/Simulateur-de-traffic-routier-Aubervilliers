@@ -1,0 +1,69 @@
+﻿porte_id;nom;type_voie;reseau;lat;lon;entrant_estime_vpj;sortant_estime_vpj;entrant_simule_pointe_vh;sortant_simule_pointe_vh;entrant_vpj;sortant_vpj;source
+P01;Avenue de la Porte d'Aubervilliers / Avenue Victor Hugo;primary;voirie_urbaine;48.90186;2.370292;18000;18000;436.4;598.5;;;estimation
+P02;Avenue de la Porte d'Aubervilliers / Avenue Victor Hugo;primary;voirie_urbaine;48.90186;2.370292;18000;18000;158.7;487.9;;;estimation
+P03;Avenue Jean Jaurès;primary;voirie_urbaine;48.90751;2.396247;18000;18000;268.2;2.6;;;estimation
+P04;Avenue Jean Jaurès / Avenue de la Porte de la Villette;primary;voirie_urbaine;48.901227;2.389352;0;27000;0.0;1140.0;;;estimation
+P05;Boulevard de la Commanderie / Boulevard Félix Faure;secondary;voirie_urbaine;48.902047;2.385006;12000;12000;292.9;657.8;;;estimation
+P06;Tunnel de la Courneuve;motorway;autoroute_denivelee;48.922177;2.377515;20000;0;458.9;0.0;;;estimation
+P07;Tunnel de la Courneuve;motorway;autoroute_denivelee;48.921882;2.378263;0;20000;0.0;539.7;;;estimation
+P08;Avenue Jean Jaurès / Avenue Paul Vaillant Couturier;primary;voirie_urbaine;48.918116;2.407657;18000;0;1140.7;0.0;;;estimation
+P09;Avenue Jean Jaurès;primary;voirie_urbaine;48.906512;2.395202;18000;0;1234.6;0.0;;;estimation
+P10;Boulevard Anatole France;primary;voirie_urbaine;48.91948;2.38265;9000;9000;980.3;663.5;;;estimation
+P11;Boulevard Anatole France;primary;voirie_urbaine;48.91948;2.38265;9000;9000;626.7;177.3;;;estimation
+P12;Avenue Jean Jaurès;primary;voirie_urbaine;48.914755;2.40422;0;18000;0.0;495.1;;;estimation
+P13;Avenue de la République;secondary;voirie_urbaine;48.903626;2.392035;6000;6000;427.4;868.4;;;estimation
+P14;Rue du Landy;secondary;voirie_urbaine;48.91538;2.366546;6000;6000;286.9;162.2;;;estimation
+P15;Rue de Saint-Denis / Chemin d'Aubervilliers / Rue de Saint-Denis;secondary;voirie_urbaine;48.923092;2.370385;6000;6000;501.4;277.2;;;estimation
+P16;Rue Francis de Pressensé;secondary;voirie_urbaine;48.922074;2.367598;6000;6000;80.4;361.7;;;estimation
+P17;Rue de Crèvecœur;secondary;voirie_urbaine;48.919485;2.382608;6000;6000;365.6;8.7;;;estimation
+P18;Rue Danielle Casanova / Rue de Crèvecœur;secondary;voirie_urbaine;48.919321;2.385005;6000;6000;561.4;389.5;;;estimation
+P19;Rue de Saint-Denis / Chemin d'Aubervilliers / Rue de Saint-Denis;secondary;voirie_urbaine;48.922603;2.371587;6000;6000;114.2;1.0;;;estimation
+P20;Avenue de la Division Leclerc;secondary;voirie_urbaine;48.914825;2.404168;12000;0;448.4;0.0;;;estimation
+P21;Boulevard de la Commanderie / Boulevard Félix Faure;secondary;voirie_urbaine;48.902047;2.385006;6000;6000;49.3;512.9;;;estimation
+P22;Rue de Crèvecœur;secondary;voirie_urbaine;48.919321;2.385005;6000;6000;89.6;237.1;;;estimation
+P23;Rue de Crèvecœur;secondary;voirie_urbaine;48.919692;2.380594;6000;6000;9.3;69.1;;;estimation
+P24;Rue du Landy;secondary;voirie_urbaine;48.915377;2.366705;6000;6000;217.5;58.3;;;estimation
+P25;Rue Raspail / Rue Charles Tillon;tertiary;voirie_urbaine;48.921736;2.394465;3500;3500;224.9;148.3;;;estimation
+P26;Avenue du Général de Gaulle;tertiary;voirie_urbaine;48.921874;2.367112;3500;3500;169.0;0.0;;;estimation
+P27;Rue Raspail;tertiary;voirie_urbaine;48.921736;2.394465;3500;3500;184.1;3.0;;;estimation
+P28;Rue Francis de Pressensé;secondary;voirie_urbaine;48.923141;2.370279;0;6000;0.0;79.5;;;estimation
+P29;Rue Francis de Pressensé;secondary;voirie_urbaine;48.923207;2.370175;6000;0;362.7;0.0;;;estimation
+P30;Avenue de la Division Leclerc;secondary;voirie_urbaine;48.913219;2.408472;0;6000;0.0;618.2;;;estimation
+P31;Rue Gaétan Lamy / Rue Cristino Garcia;tertiary;voirie_urbaine;48.916434;2.366299;0;3500;0.0;0.7;;;estimation
+P32;Quai Adrien Agnés / Avenue du Général de Gaulle;tertiary;voirie_urbaine;48.921296;2.366266;3500;0;21.4;0.0;;;estimation
+P33;Rue Gaétan Lamy;tertiary;voirie_urbaine;48.916434;2.366299;0;3500;0.0;21.3;;;estimation
+P34;Rue Madeleine Vionnet / Rue de la Gare;residential;voirie_urbaine;48.901913;2.372808;1600;1600;40.7;0.0;;;estimation
+P35;Rue de Saint-Gobain;unclassified;voirie_urbaine;48.912828;2.366237;1500;1500;55.7;1.9;;;estimation
+P36;Rue des Fillettes;unclassified;voirie_urbaine;48.905382;2.365959;1500;1500;1.0;1.9;;;estimation
+P37;Rue des Francs Tireurs;residential;voirie_urbaine;48.919827;2.380049;800;800;11.7;1.0;;;estimation
+P38;Rue de Valmy;residential;voirie_urbaine;48.921582;2.378775;800;800;0.0;34.9;;;estimation
+P39;Rue de Presles;residential;voirie_urbaine;48.907563;2.396306;800;800;16.3;53.0;;;estimation
+P40;Rue Racine;residential;voirie_urbaine;48.922175;2.400395;800;800;57.4;16.4;;;estimation
+P41;Rue des Fillettes;residential;voirie_urbaine;48.904824;2.365935;800;800;1.0;1.6;;;estimation
+P42;Avenue des Magasins Généraux;residential;voirie_urbaine;48.903186;2.365774;800;800;0.0;0.0;;;estimation
+P43;Rue Waldeck Rochet / Rue Fantani Touré;residential;voirie_urbaine;48.909018;2.365699;800;800;1.3;2.7;;;estimation
+P44;Rue du Commandant l'Herminier;residential;voirie_urbaine;48.919292;2.386477;800;800;14.2;6.4;;;estimation
+P45;Rue Pierre Curie;residential;voirie_urbaine;48.923619;2.369435;800;800;6.4;1.0;;;estimation
+P46;Rue Alexandre Dumas;residential;voirie_urbaine;48.919635;2.403679;800;800;20.9;2.9;;;estimation
+P47;Passage Sainte-Foix;residential;voirie_urbaine;48.922057;2.395608;800;800;6.4;12.0;;;estimation
+P48;Rue Suzanne Masson / Petit Chemin du Pont Blanc;residential;voirie_urbaine;48.921961;2.391145;800;800;23.3;0.0;;;estimation
+P49;Rue Léon Blum;residential;voirie_urbaine;48.906381;2.366;800;800;3.3;18.7;;;estimation
+P50;Rue Paul Verlaine;residential;voirie_urbaine;48.916309;2.405758;800;800;23.8;1.0;;;estimation
+P51;Rue Édouard Renard / Boulevard Édouard Vaillant;residential;voirie_urbaine;48.918036;2.407645;800;800;114.2;95.0;;;estimation
+P52;Rue Hélène Cochennec;residential;voirie_urbaine;48.916599;2.406071;800;800;22.9;1.0;;;estimation
+P53;Rue Émile Augier;unclassified;voirie_urbaine;48.917841;2.366931;1500;0;66.9;0.0;;;estimation
+P54;Rue Fernand Grenier;residential;voirie_urbaine;48.920056;2.366855;800;0;0.2;0.0;;;estimation
+P55;Rue Henri Murger Prolongée;residential;voirie_urbaine;48.917841;2.366931;800;0;23.4;0.0;;;estimation
+P56;Rue du Commandant l'Herminier;residential;voirie_urbaine;48.919556;2.387009;0;800;0.0;1.3;;;estimation
+P57;Rue des Cités;residential;voirie_urbaine;48.90194;2.385574;800;0;56.0;0.0;;;estimation
+P58;Rue Henri Barbusse / Voie DI/19;residential;voirie_urbaine;48.901443;2.388223;800;0;82.9;0.0;;;estimation
+P59;Rue Germaine Tillion;residential;voirie_urbaine;48.911182;2.365987;800;0;1.0;0.0;;;estimation
+P60;Chemin du Haut Saint-Denis;residential;voirie_urbaine;48.923841;2.367204;0;800;0.0;18.1;;;estimation
+P61;Rue Bernard Palissy;residential;voirie_urbaine;48.924181;2.368657;800;0;12.7;0.0;;;estimation
+P62;Rue Albert Walter;residential;voirie_urbaine;48.92389;2.369034;0;800;0.0;19.4;;;estimation
+P63;Rue Bisson;residential;voirie_urbaine;48.922657;2.371444;0;800;0.0;1.9;;;estimation
+P64;Rue Alfred Jarry / Rue des Prévoyants;residential;voirie_urbaine;48.921126;2.402525;800;0;3.6;0.0;;;estimation
+P65;Avenue de la Division Leclerc;residential;voirie_urbaine;48.913508;2.407835;0;800;0.0;153.3;;;estimation
+P66;Avenue de la Division Leclerc;residential;voirie_urbaine;48.913521;2.407806;800;0;1.0;0.0;;;estimation
+P67;Rue Mouloud Aounit;residential;voirie_urbaine;48.919599;2.381409;800;0;1.0;0.0;;;estimation
+P68;Rue Condorcet;residential;voirie_urbaine;48.905911;2.394575;0;800;0.0;1.0;;;estimation

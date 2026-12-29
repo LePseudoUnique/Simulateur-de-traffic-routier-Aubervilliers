@@ -1,0 +1,5 @@
+Programmes du choix du plan de sens uniques (v70), gardés à titre de trace.
+Ordre : sa.js (recherche, sa1.json), elag.js (retrait rue par rue, elag.txt), ret.js (retouche, ret.json = plan retenu), val.js (mesure).
+park.js relève les parkings d'OpenStreetMap (park.json), acces_park.js mesure les détours.
+Ils lisent d.json (= sources/donnees_v70.json) et m.js (= sources/moteur_v70.js) à côté d'eux, et les tirages (tirages/). Adapter les chemins avant de relancer.
+Pour un nouveau plan : sources/plan2/exporter_plan_su.py écrit calcul/plan_sens_uniques_70.json, puis relancer calcul/, refaire_donnees.sh et construire70.sh.

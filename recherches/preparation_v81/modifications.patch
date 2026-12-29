@@ -1,0 +1,94 @@
+--- a/sources/page/ordre.txt	2026-12-27 11:43:12.046664871 +0000
++++ b/sources/page/ordre.txt	2026-12-27 11:55:28.703895445 +0000
+@@ -2,6 +2,7 @@
+ base.js
+ ../rues.js
+ ../trajet.js
++../climat.js
+ etat.js
+ calcul.js
+ phrase.js
+@@ -12,6 +13,7 @@
+ origines.js
+ bilan.js
+ effets.js
++climat.js
+ calques.js
+ legende.js
+ reponse.js
+--- a/sources/page/reponse.js	2026-12-27 11:43:12.618664892 +0000
++++ b/sources/page/reponse.js	2026-12-27 11:55:28.708391149 +0000
+@@ -109,7 +109,8 @@
+         'beforeend',
+         `<span class="hab">Autour de chez eux, <b>${nf(ho.hm[0])} %</b> des habitants auraient moins de trafic et <b>${nf(ho.hp[0])} %</b> en auraient plus.${sens(ho.bus, 1) < 0 ? ` Les bus gagneraient environ <b>${pcA(ho.bus[0])} %</b> de temps.` : ''}</span>`,
+       );
+-    $('say').insertAdjacentHTML('beforeend', lienContre(contreparties(x)));
++    const cl = climat();
++    $('say').insertAdjacentHTML('beforeend', phraseClimat(cl) + lienContre([...contreparties(x), ...contreClimat(cl)]));
+   }
+   const M = (v, l, sub) => `<div class="m"><b>${v}</b><div class="l">${l}</div><small>${sub}</small></div>`;
+   const kc = com(),
+--- a/sources/page/detail.js	2026-12-27 11:43:11.402664847 +0000
++++ b/sources/page/detail.js	2026-12-27 11:55:28.709406099 +0000
+@@ -54,7 +54,8 @@
+       h =
+         bilan() +
+         (changed()
+-          ? contrePane(contreparties(effets())) +
++          ? contrePane([...contreparties(effets()), ...contreClimat(climat())]) +
++            climatPane() +
+             ruesPane() +
+             '<h2>Les trois objectifs</h2>' +
+             tb(th('Objectif', 'Verdict'), [
+--- a/sources/page/calcul.js	2026-12-27 11:43:10.930664830 +0000
++++ b/sources/page/calcul.js	2026-12-27 12:04:40.623136284 +0000
+@@ -6,13 +6,15 @@
+   `
+ let I0 = null, M0 = null;
+ const MOTEURS = new Map();
+-function moteur(sit, eq, k) {
++/* v81 : nul = sans aucun trajet supposé supprimé ou reporté (climat.js) */
++const NUL = { evap_cairns_rate: 1e-12, modal_shift_elasticity: 0, modal_shift_cong_sens: 0, modal_shift_max: 0 };
++function moteur(sit, eq, k, nul) {
+   if (k === 1) k = 0; /* niveau 1 = l'heure de pointe elle-même */
+-  const cle = sit + (eq ? 1 : 0) + '_' + (k || '');
++  const cle = sit + (eq ? 1 : 0) + '_' + (k || '') + (nul ? 'n' : '');
+   let e = MOTEURS.get(cle);
+   if (e) MOTEURS.delete(cle);
+   else {
+-    const R = ETAT.sim(I0.init, I0.init.situations[sit], eq ? I0.rendus : null);
++    const R0 = ETAT.sim(I0.init, I0.init.situations[sit], eq ? I0.rendus : null), z = [0, 0, 0, 0], R = nul ? { ...R0, params: { ...R0.params, ...NUL, edp_lambda_levels: { ...R0.params.edp_lambda_levels, aucun: [z, z, z, z] } } } : R0;
+     e = createTrafficEngine(k ? ETAT.heure(R, k) : R, I0.n, { page: true });
+   }
+   MOTEURS.set(cle, e);
+@@ -37,10 +39,10 @@
+       if (m.axes) { const E = moteur(m.sit, false), ax = []; for (let i = 0; i < I0.n; i++) ax.push(E.getSegmentAxisInfo(i)); self.postMessage({ ax }); }
+       return;
+     }
+-    const E = moteur(m.sit, m.eq, m.k), rl = m.rules.map(r => ({ ...r, nameIdx: E.findNameIndex(r.nom) }));
++    const E = moteur(m.sit, m.eq, m.k, m.nul), rl = m.rules.map(r => ({ ...r, nameIdx: E.findNameIndex(r.nom) }));
+     if (m.ref) E.amorcer(m.prd, m.ref);
+     E.poserPlan(1, m.plan, m.bans);
+-    const b = E.simulate(m.sc, m.prd, rl, m.l15, m.rep, m.par, m.wm, m.niv || undefined);
++    const b = E.simulate(m.sc, m.prd, rl, m.l15, m.rep, m.par, m.wm, m.nul ? 'aucun' : m.niv || undefined);
+     self.postMessage({ b: { ...b, ev: leger(b.ev), refS0: leger(b.refS0) }, ctl: rl.length ? controle(E, m, rl) : null });
+   } catch (e) { self.postMessage({ err: String(e && e.message || e) }); }
+ }`;
+--- a/sources/donnees.py	2026-12-27 11:43:08.958664758 +0000
++++ b/sources/donnees.py	2026-12-27 11:55:45.497852165 +0000
+@@ -58,4 +58,15 @@
+     for k in('cat','block_label','spd_src','lanes_src','reco'): c[k]=ix[c[k]]
+ # v79 : note de fiabilité (fiabilite.js complète ensuite le champ « notes »)
+ d['sim']['sources_registry'].append({"id_source":"SRC-GEH","statut":"OFFICIEL_OBSERVE","statut_label":"Officiel observé","domaine":"Note de fiabilité : seuils du GEH","source_exacte":"Department for Transport (Royaume-Uni), TAG Unit M3.1, Highway assignment modelling, tableau 2 : GEH inférieur à 5 pour au moins 85 % des points, https://www.gov.uk/government/publications/tag-unit-m3-1-highway-assignment-modelling. Seuils de 5 et 10 utilisés aussi par Systra pour l'étude d'Aubervilliers (éléments de diagnostic technique). SUMO retient 5 par défaut (routeSampler, option --geh-ok).","valeurs_injectees":"Bonne sous 5, passable de 5 à 10, mauvaise à partir de 10. Trafic par heure. Totaux par jour multipliés par 7 %.","usage_modele":"Note de chaque point de comptage. N'entre pas dans le calcul du trafic.","limite_et_verification":"Le modèle se règle avec 8,5 % de la journée à l'heure de pointe, valeur sans source. Les données locales donnent 6 à 7 % : avenue Jean Jaurès (Systra et DRIEAT) et comptages permanents de Paris."})
++# v81 : CO2 et accidents (climat_tirages.js, risque.py). Les tirages sont ignorés s'ils ne correspondent plus aux plans ou au profil de la journée : la page calcule alors en direct, sur un tirage.
++KP=json.load(open(os.path.join(CA,'parametres_co2_accidents.json'),encoding='utf8'));RK=json.load(open(G+'risque_par_troncon.json'));RK.pop('obs')
++KT=json.load(open(G+'climat_tirages.json')) if os.path.exists(G+'climat_tirages.json') else None
++if KT:
++    ok={float(k):v for k,v in KT['niveaux'].items()}=={k:sum(x['k']==k for x in HE) for k in {x['k'] for x in HE}} and KT['n']>1
++    for k,x in d['sit']['sit'].items():
++        for c,m in x['ms']['central']['pk'].items(): ok=ok and c in KT['sit'].get(k,{}) and abs(st.mean(r['q'] for r in KT['sit'][k][c])-m['q_m'])<.02
++    if not ok: KT=None;print("ATTENTION : climat_tirages.json ne correspond plus aux plans ou au profil de la journée, relancer climat_tirages.js")
++d['climat']={'parametres':KP,'risque':RK,'tirages':KT}
++for i,(dom,src) in enumerate([('CO2 : consommation selon la vitesse',KP['co2']['source_consommation']),('CO2 : parc roulant',KP['co2']['source_parc']),('CO2 : facteurs par litre et par kWh',KP['co2']['source_kg']),('Accidents : lien avec le trafic',KP['accidents']['source_exposants'])]):
++    d['sim']['sources_registry'].append({"id_source":f"SRC-CL{i+1}","statut":"OFFICIEL_OBSERVE" if i<3 else "HYPOTHESE_MODELE","statut_label":"Officiel observé" if i<3 else "Hypothèse du modèle","domaine":dom,"source_exacte":src,"valeurs_injectees":"calcul/parametres_co2_accidents.json","usage_modele":"Estimation du CO2 et des accidents potentiellement évités. Ne change pas le calcul du trafic.","limite_et_verification":"Estimation. Voir methode_co2_accidents.md."})
+ json.dump(d,open(sys.argv[3],'w'),ensure_ascii=False,separators=(',',':'))

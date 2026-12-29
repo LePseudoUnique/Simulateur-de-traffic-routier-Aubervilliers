@@ -1,0 +1,2 @@
+﻿section_id;role;nom_axe;troncon_osm;distance_rattachement_m;annee;source;tmja_observe_vpj;equiv_journalier_simule_s0_vpj;dont_socle_local_tous_motifs_vpj;part_locale_sur_axe_pct;debit_simule_pointe_s0_vh;ecart_relatif_pct;indice_geh_pointe
+CD93_RD20_2022;CALAGE;Avenue de la République (RD 20 station-service);Avenue de la République (RD 20);0.0;2022;CD93 CR 25/03/2025 p.7 (oct. 2022 : 7050+4850);11900;2968;1606;54.1;252.3;-75.1;30.2

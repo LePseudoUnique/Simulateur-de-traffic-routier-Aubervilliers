@@ -1,0 +1,900 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-26T08:03:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  ,
+    "note": "Served by backend: Overpass171f"},
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1310739038,
+  "lat": 48.9262715,
+  "lon": 2.3614673,
+  "tags": {
+    "amenity": "parking",
+    "barrier": "entrance",
+    "fee": "yes",
+    "layer": "-1",
+    "motorcar": "yes",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 1722215950,
+  "lat": 48.9256804,
+  "lon": 2.3696932,
+  "tags": {
+    "amenity": "parking_entrance",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 2197206321,
+  "lat": 48.9076213,
+  "lon": 2.3953883,
+  "tags": {
+    "access": "private",
+    "amenity": "parking_entrance",
+    "parking": "underground",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "node",
+  "id": 2327892785,
+  "lat": 48.9037678,
+  "lon": 2.3765156,
+  "tags": {
+    "amenity": "parking_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 2327892791,
+  "lat": 48.9032940,
+  "lon": 2.3743826,
+  "tags": {
+    "amenity": "parking_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 2327892877,
+  "lat": 48.9037383,
+  "lon": 2.3748063,
+  "tags": {
+    "amenity": "parking_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 2533812469,
+  "lat": 48.9220195,
+  "lon": 2.3566546,
+  "tags": {
+    "access": "private",
+    "addr:housenumber": "281",
+    "amenity": "parking_entrance",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 4007209964,
+  "lat": 48.9270231,
+  "lon": 2.3804012,
+  "tags": {
+    "access": "customers",
+    "addr:housenumber": "26",
+    "amenity": "parking",
+    "capacity": "20",
+    "fee": "yes",
+    "layer": "-1",
+    "name": "Parking Zenpark - La Courneuve - Stade - Général Leclerc",
+    "operator": "Zenpark",
+    "parking": "underground",
+    "phone": "+33 1 85 39 09 09",
+    "website": "https://zenpark.com/parkings/courneuve-stade-general-leclerc"
+  }
+},
+{
+  "type": "node",
+  "id": 4075325012,
+  "lat": 48.9058355,
+  "lon": 2.3969089,
+  "tags": {
+    "amenity": "parking_entrance",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 4685452349,
+  "lat": 48.8984564,
+  "lon": 2.3724908,
+  "tags": {
+    "amenity": "parking_entrance",
+    "entrance": "exit",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 5922534872,
+  "lat": 48.8985268,
+  "lon": 2.3782168,
+  "tags": {
+    "amenity": "parking_entrance",
+    "fee": "yes",
+    "maxheight": "1.9",
+    "name": "Le Parks",
+    "parking": "underground",
+    "source": "GPS / BDOrtho IGN 2018"
+  }
+},
+{
+  "type": "node",
+  "id": 6302796079,
+  "lat": 48.9035249,
+  "lon": 2.3682931,
+  "tags": {
+    "amenity": "parking_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 6302878163,
+  "lat": 48.9011285,
+  "lon": 2.3734142,
+  "tags": {
+    "amenity": "parking_entrance",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 6313784213,
+  "lat": 48.8982904,
+  "lon": 2.3644833,
+  "tags": {
+    "amenity": "parking_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 6313784216,
+  "lat": 48.8982817,
+  "lon": 2.3646123,
+  "tags": {
+    "amenity": "parking_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 6313784226,
+  "lat": 48.8982623,
+  "lon": 2.3648995,
+  "tags": {
+    "amenity": "parking_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 7884643307,
+  "lat": 48.9158671,
+  "lon": 2.3917702,
+  "tags": {
+    "amenity": "parking_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 7888057116,
+  "lat": 48.9090500,
+  "lon": 2.3873977,
+  "tags": {
+    "amenity": "parking",
+    "layer": "-1",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 7937197629,
+  "lat": 48.9248755,
+  "lon": 2.3671756,
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "layer": "-1",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 9209227552,
+  "lat": 48.9120305,
+  "lon": 2.3619012,
+  "tags": {
+    "amenity": "parking_entrance",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 9840621214,
+  "lat": 48.9173221,
+  "lon": 2.3711981,
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "layer": "-1",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 9922699265,
+  "lat": 48.9275412,
+  "lon": 2.3923882,
+  "tags": {
+    "amenity": "parking",
+    "layer": "-1",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 11534031917,
+  "lat": 48.9255365,
+  "lon": 2.3634515,
+  "tags": {
+    "amenity": "parking",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 13359269847,
+  "lat": 48.9196011,
+  "lon": 2.3738163,
+  "tags": {
+    "amenity": "parking_entrance",
+    "parking": "surface"
+  }
+},
+{
+  "type": "node",
+  "id": 13955414677,
+  "lat": 48.9190747,
+  "lon": 2.3590667,
+  "tags": {
+    "access": "private",
+    "amenity": "parking_entrance",
+    "level": "-1",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 13971954655,
+  "lat": 48.9277060,
+  "lon": 2.3918413,
+  "tags": {
+    "amenity": "parking_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 13977426055,
+  "lat": 48.9140881,
+  "lon": 2.3677733,
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "layer": "-1",
+    "maxheight": "2",
+    "parking": "underground",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "node",
+  "id": 14515688577,
+  "lat": 48.9241762,
+  "lon": 2.3675551,
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "layer": "-1",
+    "parking": "underground"
+  }
+},
+{
+  "type": "way",
+  "id": 67179554,
+  "center": {
+    "lat": 48.9266865,
+    "lon": 2.3802293
+  },
+  "tags": {
+    "amenity": "parking",
+    "building": "yes",
+    "parking": "multi-storey",
+    "source": "extraction vectorielle v1 cadastre-dgi-fr source : Direction Générale des Impôts - Cadas. Mise à jour : 2010"
+  }
+},
+{
+  "type": "way",
+  "id": 67184429,
+  "center": {
+    "lat": 48.9268553,
+    "lon": 2.3801138
+  },
+  "tags": {
+    "amenity": "parking",
+    "building": "yes",
+    "parking": "multi-storey",
+    "source": "extraction vectorielle v1 cadastre-dgi-fr source : Direction Générale des Impôts - Cadas. Mise à jour : 2010"
+  }
+},
+{
+  "type": "way",
+  "id": 73003549,
+  "center": {
+    "lat": 48.9154910,
+    "lon": 2.3876711
+  },
+  "tags": {
+    "amenity": "parking",
+    "building": "yes",
+    "parking": "multi-storey",
+    "source": "extraction vectorielle v1 cadastre-dgi-fr source : Direction Générale des Impôts - Cadas. Mise à jour : 2010"
+  }
+},
+{
+  "type": "way",
+  "id": 73120412,
+  "center": {
+    "lat": 48.9040303,
+    "lon": 2.3939378
+  },
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "parking": "underground",
+    "source": "extraction vectorielle v1 cadastre-dgi-fr source : Direction Générale des Impôts - Cadas. Mise à jour : 2010"
+  }
+},
+{
+  "type": "way",
+  "id": 209513590,
+  "center": {
+    "lat": 48.9077106,
+    "lon": 2.3954422
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "service": "parking_aisle",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 209513595,
+  "center": {
+    "lat": 48.9076879,
+    "lon": 2.3955250
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "service": "parking_aisle",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 209514049,
+  "center": {
+    "lat": 48.9081769,
+    "lon": 2.3955903
+  },
+  "tags": {
+    "highway": "service",
+    "layer": "-1",
+    "service": "parking_aisle",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 405321277,
+  "center": {
+    "lat": 48.9041577,
+    "lon": 2.3945556
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "layer": "-1",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 405332000,
+  "center": {
+    "lat": 48.9075256,
+    "lon": 2.3996562
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "level": "-1",
+    "service": "parking_aisle",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 405448518,
+  "center": {
+    "lat": 48.9074903,
+    "lon": 2.3970670
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "layer": "-1",
+    "oneway": "yes",
+    "service": "parking_aisle",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 405814766,
+  "center": {
+    "lat": 48.8995064,
+    "lon": 2.3947025
+  },
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "parking": "multi-storey"
+  }
+},
+{
+  "type": "way",
+  "id": 407976735,
+  "center": {
+    "lat": 48.9036542,
+    "lon": 2.3942280
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 408829181,
+  "center": {
+    "lat": 48.9011574,
+    "lon": 2.4045763
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 408829182,
+  "center": {
+    "lat": 48.9010216,
+    "lon": 2.4048445
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 439706674,
+  "center": {
+    "lat": 48.9126732,
+    "lon": 2.3894456
+  },
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "building": "parking",
+    "parking": "multi-storey",
+    "source": "Cadastre"
+  }
+},
+{
+  "type": "way",
+  "id": 690615842,
+  "center": {
+    "lat": 48.9228150,
+    "lon": 2.3911222
+  },
+  "tags": {
+    "highway": "service",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 695011334,
+  "center": {
+    "lat": 48.9130117,
+    "lon": 2.3639898
+  },
+  "tags": {
+    "highway": "service",
+    "layer": "-1",
+    "maxheight": "8",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 697129312,
+  "center": {
+    "lat": 48.9029689,
+    "lon": 2.3989230
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "layer": "-1",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 697140813,
+  "center": {
+    "lat": 48.9030923,
+    "lon": 2.3939873
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "layer": "-1",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 697143814,
+  "center": {
+    "lat": 48.9077615,
+    "lon": 2.3720932
+  },
+  "tags": {
+    "highway": "service",
+    "layer": "-1",
+    "name": "Avenue des Concessionnaires",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 767796920,
+  "center": {
+    "lat": 48.8985028,
+    "lon": 2.3748938
+  },
+  "tags": {
+    "highway": "service",
+    "layer": "-1",
+    "lit": "yes",
+    "maxheight:signed": "no",
+    "oneway": "yes",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 901836993,
+  "center": {
+    "lat": 48.9131109,
+    "lon": 2.3806008
+  },
+  "tags": {
+    "highway": "service",
+    "lanes": "1",
+    "layer": "-1",
+    "name": "Drive",
+    "oneway": "yes",
+    "service": "drive-through",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 908343869,
+  "center": {
+    "lat": 48.9069893,
+    "lon": 2.3966052
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "layer": "-1",
+    "oneway": "yes",
+    "service": "parking_aisle",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 980144483,
+  "center": {
+    "lat": 48.9161722,
+    "lon": 2.3968884
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "incline": "down",
+    "level": "-1",
+    "service": "parking_aisle",
+    "surface": "concrete",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1020882721,
+  "center": {
+    "lat": 48.9102226,
+    "lon": 2.3806192
+  },
+  "tags": {
+    "access": "customers",
+    "highway": "service",
+    "maxheight": "1.9",
+    "oneway": "yes",
+    "service": "parking_aisle",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1020882726,
+  "center": {
+    "lat": 48.9099045,
+    "lon": 2.3800041
+  },
+  "tags": {
+    "access": "customers",
+    "highway": "service",
+    "oneway": "yes",
+    "service": "parking_aisle",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1072602552,
+  "center": {
+    "lat": 48.9112837,
+    "lon": 2.3768585
+  },
+  "tags": {
+    "highway": "service",
+    "layer": "-1",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1137240339,
+  "center": {
+    "lat": 48.9026998,
+    "lon": 2.3550385
+  },
+  "tags": {
+    "highway": "service",
+    "layer": "-1",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1246769211,
+  "center": {
+    "lat": 48.9043533,
+    "lon": 2.3933913
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 1247115646,
+  "center": {
+    "lat": 48.9091919,
+    "lon": 2.3964511
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "maxspeed": "15",
+    "oneway": "yes",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 1249936959,
+  "center": {
+    "lat": 48.9094766,
+    "lon": 2.3793911
+  },
+  "tags": {
+    "highway": "service",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 1286301155,
+  "center": {
+    "lat": 48.9000381,
+    "lon": 2.3607275
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "maxspeed": "30",
+    "oneway": "yes",
+    "source": "Connaissance locale",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 1287945787,
+  "center": {
+    "lat": 48.9274438,
+    "lon": 2.3959076
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 1287945798,
+  "center": {
+    "lat": 48.9277017,
+    "lon": 2.3944750
+  },
+  "tags": {
+    "highway": "service",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 1288014641,
+  "center": {
+    "lat": 48.9220127,
+    "lon": 2.4023147
+  },
+  "tags": {
+    "highway": "service",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 1288324006,
+  "center": {
+    "lat": 48.9198951,
+    "lon": 2.3796158
+  },
+  "tags": {
+    "highway": "service",
+    "motor_vehicle": "private",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 1289094173,
+  "center": {
+    "lat": 48.9071104,
+    "lon": 2.3578702
+  },
+  "tags": {
+    "highway": "service",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 1289256175,
+  "center": {
+    "lat": 48.9046106,
+    "lon": 2.3580788
+  },
+  "tags": {
+    "highway": "service",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 1480993304,
+  "center": {
+    "lat": 48.9137894,
+    "lon": 2.3931428
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "layer": "-1",
+    "service": "parking_aisle",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1513727306,
+  "center": {
+    "lat": 48.9158400,
+    "lon": 2.3984408
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 1513727318,
+  "center": {
+    "lat": 48.9022827,
+    "lon": 2.3901683
+  },
+  "tags": {
+    "access": "private",
+    "highway": "service",
+    "name": "Villa Poucet",
+    "tunnel": "building_passage"
+  }
+}
+
+  ]
+}

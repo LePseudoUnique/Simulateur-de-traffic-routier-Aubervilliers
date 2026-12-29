@@ -1,0 +1,3 @@
+// Nombre de feux rouges subis rue Sadi Carnot selon la durée du vert (le reste va à Félix Faure). node bascule.js
+const fs=require('fs'),D=require('./moteur_dynamique.js'),m=v=>v.reduce((a,x)=>a+x,0)/v.length;console.log('vert_s;feux_rouges;duree_min;voitures_par_vert');
+for(const g of[5,6,7,8,9,10,12,15]){const Z=JSON.parse(fs.readFileSync(__dirname+'/zone.json')),P=Z.feux.E.phases;P[1].vert+=10-g;P[2].vert=g;const r=D.moyenne(Z,'soir',{profil:D.profil(Z.creux)},8).rues[3084],w=[...Array(12)].map((_,k)=>27+k);console.log([g,m(w.map(b=>r.rouges[b])).toFixed(1),(m(w.map(b=>r.duree[b]))/60).toFixed(1),(m(w.map(b=>r.sorties[b]))/45).toFixed(1)].join(';'))}

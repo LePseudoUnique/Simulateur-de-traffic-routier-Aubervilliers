@@ -1,0 +1,11 @@
+départ -6.1 -6.8/0.8/0.3
+2 min 92 cur -8.3 best -8.3 -10.6/0.7/0.3 6 rues 3 boucles
+4 min 184 cur -8.2 best -8.9 -11.4/0.8/0.2 7 rues 3 boucles
+6 min 275 cur -7.0 best -8.9 -11.4/0.8/0.2 7 rues 3 boucles
+8 min 370 cur -8.9 best -9.4 -11.9/1.0/0.3 4 rues 6 boucles
+10 min 472 cur -9.8 best -10.4 -14.7/1.2/0.4 7 rues 6 boucles
+12 min 564 cur -12.0 best -12.0 -14.4/1.0/0.4 4 rues 5 boucles
+14 min 693 cur -12.4 best -12.4 -14.6/0.8/0.4 4 rues 5 boucles
+16 min 821 cur -12.9 best -12.9 -15.9/0.7/0.4 7 rues 5 boucles
+18 min 970 cur -12.9 best -12.9 -15.9/0.7/0.4 7 rues 5 boucles
+FIN 1054 -15.553684271714136 [ -19.929286427023698, 1.2814005388273904, 0.15638207247086894 ] {"r":{"Rue Gaétan Lamy":3,"Avenue des Ponceaux":0,"Rue des Quatre Chemins":0,"Rue du Long Sentier":2,"Rue du Tournant":0,"Rue Hémet":2,"Rue Auvry":0},"d":{"1501":1,"1558":1,"1575":0,"1586":0,"1670":0,"1917":0}}

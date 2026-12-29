@@ -1,0 +1,73 @@
+[
+ {
+  "nom": "Réglage retenu (40 % du transit guidé par GPS)",
+  "donnees": "sources/donnees_etats.json",
+  "tirages": "tirages"
+ },
+ {
+  "nom": "Trafic régional : autre estimation (celle de la v72)",
+  "donnees": "sources/donnees_etats.json",
+  "tirages": "tirages",
+  "fond": "sources/plan2/fond_regional_v72.json"
+ },
+ {
+  "nom": "Aucun transit guidé par GPS",
+  "donnees": "sources/donnees_etats.json",
+  "tirages": "tirages",
+  "gps": 0
+ },
+ {
+  "nom": "Tout le transit guidé par GPS",
+  "donnees": "sources/donnees_etats.json",
+  "tirages": "tirages",
+  "gps": 1
+ },
+ {
+  "nom": "Rues et feux : 20 % de capacité en moins",
+  "donnees": "sources/donnees_etats.json",
+  "tirages": "tirages",
+  "cap": 0.8
+ },
+ {
+  "nom": "Rues et feux : 20 % de capacité en plus",
+  "donnees": "sources/donnees_etats.json",
+  "tirages": "tirages",
+  "cap": 1.2
+ },
+ {
+  "nom": "Sans le retard relevé sur les bus",
+  "donnees": "sources/donnees_etats.json",
+  "tirages": "tirages",
+  "retard": 0
+ },
+ {
+  "nom": "Retard des bus compté en partie dans le choix de la route",
+  "donnees": "sources/donnees_etats.json",
+  "tirages": "tirages",
+  "params": {
+   "file_part_choix": 0.3
+  }
+ },
+ {
+  "nom": "Petites rues parcourues à la vitesse limite",
+  "donnees": "sources/donnees_etats.json",
+  "tirages": "tirages",
+  "lent": 0
+ },
+ {
+  "nom": "Heure de pointe : 6 % de la journée au lieu de 7 %, réglage refait",
+  "donnees": "sources/donnees_etats.json",
+  "tirages": "preparation/part_pointe/tirages_6_pct",
+  "params": {
+   "local_ref_equiv_units": 34.1667
+  }
+ },
+ {
+  "nom": "Heure de pointe : 8,5 % de la journée, comme jusqu'à la v79",
+  "donnees": "sources/donnees_etats.json",
+  "tirages": "preparation/part_pointe/tirages_8_5_pct",
+  "params": {
+   "local_ref_equiv_units": 48.384
+  }
+ }
+]

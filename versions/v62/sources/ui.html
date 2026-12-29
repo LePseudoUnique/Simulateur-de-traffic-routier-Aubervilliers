@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Simulateur Aubervilliers, version 62</title>
+<meta name="claude:search" content="Maquette interactive d'un simulateur de circulation pour Aubervilliers. On compose une question dans une phrase (heure, aménagement, projets, rues modifiées), la carte montre l'effet et un bandeau donne trois résultats. Carte pleine page, bandeau bleu de panneau routier, filtres modaux, sens uniques, accidents, comptages.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*LEAFLETCSS*/
+@font-face{font-family:Overpass;src:url(data:font/woff2;base64,/*FONT*/) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;
+--sign:light-dark(#0b4da2,#0c3f86);--onsign:#fff;--paper:light-dark(#fff,#151a21);--ink:light-dark(#14181f,#eef1f5);--mute:light-dark(#566070,#a3adba);--line:light-dark(#dde1e6,#2d3540);--soft:light-dark(#f2f3f5,#1f262f);--link:light-dark(#0b4da2,#8db9f5);
+--land:light-dark(#e9e8e4,#0f1318);--town:light-dark(#fbfaf7,#1b2128);--st:light-dark(#cfcdc6,#38414c);--stbig:light-dark(#b1afa8,#56616e);--out:light-dark(#d9d7d1,#252c34);--water:light-dark(#a9cfe3,#1f4458);--park:light-dark(#d5e2c8,#1f2f25);--edge:light-dark(#77756e,#7a8593);
+--less:light-dark(#0089a3,#35c4dd);--more:light-dark(#c01f74,#ff6db4);--lo:light-dark(#a9b8d6,#33466b);--hi:light-dark(#131c46,#dbe6ff);--plum:light-dark(#6d2077,#d58be0);
+--ok:light-dark(#1a8a3c,#45c46b);--mid:light-dark(#e07a00,#ffa23a);--ko:light-dark(#d02323,#ff6a62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:16px/1.45 Overpass,"Trebuchet MS",sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+header{background:var(--sign);color:var(--onsign);padding:14px 24px 18px;position:relative;z-index:1200}
+header :focus-visible{outline-color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15px}
+h1{font-size:15px;font-weight:600;margin:0}
+.top button{padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+#ask{font-size:clamp(20px,1.85vw,34px);line-height:1.5;font-weight:600;margin:4px 0 0;text-wrap:pretty}
+#ask button{background:#fff;color:#0b4da2;border-radius:6px;padding:.1em .42em .02em;line-height:1.25;font-weight:700}
+#ask button::after{content:"";display:inline-block;width:.34em;height:.34em;border:solid;border-width:0 .11em .11em 0;transform:translateY(-.2em) rotate(45deg);margin-inline-start:.42em}
+#ask button.off{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff99;font-weight:600}
+#menu{position:absolute;z-index:1300;width:min(400px,calc(100vw - 24px));max-height:min(66vh,560px);overflow:auto;background:var(--paper);color:var(--ink);border-radius:8px;box-shadow:0 12px 40px #0005;padding:8px}
+#menu :focus-visible{outline-color:var(--link)}
+.opt{display:grid;grid-template-columns:22px 1fr;gap:10px;width:100%;padding:10px;border-radius:6px}
+.opt:hover{background:var(--soft)}
+.opt i{width:20px;height:20px;border:2px solid var(--mute);border-radius:50%;margin-top:1px}
+.opt.box i{border-radius:5px}
+.opt[aria-checked=true] i{border-color:var(--link);background:var(--link);box-shadow:inset 0 0 0 3.5px var(--paper)}
+.opt b{display:block;font-weight:700}.opt span span{color:var(--mute);font-size:14px;display:block;line-height:1.35}
+.sub{margin-inline-start:32px;width:calc(100% - 32px)}
+#menu p{margin:8px 10px;color:var(--mute);font-size:14.5px}
+.rule{display:flex;align-items:center;gap:10px;padding:8px 10px}.rule>button:first-of-type{flex:1;font-weight:600}.rule small{display:block;color:var(--mute);font-weight:400}
+input[type=search]{width:100%;padding:10px 12px;border:1.5px solid var(--mute);border-radius:6px;background:var(--paper);font-size:16px}
+.hit{display:block;width:100%;padding:9px 10px;border-radius:6px}.hit:hover{background:var(--soft)}
+.txt{color:var(--link);text-decoration:underline;text-underline-offset:3px;padding:6px 4px}
+main{flex:1;position:relative;min-height:0}
+#map{position:absolute;inset:0;background:var(--land);font:inherit;z-index:0}
+.leaflet-container a{color:var(--link)}.leaflet-bar a{background:var(--paper);color:var(--ink)!important;border-color:var(--line)!important}
+.leaflet-control-attribution{background:var(--paper)!important;color:var(--mute);font-size:12px}
+#lens{position:absolute;top:12px;left:12px;right:12px;z-index:900;display:flex;pointer-events:none}
+#lens>div{display:flex;gap:2px;padding:4px;background:var(--paper);border-radius:8px;box-shadow:0 2px 10px #0003;pointer-events:auto;overflow-x:auto;scrollbar-width:none}
+#lens button{flex:none;padding:8px 13px 6px;border-radius:5px;white-space:nowrap;font-weight:600;font-size:15px}
+#lens button:hover{background:var(--soft)}#lens button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#leg{position:absolute;left:12px;bottom:12px;z-index:800;width:300px;max-height:calc(100% - 84px);overflow:auto;background:var(--paper);border-radius:8px;box-shadow:0 2px 10px #0003;padding:12px 14px;font-size:14.5px}
+#leg h2{font-size:15px;margin:0 0 6px}#leg p{margin:6px 0;color:var(--mute);line-height:1.35}
+.k{display:flex;align-items:center;gap:9px;margin:5px 0}.k svg{flex:none}
+.k b{margin-inline-start:auto}
+#leg summary,#card summary{cursor:pointer;color:var(--link);font-weight:600;padding:5px 0}
+#leg label{display:flex;gap:8px;align-items:center;padding:3px 0}#leg select{background:var(--paper);border:1px solid var(--mute);border-radius:5px;padding:4px}
+#leg ol{margin:4px 0;padding-inline-start:20px}#leg ol button{padding:3px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--link);width:18px;height:18px}input[type=range]{width:100%}
+#card{position:absolute;right:12px;top:12px;z-index:950;width:356px;max-height:calc(100% - 24px);overflow:auto;background:var(--paper);border-radius:8px;box-shadow:0 6px 28px #0004;padding:16px 18px}
+#card h2{font-size:21px;line-height:1.15;margin:0;padding-inline-end:36px;text-wrap:balance}
+.x{position:absolute;right:8px;top:8px;width:40px;height:40px;font-size:26px;line-height:40px;text-align:center;border-radius:6px}.x:hover{background:var(--soft)}
+.meta{color:var(--mute);font-size:14.5px;margin:4px 0 12px}
+.now{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.now b{font-size:32px;line-height:1;font-weight:700}
+.bars{margin:10px 0 12px;display:grid;gap:4px;font-size:14px}.bars div{display:grid;grid-template-columns:78px 1fr 52px;gap:8px;align-items:center}.bars i{display:block;height:9px;border-radius:2px;background:var(--stbig)}.bars div:last-child i{background:var(--link)}.bars span:last-child{text-align:end}
+.rel{display:flex;gap:9px;align-items:flex-start;background:var(--soft);border-radius:6px;padding:9px 11px;font-size:14.5px;line-height:1.35}.rel svg{flex:none;margin-top:1px}
+#card h3{font-size:16px;margin:16px 0 8px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.acts button{display:grid;justify-items:center;gap:5px;padding:9px 4px 7px;border-radius:7px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;text-align:center;line-height:1.2}
+.acts button:hover{background:var(--soft)}.acts button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--link);font-weight:700}
+.seg{display:flex;gap:2px;background:var(--soft);border-radius:7px;padding:3px;margin-top:8px}.seg button{flex:1;padding:7px 6px 5px;border-radius:5px;text-align:center;font-size:14.5px}.seg button[aria-pressed=true]{background:var(--paper);font-weight:700;box-shadow:0 1px 3px #0003}
+.go{display:flex;justify-content:space-between;gap:10px;width:100%;padding:4px 0;font-size:15px}.go:hover{text-decoration:underline}
+.dn{color:var(--less)}.up{color:var(--more)}
+.warn{border-inline-start:0;background:var(--soft);padding:9px 11px;border-radius:6px;font-size:14.5px;margin-top:8px;font-weight:600}
+#card dl{margin:0;font-size:14.5px}#card dt{font-weight:700;margin-top:8px}#card dd{margin:0;color:var(--mute)}
+footer{background:var(--paper);border-top:1px solid var(--line);padding:14px 24px 14px;position:relative;z-index:1000}
+#say{font-size:18px;font-weight:700;margin:0 0 10px;line-height:1.3}
+#res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.95fr);gap:12px 28px}#res.four{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,.85fr);gap:12px 24px}#res.four .m b{font-size:26px}.m .rng{font-size:22px!important;line-height:30px}.m .l svg{vertical-align:-2px}
+.lab.pc{font-weight:800;font-size:13.5px;background:var(--paper);text-shadow:none;border-radius:5px;padding:4px 7px 2px;box-shadow:0 1px 4px #0004}
+#card .com{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:14px;margin:8px 0}#card .com div{background:var(--soft);border-radius:6px;padding:7px 4px 5px}#card .com b{display:block;font-size:19px}
+.m b{font-size:30px;line-height:1;font-weight:700;white-space:nowrap}.m .l{font-weight:600;line-height:1.25}.m small{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}
+.v{display:inline-block;font-size:14px;font-weight:700;border-radius:4px;padding:3px 7px 1px;background:var(--soft);margin-inline-start:8px;vertical-align:4px;white-space:nowrap}
+.side{display:flex;flex-direction:column;align-items:flex-start;font-size:14.5px;line-height:1.35}
+.side .btn{margin-top:8px}
+.btn{background:var(--ink);color:var(--paper);border-radius:6px;padding:9px 14px 7px;font-weight:700;font-size:15px}
+#wait{position:absolute;left:0;right:0;top:-4px;height:4px;overflow:hidden;background:var(--line)}#wait::after{content:"";position:absolute;inset:0;width:35%;background:var(--link);animation:w 1.1s infinite linear}@keyframes w{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+body.busy #res,body.busy #say{opacity:.45}
+#toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:960;background:var(--ink);color:var(--paper);border-radius:7px;padding:9px 14px 7px;display:flex;gap:14px;font-size:15px;max-width:calc(100% - 24px)}#toast button{font-weight:700;text-decoration:underline}
+dialog{width:min(980px,calc(100vw - 24px));height:min(820px,calc(100% - 24px));border:0;border-radius:10px;background:var(--paper);color:var(--ink);padding:0;overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0008}
+#dlgx{background:var(--paper)}#tabs{display:flex;gap:4px;padding:14px 60px 0 20px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none}#tabs button{flex:none;padding:10px 12px 9px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}#tabs button[aria-selected=true]{border-color:var(--link);color:var(--link)}
+#pane{padding:20px 24px 32px;overflow:auto;flex:1}#pane h2{font-size:21px;margin:24px 0 8px;line-height:1.2}#pane h2:first-child{margin-top:0}#pane p{max-width:70ch;margin:8px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:start;font-weight:600;color:var(--mute);font-size:14px}td,th{padding:8px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}.n{text-align:end;white-space:nowrap}
+.src{padding:12px 0;border-bottom:1px solid var(--line)}.src summary{cursor:pointer;font-weight:700}.src p{font-size:15px}.tag{font-size:14px;color:var(--mute);font-weight:400}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.pick button{padding:7px 12px 5px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--mute);font-size:15px}.pick button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.cmp{display:grid;grid-template-columns:minmax(120px,1fr) 2fr minmax(118px,auto);gap:6px 14px;align-items:center;margin:4px 0 18px}.cmp .t{position:relative;height:26px;background:var(--soft);border-radius:3px}.cmp .t::before{content:"";position:absolute;left:var(--z);top:-3px;bottom:-3px;width:1.5px;background:var(--mute)}.cmp .r{position:absolute;top:10px;height:6px;border-radius:3px;background:var(--stbig)}.cmp .d{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--link)}
+#guide>div{padding:0 0 14px;max-width:74ch}
+.lab{font:600 13px/1.1 Overpass,sans-serif;color:var(--ink);text-align:center;text-shadow:0 0 3px var(--town),0 0 3px var(--town),0 0 4px var(--town),0 0 4px var(--town);white-space:nowrap;transform:translate(-50%,-50%);width:max-content;pointer-events:none}
+.lab.city{font-size:16px;color:var(--mute);text-shadow:none}
+.leaflet-tooltip{background:var(--ink);color:var(--paper);border:0;font:14px/1.35 Overpass,sans-serif;border-radius:6px;padding:7px 10px 5px;box-shadow:0 2px 10px #0004}.leaflet-tooltip::before{display:none}
+@media(max-width:1000px){#res,#res.four{gap:10px 14px}#res.four .m b{font-size:21px}.m .rng{font-size:18px!important}.m b{font-size:25px}.v{margin-inline-start:0;display:table;margin-top:3px}header,footer{padding-inline:16px}}
+@media(max-width:640px){.top{font-size:14px}h1{font-size:14px}#ask{line-height:1.55}#res,#res.four{grid-template-columns:1fr;gap:6px}.m .rng{font-size:15px!important;line-height:1.1;white-space:nowrap!important}#res.four .m{grid-template-columns:106px 1fr}.m{display:grid;grid-template-columns:92px 1fr;gap:0 10px;align-items:baseline}.m .v{display:none}.m small{display:none}.side{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.side .btn{margin:0;flex:none}#say{font-size:16px;margin-bottom:6px}.m b{font-size:21px}footer{padding-block:10px}
+#leg{width:auto;right:60px;padding:9px 12px;font-size:14px;max-height:38%}#leg p{display:none}#leg .k{margin:2px 0}#card{left:0;right:0;top:auto;bottom:0;width:auto;max-height:78%;border-radius:12px 12px 0 0}.cmp{grid-template-columns:1fr auto}.cmp{grid-auto-flow:dense}.cmp .t{grid-column:1/-1}.cmp>span{text-align:end}#pane{padding:16px}.leaflet-control-attribution{display:none}}
+@media(max-height:760px){header{padding-block:8px 10px}footer{padding-block:9px}#say{margin-bottom:5px}}
+@media(prefers-reduced-motion:reduce){#wait::after{animation:none;width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><h1>Circuler à Aubervilliers</h1><button id="b_meth">Données et méthode</button></div>
+ <p id="ask"></p>
+ <div id="menu" hidden></div>
+</header>
+<main>
+ <div id="map" aria-label="Carte d'Aubervilliers"></div>
+ <div id="lens"><div role="group" aria-label="Ce que montre la carte"></div></div>
+ <section id="leg" aria-label="Légende"></section>
+ <section id="card" aria-label="Rue choisie" hidden></section>
+ <div id="toast" role="status" hidden></div>
+</main>
+<footer aria-live="polite"><div id="wait"></div><p id="say">Le modèle calcule la situation…</p><div id="res"></div></footer>
+<dialog id="dlg" aria-label="Données et méthode"><div id="tabs" role="tablist"></div><button class="x" id="dlgx" aria-label="Fermer">×</button><div id="pane"></div></dialog>
+<script type="application/json" id="data">/*DATA*/</script>
+<script type="text/plain" id="engine">/*ENGINE*/</script>
+<script>/*LEAFLET*/</script>
+<script>
+{
+const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent),C=D.cat,NS=D.sim.params;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=(x,d=0)=>(+x).toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d}).replace('-','−');
+const sg=(x,d=0)=>{const r=+(+x).toFixed(d);return(r>0?'+':'')+nf(r,d)};
+const pct=x=>Math.abs(x)<.05?'0 %':sg(x,Math.abs(x)<10?1:0)+' %';
+const vh=x=>Math.abs(x)<.05?'0':Math.abs(x)<10?nf(x,1):nf(x);
+const css=n=>{const e=css.e||(css.e=document.body.appendChild(Object.assign(document.createElement('i'),{hidden:true})));e.style.color=`var(${n})`;const m=getComputedStyle(e).color.match(/[\d.]+/g).map(Number);return m};
+const col=(n,a=1)=>{const m=css(n);return`rgba(${m[0]},${m[1]},${m[2]},${a})`};
+const mix=(a,b,t)=>{const x=css(a),y=css(b);return`rgb(${[0,1,2].map(i=>Math.round(x[i]+(y[i]-x[i])*t))})`};
+const idx={};C.forEach((c,i)=>idx[c.id]=i);
+
+/* ---------- état ---------- */
+const PRD={hpm:['le matin','Heure de pointe du matin','Les voitures vont surtout vers Paris et Pleyel.'],hps:['le soir','Heure de pointe du soir','Retours depuis Paris et les Quatre-Chemins.'],peak:["à l'heure de pointe",'Heure de pointe moyenne','Trafic équilibré dans les deux sens. Seul réglage de pointe testé sur 5 tirages.'],offpeak:['en heure creuse','Heure creuse','Environ deux fois moins de voitures qu\'en pointe.']};
+const nb=(i,f)=>f(D.mod[i]);
+const nF=D.plan.filtres.length,nD=D.plan.double_sens.length,nO=new Set(D.mod[1].filter(x=>x.op&&x.nom).map(x=>x.nom)).size;
+const SCN=[['on ne changeait rien','La ville aujourd\'hui','La ville avant le chantier de la ligne 15, comme au moment des comptages.'],['on mettait des rues en sens unique','Rues en sens unique',nO+' rues passent en sens unique pour gêner le transit. Les vélos gardent le double sens.'],['on posait des filtres modaux','Filtres modaux',nF+' filtres placés quartier par quartier : plus aucun raccourci par les petites rues entre deux axes. Vélos, piétons, bus et secours passent. '+nD+' rues passent à double sens.'],['on posait des filtres et du 20 km/h','Filtres et 20 km/h','Les mêmes filtres, avec du 20 km/h près des écoles et des parcs.']];
+const COURT=['Aujourd\'hui','Sens uniques','Filtres','Filtres + 20 km/h'];
+const NV=D.sim.niveaux_velo||null;
+const S={int:.5,niv:NV?NV.actif:null,sc:2,prd:'peak',l15:false,rep:false,wm:NS.wardrop_mode||'symetrique',lens:'delta',rules:[],sel:null};
+(D.sim.initial_live_rules||[]).forEach(r=>S.rules.push({...r}));
+S.rules=S.rules.filter(r=>r.nom!=='Avenue de la République');
+const past=[];let B=null,AX=null,busy=true;
+const changed=()=>S.sc>0||S.l15||S.rep||S.rules.length>0;
+
+/* ---------- calcul, hors du fil d'affichage ---------- */
+const wsrc=$('engine').textContent+`
+let E=null;self.onmessage=ev=>{const m=ev.data;try{
+ if(m.init){E=createTrafficEngine(m.init,m.n);const ax=[];for(let i=0;i<m.n;i++)ax.push(E.getSegmentAxisInfo(i));self.postMessage({ax});return}
+ const rl=m.rules.map(r=>({...r,nameIdx:E.findNameIndex(r.nom)}));
+ self.postMessage({id:m.id,b:E.simulate(m.sc,m.prd,rl,m.l15,m.rep,m.par,m.wm,m.niv||undefined)})}catch(e){self.postMessage({id:m.id,err:String(e&&e.message||e)})}}`;
+const wk=new Worker(URL.createObjectURL(new Blob([wsrc],{type:'text/javascript'})));
+let fit=false,job=0,running=false,again=false;
+wk.onmessage=({data:m})=>{
+ if(m.ax){AX=m.ax;run();return}
+ running=false;if(again){again=false;run();return}
+ busy=false;document.body.classList.remove('busy');$('wait').hidden=true;
+ if(m.err){$('say').textContent='Le calcul a échoué : '+m.err;return}
+ B=m.b;window.__bundle=B;draw();answer();if(!fit){fit=true;requestAnimationFrame(()=>{map.invalidateSize({animate:false});home();labels()})}if(S.sel!=null)card();if($('dlg').open)pane()};
+wk.onerror=e=>{$('say').textContent='Le moteur de calcul n\'a pas démarré : '+(e.message||'erreur inconnue')};
+wk.postMessage({init:D.sim,n:C.length});
+function run(){busy=true;document.body.classList.add('busy');$('wait').hidden=false;if(!AX)return;if(running){again=true;return}running=true;
+ wk.postMessage({id:++job,sc:S.sc,prd:S.prd,l15:S.l15,rep:S.rep,par:S.rep,wm:S.wm,niv:S.niv,rules:S.rules.map(({key,catIdx,nom,action,direction,scope})=>({key,catIdx,nom,action,direction,scope}))})}
+
+/* ---------- la phrase ---------- */
+const plur=(n,a,b)=>n+' '+(n>1?b:a);
+function ask(){
+ const p=[S.l15&&'la ligne 15',S.rep&&"le projet République"].filter(Boolean);
+ const pj=p.length?'avec '+(p.length>1?p.slice(0,-1).join(', ')+' et '+p.at(-1):p[0]):'ajouter un projet';
+ const n=S.rules.length;
+ $('ask').innerHTML=`Et si, <button data-m="prd" aria-haspopup="true">${esc(PRD[S.prd][0])}</button>, <button data-m="sc" aria-haspopup="true">${esc(SCN[S.sc][0])}</button> <button data-m="pj" aria-haspopup="true" class="${p.length?'':'off'}">${esc(pj)}</button> <button data-m="ru" aria-haspopup="true" class="${n?'':'off'}">${n?'et '+plur(n,'rue modifiée','rues modifiées'):'modifier une rue'}</button> ?`}
+let mopen=null;
+const opt=(on,t,d,k,cl='')=>`<button class="opt ${cl}" role="${cl.includes('box')?'menuitemcheckbox':'menuitemradio'}" aria-checked="${on}" data-k="${k}"><i></i><span><b>${esc(t)}</b><span>${esc(d)}</span></span></button>`;
+const ACT={filter:'Filtre modal',oneway:'Sens unique',calm20:'20 km/h',twoway:'Double sens',reopen:'Rouvrir'};
+const DIR={ns:'vers le sud',sn:'vers le nord',we:"vers l'est",ew:"vers l'ouest"};
+function menu(m){const el=$('menu');mopen=m;
+ if(m==='prd')el.innerHTML=Object.keys(PRD).map(k=>opt(S.prd===k,PRD[k][1],PRD[k][2],'prd:'+k)).join('');
+ if(m==='sc')el.innerHTML=SCN.map((s,i)=>opt(S.sc===i,s[1],s[2],'sc:'+i)).join('');
+ if(m==='pj')el.innerHTML=opt(S.l15,'Métro ligne 15','Horizon 2031. Une partie des trajets est-ouest quitte la voiture (hypothèse du modèle).','l15','box')+opt(S.rep,'Avenue de la République','Projet défini, à prendre ou à laisser. Sens unique vers les Quatre-Chemins, couloir bus en face, piste cyclable, centre piéton et détour par la rue Ferragus.','rep','box');
+ if(m==='ru')el.innerHTML=(S.rules.length?S.rules.map((r,i)=>`<div class="rule">${sign(r.action,24,r)}<button data-k="see:${i}">${esc(r.nom)}<small>${esc(ACT[r.action])}${r.action==='oneway'?' '+DIR[r.direction]:''}, ${r.scope==='street'?'toute la rue':'un tronçon'}</small></button><button class="txt" data-k="del:${i}">Retirer</button></div>`).join('')+`<div class="rule"><button class="txt" data-k="csv">Exporter en CSV</button><button class="txt" data-k="clr">Tout retirer</button></div>`:'')+'<p>Cliquez une rue sur la carte, ou cherchez-la ici.</p><div style="padding:0 10px 8px"><input type="search" id="find" placeholder="Rue du Landy" aria-label="Chercher une rue"></div><div id="hits"></div>';
+ el.hidden=false;const b=document.querySelector(`[data-m=${m}]`).getBoundingClientRect(),h=document.querySelector('header').getBoundingClientRect();
+ el.style.left=Math.max(12,Math.min(b.left,innerWidth-el.offsetWidth-12))+'px';el.style.top=(b.bottom-h.top+6)+'px';
+ (el.querySelector('[aria-checked=true]')||el.querySelector('button,input')).focus({preventScroll:true})}
+const shut=()=>{$('menu').hidden=true;mopen=null};
+$('ask').onclick=e=>{const b=e.target.closest('[data-m]');if(b)mopen===b.dataset.m?shut():menu(b.dataset.m)};
+document.addEventListener('pointerdown',e=>{if(mopen&&!e.target.closest('#menu,#ask'))shut()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(mopen){const m=mopen;shut();document.querySelector(`[data-m=${m}]`).focus()}else if(!$('card').hidden)closeCard()}
+ if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT/.test(e.target.tagName)&&past.length){e.preventDefault();undo()}
+ if(mopen&&/Arrow(Up|Down)/.test(e.key)){const f=[...$('menu').querySelectorAll('button,input')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.key==='ArrowDown'?1:-1)+f.length)%f.length].focus()}});
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const inTown=(la,lo)=>{let r=false;const p=D.comm;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][0]>la)!==(p[j][0]>la)&&lo<(p[j][1]-p[i][1])*(la-p[i][0])/(p[j][0]-p[i][0])+p[i][1])r=!r;return r};
+const names=(()=>{const m={};C.forEach((c,i)=>{if(c.nom==='(sans nom)')return;const t=inTown(c.lat,c.lon),q=m[c.nom];if(!q||(t&&!q.t)||(t===q.t&&c.coords.length>C[q.i].coords.length))m[c.nom]={i,t}});return Object.entries(m).filter(([,v])=>v.t).map(([n,v])=>[n,v.i]).sort((a,b)=>a[0].localeCompare(b[0],'fr'))})();
+$('menu').addEventListener('input',e=>{if(e.target.id!=='find')return;const q=norm(e.target.value.trim());$('hits').innerHTML=q?names.filter(n=>norm(n[0]).includes(q)).slice(0,7).map(n=>`<button class="hit" data-k="go:${n[1]}">${esc(n[0])}</button>`).join('')||'<p>Aucune rue de ce nom à Aubervilliers.</p>':''});
+$('menu').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const[k,v]=b.dataset.k.split(':');
+ if(k==='prd'){S.prd=v;shut();upd()}
+ if(k==='sc'){S.sc=+v;shut();upd()}
+ if(k==='l15'||k==='rep'){S[k]=!S[k];upd();menu('pj');document.querySelector(`#menu [data-k=${k}]`)?.focus()}
+ if(k==='see'){shut();open_(idx[S.rules[v].key],true)}
+ if(k==='go'){shut();open_(+v,true)}
+ if(k==='del'){save();S.rules.splice(+v,1);upd();menu('ru')}
+ if(k==='clr'){save();S.rules=[];shut();upd();toast('Toutes les rues sont revenues à leur état d\'origine.')}
+ if(k==='csv')csv()};
+function save(){past.push(JSON.stringify(S.rules))}
+function undo(){S.rules=JSON.parse(past.pop());$('toast').hidden=true;upd()}
+let tt;function toast(t,u=true){$('toast').innerHTML=`<span>${esc(t)}</span>${u&&past.length?'<button>Annuler</button>':''}`;$('toast').hidden=false;const b=$('toast').querySelector('button');if(b)b.onclick=undo;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+function csv(){const t=['actif;rue_contient;action;direction;note',...S.rules.map(r=>`1;${r.nom.replace(/;/g,' ')};${r.action};${r.direction||''};Exporté depuis carte dynamique`)].join('\n');
+ if(window.top===window){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='amenagements_manuels.csv';a.click()}
+ else navigator.clipboard.writeText(t).then(()=>toast('Liste copiée, à coller dans amenagements_manuels.csv.',false),()=>toast('La copie a été refusée par le navigateur.',false))}
+let was=true;function upd(){ask();if(changed()&&!was&&S.lens==='trafic')S.lens='delta';was=changed();if(!changed()&&S.lens==='delta')S.lens='trafic';lens();run()}
+
+/* ---------- carte ---------- */
+const map=L.map('map',{preferCanvas:true,zoomControl:false,zoomSnap:.25,minZoom:12,maxZoom:18});
+map.attributionControl.setPrefix('Leaflet').addAttribution('© contributeurs OpenStreetMap');
+L.control.zoom({position:'bottomright',zoomInTitle:'Zoomer',zoomOutTitle:'Dézoomer'}).addTo(map);
+const box=L.latLngBounds(D.comm);
+const home=()=>map.fitBounds(box,{paddingTopLeft:[innerWidth>900?170:8,innerWidth>640?56:52],paddingBottomRight:[innerWidth>900?60:8,innerWidth>640?8:70]});home();
+const PN=(n,z)=>{map.createPane(n).style.zIndex=z;return L.canvas({pane:n,padding:.3})};
+const rBase=PN('pb',300),rData=PN('pd',400);
+const base=L.layerGroup().addTo(map),dat=L.layerGroup().addTo(map),mk=L.layerGroup().addTo(map),labs=L.layerGroup().addTo(map),selL=L.layerGroup().addTo(map);
+const line=(c,o,g)=>L.polyline(c,{renderer:rData,interactive:false,lineCap:'round',lineJoin:'round',...o}).addTo(g);
+function drawBase(){base.clearLayers();const b=(c,o)=>L.polygon(c,{renderer:rBase,interactive:false,stroke:false,fillOpacity:1,...o}).addTo(base);
+ b(D.comm,{fillColor:col('--town')});D.parks.forEach(p=>b(p.c,{fillColor:col('--park')}));D.water.forEach(p=>b(p.c,{fillColor:col('--water')}));
+ const w={};C.forEach(c=>{const t=c._t??(c._t=inTown(c.lat,c.lon));const k=t?(c.struct?'big':'st'):(c.struct?'ob':'out');(w[k]=w[k]||[]).push(c.coords)});
+ [['out','--out',1],['ob','--out',2.6],['st','--st',1.8],['big','--stbig',3.4]].forEach(([k,c,q])=>w[k]&&L.polyline(w[k],{renderer:rBase,interactive:false,color:col(c),weight:q}).addTo(base));
+ L.polygon(D.comm,{renderer:rBase,interactive:false,fill:false,color:col('--edge'),weight:1.5,dashArray:'6 5'}).addTo(base)}
+/* noms : les plus longs axes de la commune, sans chevauchement */
+const LN=(()=>{const m={};C.forEach(c=>{if(!(c._t=inTown(c.lat,c.lon))||c.nom==='(sans nom)'||/Tunnel|Autoroute|Viaduc/.test(c.nom))return;const q=m[c.nom]||(m[c.nom]={n:c.nom.split(' / ')[0],s:c.struct?1e4:0,l:0,b:0,c});let l=0;for(let i=1;i<c.coords.length;i++)l+=map.distance(c.coords[i-1],c.coords[i]);q.l+=l;if(l>q.b){q.b=l;q.c=c}});return Object.values(m).sort((a,b)=>b.s+b.l-a.s-a.l)})();
+const CITY=[['La Courneuve',48.9262,2.3945],['Saint-Denis',48.9247,2.3605],['Pantin',48.8985,2.4075],['Paris',48.8982,2.3765],['Bobigny',48.9085,2.4195]];
+function labels(){labs.clearLayers();const z=map.getZoom(),used=[],max=z<14?5:z<15?10:z<16?26:80;let k=0;
+ const put=(la,lo,t,cl)=>{const p=map.latLngToContainerPoint([la,lo]),w=t.length*3.7+8,h=11;if(used.some(u=>Math.abs(u[0]-p.x)<u[2]+w&&Math.abs(u[1]-p.y)<u[3]+h))return 0;used.push([p.x,p.y,w,h]);L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="lab ${cl}">${esc(t)}</div>`})}).addTo(labs);return 1};
+ CITY.forEach(c=>put(c[1],c[2],c[0],'city'));const bd=map.getBounds();
+ for(const q of LN){if(k>=max)break;const m=q.c.coords[q.c.coords.length>>1];if(bd.contains(m))k+=put(m[0],m[1],q.n.replace('Avenue','Av.').replace('Boulevard','Bd'),'')}}
+map.on('zoomend moveend',labels);
+
+/* panneaux */
+function sign(a,s=24,r){const f=r?'#ffcf00':'#fff',w=r?3:2;let g='';
+ if(a==='filter')g='<path d="M12 20V9" stroke="#fff" stroke-width="4"/><path d="M6 7.5h12" stroke="#e1251b" stroke-width="4.5"/>';
+ if(a==='oneway'){const d={sn:0,we:90,ns:180,ew:270}[r?.direction]??(r?.ang??90);g=`<path transform="rotate(${d} 12 12)" d="M12 3.6l6 7h-3.6v9.4H9.6V10.6H6z" fill="#fff"/>`}
+ if(a==='calm20')g='<text x="12" y="16.8" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="800" font-size="13" fill="#fff">20</text>';
+ if(a==='twoway')g='<path d="M8 4l4 5H9.4v11H6.6V9H4z M16 20l-4-5h2.6V4h2.8v11H20z" fill="#fff"/>';
+ if(a==='pieton')g='<circle cx="12" cy="6" r="2.3" fill="#fff"/><path d="M12 8.5v6M12 14l-3 6M12 14l3 6M8.5 13l3.5-3.5 3.5 3.5" fill="none" stroke="#fff" stroke-width="2"/>';
+ if(a==='reopen')g='<path d="M7 13l3.6 3.6L18 8" fill="none" stroke="#fff" stroke-width="3"/>';
+ if(a==='none')return`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.4"/></svg>`;
+ return`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3.5" fill="#0b4da2" stroke="${f}" stroke-width="${w}"/>${g}</svg>`}
+const mark=(c,h,s,tip,on)=>{const m=L.marker(c,{icon:L.divIcon({className:'',iconSize:[s,s],html:h}),keyboard:!!on,interactive:!!(tip||on)});if(tip)m.bindTooltip(tip,{direction:'top',offset:[0,-s/2]});if(on)m.on('click',on);return m.addTo(mk)};
+const REL={ok:['--ok','Comptage réel','<circle cx="9" cy="9" r="7"/>'],mid:['--mid','Estimation sur sources solides','<path d="M9 1.5l8 14.5H1z"/>'],ko:['--ko','Simple estimation','<path d="M9 1l8 8-8 8-8-8z"/>']};
+const relI=(k,s=18)=>`<svg width="${s}" height="${s}" style="flex:none" viewBox="0 0 18 18" fill="var(${REL[k][0]})" stroke="var(--paper)" stroke-width="1.2" aria-hidden="true">${REL[k][2]}</svg>`;
+/* v57 : le niveau viendra du fichier de comptages ; ici mesuré = vert, porte déduite de la catégorie de voie = rouge */
+D.cnt.forEach(c=>c.f=c.fiab||'ok');D.gpt.forEach(g=>g.f=g.fiab);
+const VERS={N:'vers le nord',NE:'vers le nord-est',E:"vers l'est",SE:'vers le sud-est',S:'vers le sud',SO:'vers le sud-ouest',O:"vers l'ouest",NO:'vers le nord-ouest','':'dans les deux sens'},vu=f=>f==='ok'?'comptés':'estimés';
+// deux sens au même endroit : un seul repère
+const CG=[];D.cnt.forEach(c=>{const g=CG.find(g=>g[0].rue===c.rue&&g[0].f===c.f&&map0(g[0].c,c.c)<40);g?g.push(c):CG.push([c])});
+function map0(a,b){return Math.hypot((a[0]-b[0])*111195,(a[1]-b[1])*73100)}
+const relShow={ok:true,mid:true,ko:true};
+const ang=c=>{const a=c[0],b=c.at(-1);return Math.atan2((b[1]-a[1])*.657,b[0]-a[0])*180/Math.PI};
+function signs(small){const s=small?20:26;
+ if(S.sc===1){const seen={};D.mod[1].forEach(x=>{if(x.op)line(x.c,{color:'#0b4da2',weight:small?1.5:5,opacity:.9,dashArray:small?'2 5':null},dat);else{const m=x.c[x.c.length>>1];mark(m,sign('oneway',s,null).replace(/rotate\(\d+/,'rotate('+Math.round(ang(x.c))),s,'Sens unique prévu par le scénario')}})}
+ if(S.sc>=2){D.mod[S.sc].forEach(x=>{if(x.t!=='pt'&&x.col==='#16a34a'&&!small)line(x.c,{color:'#4a86d8',weight:3.5,opacity:.85},dat)});
+  D.plan.double_sens.forEach(x=>{line(x.c,{color:'#0b4da2',weight:small?2:5,opacity:.9,dashArray:small?null:'10 5'},dat);if(!small)mark(x.c[x.c.length>>1],sign('twoway',s),s,'Double sens, '+esc(x.rue)+'<br>Pour garder l\'accès aux adresses')});
+  const f=small?13:22;D.plan.filtres.forEach(x=>mark(x.c,sign('filter',f),f,'Filtre modal, '+esc(x.rue)+'<br>Vélos, piétons'+(x.bus.length?', bus ('+esc(x.bus.join(', '))+')':'')+' et secours passent'+(x.voisin?'<br>Rue mitoyenne : accord de la commune voisine':'')))}
+ if(S.rep)D.rep.forEach(x=>{if(x.t==='pt')return;const bus=x.col==='#0284c7',vel=x.col==='#16a34a';if(small&&!bus)return;line(x.c,{color:bus?'#0b4da2':vel?col('--mute'):col('--ink'),weight:small?1.5:vel?2:3.5,dashArray:bus?'7 5':vel?'1 5':null},dat)});
+ if(S.rep){const p=D.projet;if(!small)p.detour.forEach(c=>line(c,{color:col('--ink'),weight:3.5},dat));line(p.pieton,{color:'#0b4da2',weight:small?3:8,opacity:.45,lineCap:'butt'},dat);mark(p.pieton[1],sign('pieton',s),s,'Centre piéton : plus de voitures<br>Détour par la rue Ferragus')}
+ if(S.l15)D.l15.forEach(x=>{if(x.t==='line')line(x.c,{color:col('--plum'),weight:3.5,dashArray:'9 6'},dat);else mark(x.c,`<svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="var(--plum)" stroke="var(--paper)" stroke-width="2"/><text x="13" y="17.6" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--paper)" font-family="Overpass">15</text></svg>`,26,esc(x.tip))});
+ S.rules.forEach(r=>{const seg=r.scope==='street'?C.filter(c=>c.nom===r.nom):[C[idx[r.key]]].filter(Boolean);seg.forEach(c=>line(c.coords,{color:'#d9a900',weight:small?1.8:5,opacity:.95,dashArray:small?'2 5':'8 5'},dat));const c=C[idx[r.key]];if(c)mark(c.coords[c.coords.length>>1],sign(r.action,s+4,r),s+4,esc(r.nom)+'<br>'+ACT[r.action]+' (votre essai)',()=>open_(idx[r.key]))})}
+const flow=(i,ref)=>B?(ref?B.refS0:B.ev).segFlow[i]*B.ev.scaleMult:0;
+
+/* ---------- commerces (repris de la v60) ---------- */
+/* v60 : effet estimé sur les commerces. Entrées : commerces, trafic par tronçon avant / après (véh/h).
+   Bornes tirées d'études ; proportionnalité au trafic, seuils et part interne : conventions. */
+const CH={standard:[-10,0,8],automobile:[-10,-4,0],auto:['automobile','equipement_lourd'],seuil:50,mini:.2,accord:.8};
+/* dv : variation du trafic, ou null si la rue est déjà calme ou change peu */
+function comVar(b,a){if(Math.max(a,b)<CH.seuil)return null;const dv=b>0?(a-b)/b:1;return Math.abs(dv)<CH.mini-1e-9?null:dv}
+/* tirages : liste de {b,a}, deux fonctions tronçon -> véh/h. interne : part des ventes déplacées entre rues de la ville. */
+function comImpact(data,tirages,interne){
+ const segs={},n=tirages.length,W=data.commerces.reduce((s,c)=>s+c[3],0),brut=tirages.map(()=>[0,0,0]);
+ data.commerces.forEach(c=>{if(c[4]<0)return;const g=segs[c[4]]||(segs[c[4]]={n:0,w:0,p:[0,0,0]});g.n++;g.w+=c[3];CH[CH.auto.includes(data.familles[c[2]])?'automobile':'standard'].forEach((p,k)=>g.p[k]+=p*c[3])});
+ const o={segs,total:data.commerces.length,calme:0,charge:0,flou:0,n};
+ for(const i in segs){const g=segs[i];let nc=0,nh=0,d=0;g.v=[0,0,0];
+  tirages.forEach((t,j)=>{const dv=comVar(t.b(+i),t.a(+i));if(dv==null)return;if(dv>0){nh++;return}nc++;d-=dv;for(let k=0;k<3;k++)brut[j][k]-=dv*g.p[k]});
+  g.st=nc>=CH.accord*n?'calme':nh>=CH.accord*n?'charge':nc+nh<=(1-CH.accord)*n+1e-9?'stable':'flou';
+  if(g.st==='calme')g.v=g.p.map(p=>d/n*p/g.w);
+  if(g.st!=='stable')o[g.st]+=g.n}
+ const net=brut.map(b=>b.map(v=>W?v/W*(1-interne):0)),moy=k=>net.reduce((s,x)=>s+x[k],0)/n;
+ o.net=[0,1,2].map(moy);o.sd=[0,1,2].map(k=>n>1?Math.sqrt(net.reduce((s,x)=>s+(x[k]-o.net[k])**2,0)/(n-1)):null);
+ return o}
+
+const K=D.commerces,KT=D.tirages,KI={};KT.segs.forEach((g,i)=>KI[g]=i);
+const FAM={supermarche:'supermarché',alimentaire:'alimentation',restauration:'restauration',automobile:'automobile',equipement_lourd:'gros équipement',autre_detail:'autre boutique',services:'coiffure, pressing, réparation'};
+let KR=null;
+function com(){if(!B)return null;const m=multi()&&S.niv===(NV?NV.actif:S.niv),f=KT[S.prd==='offpeak'?'off':'pk'];
+ const t=m?f.map(x=>({b:i=>x[0][KI[i]],a:i=>x[S.sc][KI[i]]})):[{b:i=>flow(i,1),a:i=>flow(i)}];return KR=comImpact(K,t,S.int)}
+const p0=(x,d)=>{const v=+x.toFixed(d);return v===0?'0':(v>0?'+':'')+nf(v,Number.isInteger(v)?0:d)};
+const rg=(v,d=0)=>p0(v[0],d)===p0(v[2],d)?p0(v[0],d)+' %':`${p0(v[0],d)} à ${p0(v[2],d)} %`;
+const comSd=r=>r.sd[0]==null?'Un seul tirage.':`Moyenne de ${r.n} tirages, ${Math.max(r.sd[0],r.sd[2])<.095?'écart type de moins de 0,1 point':'± '+nf(Math.max(r.sd[0],r.sd[2]),1)+' point'}.`;
+const KST={calme:['--less','rue plus calme'],charge:['--more','rue plus chargée'],flou:['--mid','effet incertain'],stable:['--stbig','peu de changement']};
+function comRues(){const m={};for(const i in KR.segs){const g=KR.segs[i],q=m[C[i].nom]||(m[C[i].nom]={nom:C[i].nom,n:0,calme:0,charge:0,flou:0,stable:0,w:0,v:[0,0,0],i:+i,b:0});q.n+=g.n;q[g.st]+=g.n;if(g.st==='calme'){q.w+=g.w;g.v.forEach((x,k)=>q.v[k]+=x*g.w);if(g.n>q.b){q.b=g.n;q.i=+i}}}return Object.values(m).map(q=>({...q,v:q.w?q.v.map(x=>x/q.w):null})).sort((a,b)=>b.calme-a.calme||b.n-a.n)}
+function drawCom(){const on=changed();com();for(const i in KR.segs){const g=KR.segs[i],st=on?g.st:'stable';line(C[i].coords,{color:col(KST[st][0]),weight:st==='stable'?3:7,opacity:st==='stable'?.7:.85,dashArray:st==='flou'?'3 8':null},dat)}
+ K.commerces.forEach(c=>{const st=on&&c[4]>=0?KR.segs[c[4]].st:'stable';L.circleMarker([c[0],c[1]],{renderer:rData,interactive:false,radius:st==='stable'?2.6:3.8,stroke:true,color:col('--paper'),weight:1,fillColor:col(st==='stable'?'--mute':KST[st][0]),fillOpacity:1}).addTo(dat)});
+ if(on)comLab()}
+const comL=L.layerGroup().addTo(map);
+function comLab(){comL.clearLayers();if(S.lens!=='com'||!KR||!changed())return;const z=map.getZoom(),max=z<14?4:z<15?7:z<16?14:40,bd=map.getBounds(),u=[];
+ for(const q of comRues()){if(!q.v||u.length>=max)break;const c=C[q.i].coords,m=c[c.length>>1];if(!bd.contains(m))continue;const p=map.latLngToContainerPoint(m);if(u.some(o=>Math.abs(o.x-p.x)<112&&Math.abs(o.y-p.y)<28))continue;u.push(p);L.marker(m,{interactive:false,keyboard:false,zIndexOffset:900,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="lab pc">${rg(q.v)}</div>`})}).addTo(comL)}}
+map.on('zoomend moveend',comLab);
+function comCard(i){const g=KR?.segs[i];if(!g)return'';const f={};K.commerces.forEach(c=>{if(c[4]===i){const k=FAM[K.familles[c[2]]];f[k]=(f[k]||0)+1}});const on=changed();
+ return`<h3>${plur(g.n,'commerce','commerces')} sur ce tronçon</h3><p class="meta" style="margin:0">${esc(Object.entries(f).sort((a,b)=>b[1]-a[1]).map(([k,n])=>n+' '+k).join(', '))}</p>${!on?'':g.st==='calme'?`<div class="com">${['Prudent','Central','Optimiste'].map((t,k)=>`<div>${t}<b>${p0(g.v[k],0)} %</b></div>`).join('')}</div><div class="rel">${relI('ko',20)}<span><b>Simple estimation</b> de la variation des ventes. Elle suppose un effet proportionnel à la baisse du trafic. ${multi()?'Moyenne de 5 tirages, alors que les voitures par heure ci-dessus viennent du seul tirage de la carte.':'Un seul tirage.'}</span></div>`:`<p style="margin:6px 0 0;font-size:15px">${{charge:'La rue devient plus chargée. Aucune étude ne permet de chiffrer cet effet.',flou:'Les tirages ne donnent pas tous le même sens : effet incertain.',stable:'Le trafic change trop peu, ou la rue est déjà calme.'}[g.st]}</p>`}`}
+function comLeg(){const on=changed(),r=KR,row=(k,t,n)=>`<div class="k"><svg width="34" height="12"><path d="M2 6h30" stroke="var(${KST[k][0]})" stroke-width="7" ${k==='flou'?'stroke-dasharray="3 6"':''}/></svg> ${t} <b>${n}</b></div>`;
+ return on?`<h2 style="display:flex;gap:7px">${relI('ko',19)} Ventes des commerces, simple estimation</h2>${row('calme','Rue plus calme',r.calme)}${row('charge','Rue plus chargée',r.charge)}${row('flou','Effet incertain',r.flou)}<p>Nombre de commerces, sur ${r.total}. Les pourcentages vont du cas prudent au cas optimiste. L'effet d'une rue plus chargée n'est pas chiffré.</p><details ${document.querySelector('#leg details.ci')?.open?'open':''} class="ci"><summary>Régler le total de la ville</summary><label style="display:block">Ventes prises à d'autres rues de la ville : <b>${nf(100*S.int)} %</b><input type="range" id="cint" min="0" max="100" step="10" value="${100*S.int}"></label><p style="display:block">Total de la ville : ${rg(r.net,1)}. Ce réglage est une hypothèse, sans mesure locale.</p></details>`:`<h2>${r.total} commerces repérés</h2><p style="display:block">Boutiques, restaurants et services employeurs, base Sirene de décembre 2026. Choisissez un aménagement dans la phrase pour voir l'effet estimé.</p>`}
+function comPane(){com();const r=KR,on=changed(),A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--link)">${t}</a>`,st='https://council.vancouver.ca/20110728/documents/penv3-BusinessImpactStudyReportDowntownSeparatedBicycleLanes-StantecReport.pdf',ar='https://www.zukunft-nachhaltige-mobilitaet.de/wp-content/uploads/2020/10/Arancibia-et-al.-2019_Measuring-the-Local-Economic-Impacts-of-Replacing-On-Street-Parking-With-Bike-Lanes.pdf';
+ return`<h2 style="display:flex;gap:9px;align-items:center">${relI('ko',22)} Une simple estimation</h2><p>Aucune donnée de ventes d'Aubervilliers n'est utilisée. Les études se contredisent : le sens de l'effet n'est pas établi.</p>`
+ +(on?`<h2>Dans la ville</h2>`+tb(th('Mesure','Prudent','Central','Optimiste'),[tr('Ventes des commerces, ensemble de la ville',...r.net.map(x=>p0(x,1)+' %')),...(r.sd[0]==null?[]:[tr(`Variation d'un tirage à l'autre`,...r.sd.map(x=>x<.095?'moins de 0,1':'± '+nf(x,1)))])])+`<p>${r.calme} commerces sur ${r.total} sont dans une rue plus calme, ${r.charge} dans une rue plus chargée et ${r.flou} dans une rue où l'effet est incertain. Le total ne compte pas les pertes possibles des rues plus chargées. ${r.n>1?`Une rue est classée quand au moins 4 tirages sur ${r.n} vont dans le même sens.`:'Un seul tirage : le classement des rues peut changer.'}</p><h2>Rue par rue</h2>`+tb(th('Rue','Commerces','Plus calme','Plus chargée','Incertain','Variation estimée'),comRues().filter(q=>q.calme+q.charge+q.flou).slice(0,25).map(q=>tr(esc(q.nom),q.n,q.calme||'',q.charge||'',q.flou||'',q.v?rg(q.v):'')))+'<p>La variation porte sur les seuls commerces des tronçons plus calmes. Les 25 premières rues sont affichées.</p>':'<p>Choisissez un aménagement pour voir son effet.</p>')
+ +`<h2>Les études derrière la fourchette</h2><p>Écart de ventes ou de dépenses avec des rues comparables. La fourchette retenue, −10 % / 0 % / +8 %, vaut pour une rue entièrement vidée de ses voitures.</p>`+tb(th('Lieu','Écart','Méthode'),[tr(A(st,'Vancouver, rue Hornby'),'−10 %','Déclarations, 32 % de réponses'),tr(A(st,'Vancouver, rue Dunsmuir'),'−4 %','Même enquête'),tr(A('https://senseable.mit.edu/papers/pdf/20211028_Yoshimura-etal_StreetPedestrianization_Cities.pdf','Madrid, Barcelone, Valence'),"pas d'effet global",'Paiements par carte'),tr(A(ar,'Toronto, rue Bloor'),'pas significatif','Enquête, rue témoin'),tr(A(ar,'New York, Columbus Avenue'),'+8 %','Taxe sur les ventes'),tr(A(ar,'New York, Vanderbilt Avenue'),'+23 %','Taxe sur les ventes'),tr(A(ar,'New York, St. Nicholas et Amsterdam'),'+38 %','Taxe sur les ventes')])
+ +`<p>Seule l'étude espagnole porte sur des rues piétonnes. Les deux plus fortes hausses sont écartées par prudence : le quartier de Vanderbilt changeait aussi de population, et une place a été créée à St. Nicholas. Pour l'automobile et le gros équipement, la fourchette est de −10 % / −4 % / 0 % : ${A('https://nabsa.net/wp-content/uploads/2021/06/Economic-Impacts-of-Bicycling_01441647.2021.pdf','une revue de 23 études')} y voit un risque de baisse, mais ces valeurs sont notre hypothèse.</p>
+ <h2>Nos hypothèses, sans source</h2><ul><li>Une baisse de trafic de 50 % donne la moitié de l'effet.</li><li>Rien n'est compté sous 50 voitures par heure, ni pour un changement de moins de 20 %.</li><li>${nf(100*S.int)} % des ventes gagnées ou perdues viennent d'une autre rue de la ville. Ce réglage est dans la légende de la carte.</li></ul>
+ <h2>Quels commerces</h2><p>${r.total} établissements employeurs de la base ${A('https://www.data.gouv.fr/datasets/geolocalisation-des-etablissements-du-repertoire-sirene-pour-les-etudes-statistiques','Sirene géolocalisée')} (Insee, décembre 2026). Les boutiques sans salarié, les marchés, les grossistes, les banques et les agences n'y sont pas. Chacun pèse selon son effectif et le chiffre d'affaires moyen de son secteur (${A('https://www.insee.fr/fr/statistiques/2015773','Insee 2024')}). ${K.commerces.filter(c=>c[4]<0).length} commerces ne sont rattachés à aucune rue du modèle et comptent sans effet, dont ${K.commerces.filter(c=>c[4]===-2).length} dans la partie piétonne de la rue du Moutier.</p>
+ <h2>Rue du Moutier</h2><p>La partie est est piétonne depuis ${A('https://www.aubervilliers.fr/IMG/pdf/lna_84-bat-web_compressed.pdf','les travaux lancés fin novembre 2024')}. Deux ans après, la rue entière est passée de 55 à 58 boutiques (+5 %), contre +4 % dans la ville. L'écart est trop faible pour conclure.</p>`}
+let scale=0,cut=0;const A={mode:'grid',g:[1,1,1],m:D.modes.map(()=>1),y0:Math.min(...D.acc.map(a=>a[2])),y1:Math.max(...D.acc.map(a=>a[2])),min:15},YR=[A.y0,A.y1];
+const MC=['#d6336c','#1c7ed6','#15aabf','#7048e8','#5c6773','#98a2ad','#c3c9d0'];
+function zones(){const o={};D.acc.forEach(r=>{if(!A.g[r[4]]||r[2]<A.y0||r[2]>A.y1)return;const k=Math.floor((r[0]-48.8)/.00072)+'_'+Math.floor((r[1]-2.3)/.0011),p=[10,3,1][r[4]],c=o[k]||(o[k]={s:0,n:[0,0,0],r:{},a:0,b:0});c.s+=p;c.n[r[4]]++;c.a+=r[0]*p;c.b+=r[1]*p;c.r[r[6]]=(c.r[r[6]]||0)+1});return Object.values(o).sort((a,b)=>b.s-a.s).map(c=>({...c,nom:D.rues[Object.entries(c.r).sort((a,b)=>b[1]-a[1])[0][0]],c:[c.a/c.s,c.b/c.s]}))}
+const kill=n=>`${plur(n[0],'tué','tués')}, ${plur(n[1],'hospitalisé','hospitalisés')}, ${plur(n[2],'blessé léger','blessés légers')}`;
+function draw(){dat.clearLayers();mk.clearLayers();comL.clearLayers();const l=S.lens;
+ if(l==='com'&&B)drawCom();
+ if(l==='trafic'&&B){let mx=20;const a=C.map((c,i)=>[flow(i),i]).filter(x=>x[0]>=.4).sort((p,q)=>p[0]-q[0]);if(a.length)mx=Math.max(mx,a.at(-1)[0]);scale=mx;const ramp=Array.from({length:21},(_,i)=>mix('--lo','--hi',i/20));a.forEach(([v,i])=>{const t=Math.sqrt(v/mx);line(C[i].coords,{color:ramp[Math.round(t*20)],weight:1.6+8*t,opacity:C[i]._t?.95:.4},dat)})}
+ if(l==='delta'&&B&&changed()){const a=C.map((c,i)=>[flow(i)-flow(i,1),i]);const mx=Math.max(...a.map(x=>Math.abs(x[0]))),lo=mx<35?.25:1,k=a.filter(x=>Math.abs(x[0])>=lo).sort((p,q)=>Math.abs(p[0])-Math.abs(q[0]));const p95=k.length?Math.abs(k[Math.min(k.length-1,Math.floor(k.length*.95))][0]):mx;scale=Math.max(3,Math.min(Math.max(3,mx),Math.max(p95,.6*mx)));cut=Math.max(lo,scale*.05);const cd=col('--less'),cu=col('--more');k.filter(x=>Math.abs(x[0])>=cut).forEach(([d,i])=>{const n=Math.min(1,Math.abs(d)/scale);line(C[i].coords,{color:d<0?cd:cu,weight:1.8+8.6*n**.6,opacity:(.35+.6*n**.5)*(C[i]._t?1:.6)},dat)})}
+ if(l==='enjeu'){const ramp=Array.from({length:21},(_,i)=>mix('--st','--plum',i/20));C.map((c,i)=>[c.enjeu,i]).sort((a,b)=>a[0]-b[0]).forEach(([v,i])=>{if(!C[i]._t)return;const t=Math.min(1,v/80);line(C[i].coords,{color:ramp[Math.round(t*20)],weight:1.6+7*t},dat)})}
+ if(l==='mailles')D.sb.forEach(x=>{if(x.t==='poly')L.polygon(x.c,{renderer:rData,interactive:false,color:col('--link'),weight:2,fillColor:col('--link'),fillOpacity:.1}).addTo(dat);else{const m=x.lab.match(/#(\d+) · (.*)/);mark(x.c,`<div class="lab">${m?+m[1]:''}</div>`,0,null);mk.getLayers().at(-1).bindTooltip(esc(x.tip))}});
+ if(l==='acc'){const z=zones();if(A.mode==='grid')z.filter(c=>c.s>=A.min).forEach(c=>{const t=Math.sqrt(c.s/z[0].s);L.circleMarker(c.c,{renderer:rData,radius:9+17*t,color:col('--paper'),weight:1.5,fillColor:col('--plum'),fillOpacity:.35+.5*t}).bindTooltip(`<b>${esc(c.nom)}</b><br>${kill(c.n)}`).addTo(dat)});else D.acc.forEach(r=>{if(A.g[r[4]]&&A.m[r[3]]&&r[2]>=A.y0&&r[2]<=A.y1)L.circleMarker([r[0],r[1]],{renderer:rData,radius:[8,6,4][r[4]],color:r[4]?col('--paper'):col('--ink'),weight:r[4]?1:2.5,fillColor:MC[r[3]],fillOpacity:.95}).bindTooltip(`${esc(D.modes[r[3]])}, ${['tué','hospitalisé','blessé léger'][r[4]]}, ${r[2]}<br>${esc(D.rues[r[6]])}`).addTo(dat)})}
+ if(l==='fiab'||l==='portes'){if(l==='portes')D.glin.forEach(c=>line(c,{color:col('--link'),weight:6,opacity:.6},dat));
+  D.gpt.forEach(g=>{if(!relShow[g.f])return;mark(g.c,relI(g.f,20),20,`<b>${esc(g.nom)}</b>`+g.v.map(v=>`<br>${v[0]==='Entrants'?'Entrées':'Sorties'} : ${nf(v[1])} véh/j, ${REL[v[2]][1].toLowerCase()}`).join(''))});
+  if(l==='fiab'){D.cntl.forEach(x=>{if(relShow[x.f])line(x.c,{color:col(REL[x.f][0]),weight:6,opacity:.75},dat)});CG.forEach(g=>{if(relShow[g[0].f])mark(g[0].c,relI(g[0].f,24),24,`<b>${esc(g[0].rue)}</b><br>${REL[g[0].f][1]}`+g.map(c=>`<br>${nf(c.obs)} véh/j ${vu(c.f)} ${VERS[c.sens]}, ${nf(c.sim)} simulés (${pct(100*(c.sim/c.obs-1))})`).join(''))})}}
+ if(l==='amen')signs();if(l==='trafic'||l==='delta'||l==='com')signs(true);
+ pick();legend()}
+const near=(ll,px)=>{const p=map.latLngToLayerPoint(ll);let b=null,bd=px*px;for(let i=0;i<C.length;i++){const c=C[i];if(Math.abs(c.lat-ll.lat)>.008||Math.abs(c.lon-ll.lng)>.012)continue;let q=map.latLngToLayerPoint(c.coords[0]);for(let j=1;j<c.coords.length;j++){const r=map.latLngToLayerPoint(c.coords[j]),dx=r.x-q.x,dy=r.y-q.y,t=Math.max(0,Math.min(1,((p.x-q.x)*dx+(p.y-q.y)*dy)/(dx*dx+dy*dy||1))),d=(p.x-q.x-t*dx)**2+(p.y-q.y-t*dy)**2;if(d<bd){bd=d;b=i}q=r}}return b};
+map.on('click',e=>{const i=near(e.latlng,22);if(i!=null)open_(i);else closeCard()});
+const tip=L.tooltip({direction:'top',offset:[0,-8]});let mv=0;
+map.on('mousemove',e=>{if(!matchMedia('(hover:hover)').matches)return;const n=performance.now();if(n-mv<60)return;mv=n;if(!['trafic','delta','amen','enjeu','com'].includes(S.lens)||e.originalEvent.target.closest('.leaflet-marker-icon')){tip.remove();return}const i=near(e.latlng,9);map.getContainer().style.cursor=i==null?'':'pointer';if(i==null){tip.remove();return}const c=C[i];let t='<b>'+esc(c.nom==='(sans nom)'?'Voie sans nom':c.nom)+'</b>';
+ if(B&&S.lens==='trafic')t+=`<br>${vh(flow(i))} véh/h`;if(B&&S.lens==='delta')t+=`<br>${vh(flow(i,1))} → ${vh(flow(i))} véh/h`;if(S.lens==='enjeu')t+=`<br>Enjeu ${nf(c.enjeu)}/100`;if(S.lens==='com'&&KR){const g=KR.segs[i];t+=g?`<br>${plur(g.n,'commerce','commerces')}`+(changed()?', '+KST[g.st][1]+(g.st==='calme'?`<br>Ventes : ${rg(g.v)} (estimation)`:''):''):'<br>Aucun commerce repéré'}tip.setContent(t).setLatLng(e.latlng).addTo(map)});
+map.on('mouseout',()=>tip.remove());
+
+/* ---------- vues ---------- */
+const LENS=[['delta','Avant / après'],['trafic','Trafic'],['com','Commerces'],['amen','Aménagements'],['acc','Accidents'],['fiab','Fiabilité'],['enjeu','Rues à enjeu'],['portes','Entrées de ville'],['mailles','Quartiers']];
+function lens(){$('lens').firstElementChild.innerHTML=LENS.map(([k,t])=>`<button data-l="${k}" aria-pressed="${S.lens===k}">${t}</button>`).join('')}
+$('lens').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lens=b.dataset.l;const x=$('lens').firstElementChild.scrollLeft;lens();$('lens').firstElementChild.scrollLeft=x;$('lens').querySelector(`[data-l=${S.lens}]`).focus({preventScroll:true});draw()};
+const sw=(c,h,n)=>`<svg width="34" height="12"><path d="M2 6h30" stroke="var(${c})" stroke-width="${h}" stroke-linecap="round"/></svg>`;
+function legend(){const l=S.lens,g=$('leg');let h='';
+ if(l==='delta')h=changed()?`<h2>Voitures en plus ou en moins</h2><div class="k">${sw('--less',7)} Rue allégée</div><div class="k">${sw('--more',7)} Rue plus chargée</div><p>Trait le plus épais : ${vh(scale)} véhicules par heure d'écart avec aujourd'hui. Les écarts sous ${vh(cut)} sont masqués.</p>`:'<h2>Rien à comparer</h2><p>Choisissez un aménagement dans la phrase, ou cliquez une rue.</p>';
+ if(l==='com')h=B?comLeg():'<h2>Commerces</h2><p style="display:block">Calcul en cours.</p>';
+ if(l==='trafic')h=`<h2>Voitures par heure</h2><div class="k">${sw('--lo',2)} Peu</div><div class="k">${sw('--hi',9)} Beaucoup, jusqu'à ${vh(scale)}</div><p>Trafic simulé par le modèle, pas compté.</p>`;
+ if(l==='amen'){const k=[];if(S.sc===1)k.push([sign('oneway',22),'Sens unique']);if(S.sc>=2)k.push([sign('filter',22),'Filtre modal'],[sign('twoway',22),'Passage à double sens']);if(S.sc===3)k.push(['<svg width="22" height="12"><path d="M1 6h20" stroke="#4a86d8" stroke-width="4"/></svg>','Zone à 20 km/h']);if(S.rep)k.push([sign('pieton',22),'Centre piéton'],['<svg width="22" height="12"><path d="M1 6h20" stroke="var(--ink)" stroke-width="4"/></svg>','Voie auto, vers les Quatre-Chemins'],['<svg width="22" height="12"><path d="M1 6h20" stroke="#0b4da2" stroke-width="4" stroke-dasharray="6 3"/></svg>','Couloir bus, vers la Mairie'],['<svg width="22" height="12"><path d="M1 6h20" stroke="var(--mute)" stroke-width="3" stroke-dasharray="2 4"/></svg>','Piste cyclable']);if(S.l15)k.push(['<svg width="22" height="12"><path d="M1 6h20" stroke="var(--plum)" stroke-width="4" stroke-dasharray="6 3"/></svg>','Métro ligne 15']);if(S.rules.length)k.push([sign('oneway',22,{direction:'we'}),'Votre essai (bord jaune)']);
+  h='<h2>Ce qui change sur place</h2>'+(k.map(x=>`<div class="k">${x[0]} ${x[1]}</div>`).join('')||'<p style="display:block">Rien pour l\'instant. Choisissez un aménagement dans la phrase, ou cliquez une rue.</p>')}
+ if(l==='enjeu')h=`<h2>Où agir en premier</h2><div class="k">${sw('--st',2)} Enjeu faible</div><div class="k">${sw('--plum',9)} Enjeu fort</div><p>Note sur 100 : accidents (45), transit (25), écoles et parcs proches (30).</p>`;
+ if(l==='mailles')h=`<h2>${D.sb.filter(x=>x.t==='poly').length} quartiers à apaiser</h2><p style="display:block">Découpage du modèle, entre les grands axes : de 13 à 33 hectares par quartier.</p>`;
+ if(l==='fiab'){const n={ok:0,mid:0,ko:0};[...CG.map(g=>g[0]),...D.gpt].forEach(x=>n[x.f]++);h='<h2>D\'où viennent les chiffres ?</h2>'+Object.keys(REL).map(k=>`<label class="k"><input type="checkbox" data-rel="${k}" ${relShow[k]?'checked':''}>${relI(k,20)} ${REL[k][1]} <b>${n[k]}</b></label>`).join('')+'<p>Comptages et entrées de ville. Une entrée prend la couleur de son sens le moins fiable.</p>'}
+ if(l==='portes'){const t=D.gates.slice(0,8);h=`<h2>Entrées et sorties de la ville</h2><p style="display:block">${esc(D.gtot.split(' Autoroute')[0].replace('Voirie urbaine communale (hors A86) : ','Hors A86 : '))} Les couleurs disent d'où vient chaque valeur.</p><details><summary>Principales portes</summary><div class="scroll"><table><tr><th>Porte</th><th class="n">Entrées/j</th><th class="n">Simulé/h</th></tr>${t.map(x=>`<tr><td>${x.fe?relI(x.fe,14)+' ':''}${esc(x.nom)}</td><td class="n">${nf(x.ent*(S.l15&&x.rel>=1?1-x.rel/100:1))}</td><td class="n">${B&&B.ev.gateInH?nf(B.ev.gateInH[x.g]||0):''}</td></tr>`).join('')}</table></div></details>`}
+ if(l==='acc'){const z=zones(),sel=D.acc.filter(r=>A.g[r[4]]&&r[2]>=A.y0&&r[2]<=A.y1&&(A.mode==='grid'||A.m[r[3]])),n=[0,0,0];sel.forEach(r=>n[r[4]]++);const y=v=>Array.from({length:YR[1]-YR[0]+1},(_,i)=>`<option ${YR[0]+i===v?'selected':''}>${YR[0]+i}</option>`).join('');const was=g.querySelector('details')?.open&&g.dataset.l==='acc';
+  h=`<h2>${nf(sel.length)} victimes de ${A.y0} à ${A.y1}</h2><p style="display:block">${kill(n)}</p>${A.mode==='grid'?'<ol>'+z.slice(0,3).map((c,i)=>`<li><button data-z="${c.c}">${esc(c.nom)}</button></li>`).join('')+'</ol>':''}<details ${was?'open':''}><summary>Affiner</summary><label><input type="radio" name="am" value="grid" ${A.mode==='grid'?'checked':''}> Par zone</label><label><input type="radio" name="am" value="pts" ${A.mode==='pts'?'checked':''}> Chaque victime</label>${['Tués','Hospitalisés','Blessés légers'].map((t,i)=>`<label><input type="checkbox" data-g="${i}" ${A.g[i]?'checked':''}> ${t}</label>`).join('')}<label>De <select id="y0">${y(A.y0)}</select> à <select id="y1">${y(A.y1)}</select></label>${A.mode==='grid'?`<label style="display:block">Gravité minimale d'une zone : ${A.min}<input type="range" id="amin" min="1" max="30" value="${A.min}"></label>`:D.modes.map((t,i)=>`<label><input type="checkbox" data-md="${i}" ${A.m[i]?'checked':''}><svg width="12" height="12"><circle cx="6" cy="6" r="6" fill="${MC[i]}"/></svg> ${esc(t)}</label>`).join('')}</details>`}
+ g.innerHTML=h;g.dataset.l=l}
+$('leg').addEventListener('change',e=>{const t=e.target;if(t.dataset.rel)relShow[t.dataset.rel]=t.checked;if(t.name==='am')A.mode=t.value;if(t.dataset.g)A.g[t.dataset.g]=+t.checked;if(t.dataset.md)A.m[t.dataset.md]=+t.checked;if(t.id==='y0')A.y0=Math.min(+t.value,A.y1);if(t.id==='y1')A.y1=Math.max(+t.value,A.y0);if(t.id==='amin')A.min=+t.value;if(t.id==='cint'){S.int=t.value/100;answer();if($('dlg').open)pane()}draw();if(t.id==='cint')$('cint')?.focus()});
+$('leg').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b)map.setView(b.dataset.z.split(',').map(Number),17)});
+
+/* ---------- la réponse ---------- */
+function calc(b){const e=b.ev,r=b.refS0,s=b.shares,w=s[1]+s[2]+s[3],lc=v=>(s[1]*v.times[1]+s[2]*v.times[2]+s[3]*v.times[3])/w,d=(a,c)=>c>0?100*(a/c-1):0;
+ return{e,r,loc:lc(e),loc0:lc(r),dT:e.times.map((t,i)=>d(t,r.times[i])),dTC:r.transitCommuneS>1?d(e.transitCommuneS,r.transitCommuneS):0,dAll:d(e.allWeighted,r.allWeighted),dL:d(lc(e),lc(r)),dV:d(e.vehCommuneH,r.vehCommuneH),dR:d(e.vehReseauH,r.vehReseauH),dQ:r.vkmTrQuartiers>=.5?d(e.vkmTrQuartiers,r.vkmTrQuartiers):0,by:100*(1-e.trCrossShare),by0:100*(1-r.trCrossShare)}}
+function multi(niv=S.niv){if(S.rep)return null;const c=D.sim.bench_cfg,m=NV?NV.multiseed[niv]:D.sim.multiseed;if(!c||!m||!(m.n_seeds>1)||S.rules.length||!!c.l15!==S.l15||!!c.rep_ow!==S.rep||!!c.rep_parvis!==S.rep||c.wardrop_mode!==S.wm)return null;if(S.prd!=='offpeak'&&S.prd!==(c.peak_period_mode||'peak'))return null;const x=m[S.prd==='offpeak'?'off':'pk'][S.sc];return x&&S.sc?x:null}
+const nivs=()=>NV&&multi()?NV.ordre.map(n=>({n,lab:NV.libelles[n],cible:NV.cibles_interne_pct[n][S.sc],m:multi(n)})):[];
+const velo=()=>{const a=nivs();return a.length?`<br>Selon le report vers le vélo : ${a.map(x=>pct(x.m.int_m)+' ('+x.lab.toLowerCase()+')').join(', ')}.`:''};
+let verd=[];const VT={OK:'Objectif atteint',NON:'Objectif manqué','INSIG.':'Pas concluant'};
+function answer(){const k=calc(B),m=multi(),on=changed();
+ const vq=m?m.v_q:(k.e.vkmTrQuartiers<1||k.dQ<=-NS.bilan_min_quartiers_drop_pct?'OK':'NON');
+ const vt=m?m.v_tr:(k.dTC>=NS.bilan_min_tr_pen_pct||k.dV<=-NS.bilan_min_veh_com_drop_pct||k.by-k.by0>=NS.bilan_min_bypass_gain_pts?'OK':'NON');
+ const vhb=m?m.v_h:(k.dT[3]<=NS.bilan_max_interne_pen_pct&&k.dL<=NS.bilan_max_desserte_pen_pct&&k.dT[1]<=NS.bilan_max_sortant_pen_pct?'OK':'NON');
+ verd=[vq,vt,vhb];$('say').textContent=!on?'La situation de départ, avant tout changement.':({OK:'Le transit recule dans les rues de quartier',NON:(m?m.q_m:k.dQ)>=0?'Le transit ne recule pas dans les rues de quartier':'Le transit ne recule pas assez dans les rues de quartier','INSIG.':"L'effet sur les rues de quartier n'est pas net"})[vq]+(vq==='OK'?{OK:(m?m.int_m:k.dT[3])<-1?', et les trajets dans la ville raccourcissent un peu.':', sans trop allonger les trajets des habitants.',NON:', mais certains trajets d\'habitants s\'allongent trop.','INSIG.':", mais l'effet sur les habitants n'est pas net."}:{OK:', et les trajets des habitants tiennent.',NON:', et certains trajets d\'habitants s\'allongent trop.','INSIG.':', ni celui sur les habitants.'})[vhb].replace(', ni',vq==='NON'?". L'effet n'est pas net pour les habitants non plus|":', ni').replace(/\|.*/,'.');
+ const n5=D.sim.multiseed?.n_seeds,big=(a,v)=>pct(m?a:v),ms=(b,v)=>m?`Moyenne de ${n5} tirages, ± ${nf(b,b<10?1:0)}. Carte : ${pct(v)}.`:'Calculé sur un seul tirage.';
+ const M=(v,l,sub,ver)=>`<div class="m"><b>${v}</b>${ver?`<span class="v">${VT[ver]}</span>`:''}<div class="l">${l}</div><small>${sub}</small></div>`;
+ const min=t=>Math.floor(t/60)+' min '+String(Math.round(t%60)).padStart(2,'0');
+ const kc=com();$('res').classList.toggle('four',on);const mc=`<div class="m"><b class="rng">${rg(kc.net,1)}</b><div class="l">${relI('ko',15)} ventes des commerces</div><small>Simple estimation, du cas prudent au cas optimiste. ${comSd(kc)}</small></div>`;
+ $('res').innerHTML=on?M(big(m?.q_m,k.dQ),'transit dans les rues de quartier',ms(m?.q_sd,k.dQ),vq)+M(big(m?.vcom_m,k.dV),'voitures dans la ville',ms(m?.vcom_sd,k.dV))+M(big(m?.int_m,k.dT[3]),'durée des trajets dans la ville',ms(m?.int_sd,k.dT[3])+velo()+(!m&&vhb==='NON'&&k.dT[3]<=NS.bilan_max_interne_pen_pct?' Les autres trajets locaux dépassent la limite.':''),vhb)+mc+side()
+  :M(nf(k.r.vkmTrQuartiers)+' km','parcourus chaque heure par le transit dans les rues de quartier','Hors grands axes')+M(nf(k.r.vehCommuneH),'voitures par heure dans la ville','Hors A86')+M(min(k.r.times[3]),'pour un trajet dans la ville','Durée moyenne en voiture')+side()}
+function side(){const s=D.sim.sensitivity?.by_sc?.[S.sc],m=multi();const t=!changed()?`<b>${D.sim.audit.n_emp_ok} ${D.sim.audit.n_emp_ok>1?'contrôles de terrain réussis':'contrôle de terrain réussi'} sur ${D.sim.audit.n_emp_tot}</b><span>Le modèle colle encore mal aux comptages.</span>`:s&&m&&S.prd!=='offpeak'&&(!NV||S.niv===NV.actif)?`<b>Résultat ${{FRAGILE:'fragile',CONDITIONNEL:'assez solide',ROBUSTE:'solide'}[s.tag]||s.tag.toLowerCase()}</b><span>Il tient dans ${nf(s.glob_pct)} % des ${D.sim.sensitivity.n_configs} jeux d'hypothèses.</span>`:`<b>Solidité non testée</b><span>${m?'Moyenne de plusieurs tirages, sans varier les autres hypothèses.':'Cette combinaison n\'a été calculée qu\'une fois.'}</span>`;
+ return`<div class="side">${innerWidth>640?t:`<span>${t.match(/<b>.*?<\/b>/)[0]}</span>`}<button class="btn" id="b_det">Voir le détail</button></div>`}
+$('res').onclick=e=>{if(e.target.id==='b_det')show('res')};
+
+/* ---------- la rue ---------- */
+function pick(){selL.clearLayers();if(S.sel==null)return;const c=C[S.sel],r=S.rules.find(x=>x.key===c.id||(x.scope==='street'&&x.nom===c.nom));(r?.scope==='street'?C.filter(x=>x.nom===c.nom):[c]).forEach(x=>{L.polyline(x.coords,{renderer:rData,interactive:false,color:col('--ink'),weight:13,opacity:.22}).addTo(selL)})}
+function open_(i,fly){shut();S.sel=i;tip.remove();if(fly)map.setView([C[i].lat,C[i].lon],Math.max(map.getZoom(),16));card();pick()}
+function closeCard(){S.sel=null;$('card').hidden=true;pick()}
+const rule=c=>S.rules.find(r=>r.key===c.id)||S.rules.find(r=>r.scope==='street'&&r.nom===c.nom&&c.nom!=='(sans nom)');
+const AV=new Set(D.projet.avenue),isAv=i=>AV.has(i)||C[i].proj;
+const OPP={we:'ew',ew:'we',ns:'sn',sn:'ns'};
+function card(){const i=S.sel,c=C[i],r=rule(c),a=AX?.[i]||{bidir:true,dx:0,dy:-1,corridorLen:1},ew=Math.abs(a.dx)>Math.abs(a.dy),fw=ew?(a.dx>=0?'we':'ew'):(a.dy>=0?'sn':'ns');
+ const q0=flow(i,1),q1=flow(i),tr=B?B.refS0.segTrFlow[i]*B.ev.scaleMult:0,mx=Math.max(q0,q1,1),d=q1-q0;
+ const cs=CG.filter(g=>c.nom!=='(sans nom)'&&g[0].rue.split(' / ').some(n=>c.nom.split(' / ').includes(n))).sort((p,q)=>(p[0].f==='ok'?0:1)-(q[0].f==='ok'?0:1)||map.distance(p[0].c,[c.lat,c.lon])-map.distance(q[0].c,[c.lat,c.lon]))[0];
+ const av=isAv(i),named=c.nom!=='(sans nom)',acts=['none','filter','oneway','calm20',...(!a.bidir||r?.action==='twoway'?['twoway']:[]),'reopen'],nm={none:'Ne rien changer',filter:'Filtre modal',oneway:a.bidir?'Sens unique':'Inverser le sens',calm20:'20 km/h',twoway:'Double sens',reopen:"État d'origine"};
+ let mv='';if(B&&changed()){const m={};C.forEach((x,j)=>{const v=flow(j)-flow(j,1);if(Math.abs(v)<.3)return;const n=x.nom==='(sans nom)'?null:x.nom;if(n&&(!m[n]||Math.abs(v)>Math.abs(m[n][0])))m[n]=[v,j]});const L_=Object.entries(m).map(([n,v])=>[n,...v]),row=(x,k)=>`<button class="go" data-go="${x[2]}"><span>${esc(x[0])}</span><b class="${k}">${sg(x[1],Math.abs(x[1])<10?1:0)}</b></button>`;const dn=L_.filter(x=>x[1]<0).sort((p,q)=>p[1]-q[1]).slice(0,3),up=L_.filter(x=>x[1]>0).sort((p,q)=>q[1]-p[1]).slice(0,3);if(dn.length||up.length)mv=`<h3>Où va le trafic (véh/h)</h3>${dn.map(x=>row(x,'dn')).join('')}${up.map(x=>row(x,'up')).join('')}`}
+ const more=$('card').querySelector('details.more')?.open,st=$('card').scrollTop,bl=r&&B?.blockedRules?.[r.key];
+ $('card').innerHTML=`<button class="x" aria-label="Fermer">×</button><h2>${esc(named?c.nom:'Voie sans nom')}</h2><p class="meta">${c.struct?'Grand axe':'Rue locale'}, ${c.spd0} km/h, ${av&&S.rep&&!C[i].proj?'sens unique vers les Quatre-Chemins':a.bidir?'double sens':'sens unique '+DIR[fw]}</p>
+ <div class="now"><b>${vh(q1)}</b><span>voitures par heure${changed()&&Math.abs(d)>.15?`, <strong class="${d<0?'dn':'up'}">${sg(d,Math.abs(d)<10?1:0)}</strong>`:''}</span></div>
+ ${changed()?`<div class="bars"><div><span>Aujourd'hui</span><i style="width:${Math.max(1,100*q0/mx)}%"></i><span>${vh(q0)}</span></div><div><span>Avec</span><i style="width:${Math.max(1,100*q1/mx)}%"></i><span>${vh(q1)}</span></div></div>`:`<p class="meta">dont ${vh(tr)} en transit</p>`}
+ <div class="rel">${relI(cs?cs[0].f:'ko',20)}<span>${cs?`<b>${REL[cs[0].f][1]}</b> sur cet axe${cs[0].f==='ok'?', en '+cs[0].annee:' (étude Systra)'} : `+cs.map(x=>`${nf(x.obs)} véhicules par jour ${VERS[x.sens]}, contre ${nf(x.sim)} simulés`).join(' ; ')+'.':'<b>Simple estimation</b> du modèle. Aucun comptage sur cette rue.'}</span></div>
+ ${S.lens==='com'?comCard(i):''}
+ ${av?`<h3>Projet avenue de la République</h3><p style="margin:0 0 10px;font-size:15px">Ce projet est défini : il s'active en entier, sans réglage.</p><button class="btn" data-p="1">${S.rep?'Retirer le projet':'Activer le projet'}</button>
+ <details class="stu"><summary>Ce qu'il change</summary><dl><dt>Voitures</dt><dd>Sens unique de la Mairie vers les Quatre-Chemins</dd><dt>Bus</dt><dd>Couloir réservé dans l'autre sens</dd><dt>Vélos</dt><dd>Piste à double sens</dd><dt>Centre-ville</dt><dd>Avenue piétonne entre le carrefour Victor Hugo et la rue Ferragus, détour par la rue Ferragus</dd></dl></details>
+ <details class="stu"><summary>Ce que le calcul ne voit pas</summary><p style="font-size:14.5px;margin:6px 0">Les sens inversés prévus à l'ouest du centre (rues Heurtault, du Goulet et Villebois-Mareuil) ne sont pas inclus.</p></details>
+ <details class="stu"><summary>Ce qu'annonce l'étude Systra</summary><p style="font-size:14.5px;margin:6px 0">Scénario 2, nord vers sud, sur l'avenue. Temps de parcours.</p><table><tr><th></th><th class="n">Référence</th><th class="n">Projet</th></tr>${[['Vers le sud, matin','6 min 53','6 min 43'],['Vers le sud, soir','6 min 21','6 min 35'],['Vers le nord par un détour, matin','6 min 37','7 min 33'],['Vers le nord par un détour, soir','6 min 49','8 min 45']].map(x=>`<tr><td>${x[0]}</td><td class="n">${x[1]}</td><td class="n">${x[2]}</td></tr>`).join('')}</table></details>`:`<h3>Tester un changement</h3><div class="acts">${acts.map(k=>`<button data-a="${k}" aria-pressed="${(r?.action||'none')===k}">${sign(k,30,k==='oneway'?{direction:a.bidir?(r?.direction||fw):OPP[fw]}:null).replace('#ffcf00','#fff')}${nm[k]}</button>`).join('')}</div>
+ ${r?.action==='oneway'?`<div class="seg">${[fw,OPP[fw]].map(k=>`<button data-d="${k}" aria-pressed="${r.direction===k}">${DIR[k][0].toUpperCase()+DIR[k].slice(1)}</button>`).join('')}</div>`:''}
+ ${r&&named?`<div class="seg"><button data-s="segment" aria-pressed="${r.scope==='segment'}">Ce tronçon</button><button data-s="street" aria-pressed="${r.scope==='street'}">Toute la rue</button></div>`:''}`}
+ ${bl?`<div class="warn">${esc(bl)}</div>`:''}${S.lens==='com'?'':comCard(i)}${mv}
+ <details class="more" ${more?'open':''}><summary>En savoir plus sur cette rue</summary><dl><dt>Enjeu</dt><dd>${nf(c.enjeu,1)} sur 100</dd><dt>Accidents à moins de 110 m</dt><dd>${plur(c.n_acc,'victime','victimes')}</dd>${c.pois.length?`<dt>Écoles et parcs à moins de 120 m</dt><dd>${esc(c.pois.join(', '))}</dd>`:''}${c.bus_lines.length?`<dt>Bus</dt><dd>${esc(c.bus_lines.join(', '))}</dd>`:''}${(o=>o?`<dt>D'où viennent les voitures (estimation, ville aujourd'hui)</dt><dd>${o.top.map(t=>esc(D.sim.communes[t[0]].nom.replace(' Arrondissement',''))+' '+nf(t[1])+' %').join(', ')}</dd>`:'')(D.sim.origines_rues[D.cat.indexOf(c)])}<dt>Quartier</dt><dd>${esc(c.block_label)}</dd><dt>Diagnostic</dt><dd>${esc(c.motif)}</dd><dt>Piste</dt><dd>${esc(c.reco)}</dd><dt>Source de la vitesse et des voies</dt><dd>${esc(c.spd_src)}, ${esc(c.lanes_src)}</dd></dl></details>`;
+ $('card').hidden=false;$('card').scrollTop=st;$('card')._fw=a.bidir?fw:OPP[fw]}
+$('card').onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.className==='x')return closeCard();if(t.dataset.go)return open_(+t.dataset.go,true);const c=C[S.sel],r=rule(c);if(t.dataset.p){S.rep=!S.rep;upd();card();toast(S.rep?'Projet avenue de la République activé.':'Projet retiré.',false);return}
+ if(t.dataset.a){const a=t.dataset.a;if((r?.action||'none')===a)return;save();S.rules=S.rules.filter(x=>x!==r);if(a!=='none')S.rules.push({key:c.id,catIdx:S.sel,nom:c.nom,action:a,direction:r?.direction&&a==='oneway'?r.direction:$('card')._fw,scope:a==='filter'||a==='reopen'||c.nom==='(sans nom)'?'segment':'street'});if(S.lens==='amen'||S.lens==='trafic')S.lens='delta';upd();card();pick();toast(a==='none'?'Changement retiré.':(ACT[a]+' : '+c.nom))}
+ if(t.dataset.d&&r){save();r.direction=t.dataset.d;upd();card()}
+ if(t.dataset.s&&r){save();r.scope=t.dataset.s;upd();card();pick()}};
+
+/* ---------- détail et méthode ---------- */
+const TABS=[['res','Résultats'],['cmp','Comparer'],['ori','Origines'],['com','Commerces'],['cnt','Comptages'],['src','Sources'],['gui','Guide'],['reg','Réglages et contrôles']];let tab='res',sf='ALL';
+function show(t){tab=t;pane();if(!$('dlg').open)$('dlg').showModal()}
+$('b_meth').onclick=()=>show('src');$('dlgx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;pane();$('pane').scrollTop=0}};
+const tr=(...c)=>'<tr>'+c.map((x,i)=>`<td class="${i?'n':'name'}">${x}</td>`).join('')+'</tr>',th=(...c)=>'<tr>'+c.map((x,i)=>`<th class="${i?'n':'name'}">${x}</th>`).join('')+'</tr>',tb=(h,r)=>`<div class="scroll"><table>${h}${r.join('')}</table></div>`;
+function oriPane(){const O=D.sim.origines,K=D.sim.communes,g={};O.communes.forEach(x=>{const c=K[x.c];if(c.code==='93001')return;const k=c.groupe==='Paris'?'Paris':c.nom,y=g[k]||(g[k]={k,p:0,a:0,f:'ko'});y.p+=x.part_transit;y.a+=x.entrant+x.sortant;if(x.fiab==='mid')y.f='mid'});
+ const L=Object.values(g),row=x=>tr(esc(x.k),nf(x.p)+' %',nf(Math.round(x.a/100)*100)),a=L.slice().sort((x,y)=>(y.p*O.source.traversants_jour/100+y.a)-(x.p*O.source.traversants_jour/100+x.a)),n=20;
+ return `<h2>D'où viennent les voitures</h2><p>Environ ${nf(Math.round(O.source.traversants_jour/1000)*1000)} voitures par jour entrent dans la ville et en ressortent sans s'y arrêter, à plus ou moins ${nf(Math.round(O.source.traversants_et/100)*100)} près selon le tirage. « De passage » donne la part de ces trajets qui part de la commune ou y arrive. Un trajet a deux bouts : le total dépasse 100 %.</p><p>« Avec la ville » compte les trajets par jour entre la commune et Aubervilliers, dans les deux sens.</p>`+tb(th('Commune','De passage','Avec la ville'),a.slice(0,n).map(row))+`<details><summary>Les autres communes</summary>${tb(th('Commune','De passage','Avec la ville'),a.slice(n,n+80).map(row))}</details><p>Ce sont des estimations, sans comptage commune par commune. ${esc(O.source.texte)}. Moyenne de ${O.source.tirages} tirages. Sous 2 %, l'ordre des communes n'est pas sûr.</p>`}
+function pane(){$('tabs').innerHTML=TABS.map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${t}</button>`).join('');let h='';
+ if(tab==='res'){if(!B)h='<p>Calcul en cours.</p>';else{const k=calc(B),e=k.e,r=k.r,s=B.shares,sec=x=>nf(x)+' s';
+  h=(changed()?'<h2>Les trois objectifs</h2>'+tb(th('Objectif','Verdict'),[tr('Au moins '+nf(NS.bilan_min_quartiers_drop_pct)+' % de transit en moins dans les rues de quartier',VT[verd[0]]),tr('Transit découragé : traversée plus longue de '+nf(NS.bilan_min_tr_pen_pct)+' %, '+nf(NS.bilan_min_veh_com_drop_pct)+' % de voitures en moins en ville, ou '+nf(NS.bilan_min_bypass_gain_pts)+' points de contournement en plus',VT[verd[1]]),tr('Trajets dans la ville allongés de '+nf(NS.bilan_max_interne_pen_pct,1)+' % au plus, trajets sortants de '+nf(NS.bilan_max_sortant_pen_pct)+' %, ensemble local de '+nf(NS.bilan_max_desserte_pen_pct)+' %',VT[verd[2]])])+'<p>'+(multi()?'Verdicts établis sur '+D.sim.multiseed.n_seeds+' tirages. Les tableaux ci-dessous montrent le tirage affiché sur la carte.':'Verdicts et tableaux établis sur un seul tirage.')+'</p>':'')+(nivs().length?'<h2>Selon le report vers le vélo</h2><p>Part des trajets dans la ville qui passent de la voiture au vélo. Les écarts entre hypothèses restent souvent plus petits que la variation d\'un tirage à l\'autre (±).</p>'+tb(th('Hypothèse','Report visé','Durée en ville','Voitures en ville','Transit de quartier','Habitants'),nivs().map(x=>tr(x.lab,nf(x.cible,x.cible%1?1:0)+' %',pct(x.m.int_m)+' ± '+nf(x.m.int_sd,1),pct(x.m.vcom_m)+' ± '+nf(x.m.vcom_sd,1),pct(x.m.q_m)+' ± '+nf(x.m.q_sd),VT[x.m.v_h]||x.m.v_h))):'')+'<h2>Durée des trajets en voiture</h2>'+(NV?'<p>Temps comparés sur les mêmes trajets, avant et après.</p>':'')+tb(th('Trajets',"Aujourd'hui",'Avec','Écart'),[['Transit régional ('+nf(100*s[0])+' % des flux)',r.times[0],e.times[0],k.dT[0]],['dont traversée d\'Aubervilliers',r.transitCommuneS,e.transitCommuneS,k.dTC],['Habitants qui sortent ('+nf(100*s[1])+' %)',r.times[1],e.times[1],k.dT[1]],['Personnes qui entrent ('+nf(100*s[2])+' %)',r.times[2],e.times[2],k.dT[2]],['Trajets dans la ville ('+nf(100*s[3])+' %)',r.times[3],e.times[3],k.dT[3]],['<b>Habitants et trafic local</b>',k.loc0,k.loc,k.dL],['Tous les trajets',r.allWeighted,e.allWeighted,k.dAll]].map(x=>tr(x[0],sec(x[1]),sec(x[2]),pct(x[3]))))
+  +'<h2>Voitures et kilomètres, par heure</h2>'+tb(th('Mesure',"Aujourd'hui",'Avec','Écart'),[['Voitures sur tout le réseau',r.vehReseauH,e.vehReseauH],['Voitures dans la ville, hors A86',r.vehCommuneH,e.vehCommuneH],['dont trafic local',r.vehLocauxH,e.vehLocauxH],['Kilomètres parcourus en ville',r.vehKmUrbainH,e.vehKmUrbainH],['Voitures présentes au même moment',r.stockVehUrbain,e.stockVehUrbain],['Km de transit dans les rues de quartier',r.vkmTrQuartiers,e.vkmTrQuartiers]].map(x=>tr(x[0],nf(x[1]),nf(x[2]),pct(x[1]?100*(x[2]/x[1]-1):0))))
+  +`<p>${nf(k.by,1)} % du transit contourne la ville, contre ${nf(k.by0,1)} % aujourd'hui. Report modal du transit : ${nf(B.modalShiftPct||0,1)} %.</p>`
+  +'<h2>Deux axes suivis de près</h2>'+tb(th('Axe',"Aujourd'hui",'Avec','Écart'),[['Avenue de la République, trajets équivalents',nf(r.republiqueFlow,1),nf(e.republiqueFlow,1),pct(r.republiqueFlow?100*(e.republiqueFlow/r.republiqueFlow-1):0)],['Bus des Quatre-Chemins à la Mairie',sec(r.busRep4cMairieS),sec(e.busRep4cMairieS),pct(r.busRep4cMairieS?100*(e.busRep4cMairieS/r.busRep4cMairieS-1):0)],['Rue du Landy, trajets équivalents',nf(r.landyFlow,1),nf(e.landyFlow,1),pct(r.landyFlow?100*(e.landyFlow/r.landyFlow-1):0)]].map(x=>tr(...x)))
+  +'<h2>Axes les plus chargés</h2><ol>'+e.top5.map(x=>`<li>${esc(x.nom)} (${nf(x.val,1)} trajets équivalents)</li>`).join('')+'</ol>'}}
+ if(tab==='cmp'){const p=S.prd==='offpeak'?'off':'pk',m=(NV?NV.multiseed[S.niv]:D.sim.multiseed)?.[p];h=`<h2>Les trois aménagements, ${p==='off'?'en heure creuse':"à l'heure de pointe"}</h2><p>Le point est la moyenne de ${D.sim.multiseed?.n_seeds||0} tirages de trajets, la barre l'écart type autour. Sans ligne 15, sans projet et sans rue modifiée.</p>`;
+  if(m)[['q','Transit dans les rues de quartier','v_q'],['vcom','Voitures dans la ville',''],['int','Durée des trajets dans la ville','v_h']].forEach(([k,t,v])=>{const a=[1,2,3].map(i=>m[i]),lo=Math.min(0,...a.map(x=>x[k+'_m']-x[k+'_sd'])),hi=Math.max(0,...a.map(x=>x[k+'_m']+x[k+'_sd'])),P=x=>4+92*(x-lo)/((hi-lo)||1);h+=`<h2>${t}</h2><div class="cmp">`+a.map((x,i)=>`<b>${COURT[i+1]}</b><div class="t" style="--z:${P(0)}%"><span class="r" style="left:${P(x[k+'_m']-x[k+'_sd'])}%;width:${P(x[k+'_m']+x[k+'_sd'])-P(x[k+'_m']-x[k+'_sd'])}%"></span><span class="d" style="left:${P(x[k+'_m'])}%"></span></div><span><b>${pct(x[k+'_m'])}</b><br><span class="tag">${v?VT[x[v]]||x[v]:''}</span></span>`).join('')+'</div>'});
+  const tq=D.plan.transit?.[p];if(tq)h+='<h2>Où passe le transit dans les quartiers</h2><p>Le premier graphique compte ensemble les petites rues et les rues collectrices (Charles Tillon, Henri Barbusse, quais). Les plans de quartier ferment les traversées des petites rues, pas celles des collectrices.</p>'+tb(th('Transit, moyenne de 5 tirages',...COURT.slice(1)),[tr('Petites rues',...tq.local.map(x=>pct(x[0])+' ± '+nf(x[1]))),tr('Rues collectrices',...tq.coll.map(x=>pct(x[0])+' ± '+nf(x[1])))]);
+  const q=D.sim.sensitivity;if(q&&p==='pk')h+='<h2>Solidité face aux hypothèses</h2>'+tb(th('Aménagement','Tient dans','Avis'),[1,2,3].map(i=>tr(COURT[i],nf(q.by_sc[i].glob_pct)+' % des cas',esc(q.by_sc[i].tag.toLowerCase()))))}
+ if(tab==='ori')h=oriPane();
+ if(tab==='com')h=B?comPane():'<p>Calcul en cours.</p>';
+ if(tab==='cnt')h='<h2>Comptages réels</h2><p>Véhicules par jour. Le simulé vient du modèle, dans la situation de départ.</p>'+['ok','mid'].map(f=>(f==='mid'?'<h2>Volumes de l\'étude Systra</h2><p>Lus sur les cartes de l\'étude, à 20 % près. L\'étude s\'appuie sur 50 comptages.</p>':'')+tb(th('Axe',f==='ok'?'Compté':'Étude','Simulé','Écart'),D.cnt.filter(c=>c.f===f).map(c=>tr(`<span style="display:inline-flex;gap:7px">${relI(c.f)}<span>${esc(c.rue)} ${VERS[c.sens]}<br><small class="tag">${f==='ok'?esc(c.src):''}</small></span></span>`,nf(c.obs),nf(c.sim),pct(100*(c.sim/c.obs-1)))))).join('')+'<h2>Entrées de ville</h2>'+tb(th('Porte','Entrées/j','Sorties/j','Simulé/h'),D.gates.map(g=>tr(esc(g.nom),...[['ent','fe'],['sor','fs']].map(([v,f])=>g[v]==null?'':`<span style="display:inline-flex;gap:6px">${g[f]?relI(g[f],15):''}${nf(g[v])}</span>`),B?.ev.gateInH?`${nf(B.ev.gateInH[g.g]||0)} / ${nf(B.ev.gateOutH[g.g]||0)}`:'')));
+ if(tab==='src'){const R=D.sim.sources_registry,F={ALL:'Toutes',OFFICIEL_OBSERVE:'Données officielles',SCRAPE_GEOSPATIAL:'OpenStreetMap et API',HYPOTHESE_MODELE:'Hypothèses du modèle'};h='<h2>D\'où viennent les données</h2><div class="pick">'+Object.entries(F).map(([k,t])=>`<button data-f="${k}" aria-pressed="${sf===k}">${t} (${k==='ALL'?R.length:R.filter(r=>r.statut===k).length})</button>`).join('')+'</div>'+R.filter(r=>sf==='ALL'||r.statut===sf).map(r=>`<details class="src"><summary>${esc(r.domaine)} <span class="tag">${esc(r.statut_label)}</span></summary><p><b>Source.</b> ${esc(r.source_exacte)}</p><p><b>Valeurs.</b> ${esc(r.valeurs_injectees)}</p><p><b>Rôle.</b> ${esc(r.usage_modele)}</p><p><b>Limite.</b> ${esc(r.limite_et_verification)}</p></details>`).join('')}
+ if(tab==='gui')h='<h2>Comment le modèle calcule</h2><p>Texte du script de calcul de la v62. L\'effet sur les commerces est expliqué dans l\'onglet Commerces.</p><div id="guide">'+D.guide+'</div>';
+ if(tab==='reg')h=(NV?'<h2>Report vers le vélo</h2><p>Combien de trajets dans la ville quittent la voiture quand les rues sont apaisées. Le réglage central sert par défaut.</p><div class="pick">'+NV.ordre.map(k=>`<button data-n="${k}" aria-pressed="${S.niv===k}">${NV.libelles[k]}</button>`).join('')+'</div>'+tb(th('Aménagement',...NV.ordre.map(k=>NV.libelles[k])),[1,2,3].map(i=>tr(COURT[i],...NV.ordre.map(k=>nf(NV.cibles_interne_pct[k][i],1)+' %')))):'')+'<h2>Réglage avancé</h2><p>Quand la route devient plus lente, une partie des conducteurs renonce à la voiture. Ce réglage évite que ce report rende la route plus rapide qu\'aujourd\'hui.</p><div class="pick">'+[['symetrique','Sur tous les trajets'],['transit','Sur le transit seul'],['off','Sans amortissement']].map(([k,t])=>`<button data-w="${k}" aria-pressed="${S.wm===k}">${t}</button>`).join('')+'</div><h2>Contrôles automatiques</h2>'+[['INTEGRITE','Le calcul est-il cohérent ?'],['VALIDATION','Le modèle colle-t-il au terrain ?']].map(([f,t])=>{const a=D.sim.audit.checks.filter(c=>c.family===f);return`<h2>${t} ${a.filter(c=>c.ok).length} sur ${a.length}</h2>`+a.map(c=>`<details class="src"><summary>${c.ok?'Réussi':'Échoué'} : ${esc(c.label)}</summary><p>${esc(c.detail)}</p></details>`).join('')}).join('');
+ $('pane').innerHTML=h}
+$('pane').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){sf=b.dataset.f;pane()}if(b.dataset.n){S.niv=b.dataset.n;pane();run()}if(b.dataset.w){S.wm=b.dataset.w;pane();run()}};
+
+/* ---------- départ ---------- */
+const theme=()=>{drawBase();draw()};new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
+const sz=new ResizeObserver(()=>map.invalidateSize({animate:false}));sz.observe($('map'));
+const start=d=>{if(d&&d.S)Object.assign(S,d.S,{sel:null});ask();lens();drawBase();draw();labels();requestAnimationFrame(()=>{map.invalidateSize();home()})};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S:{...S,sel:null}}));hot?.ready?hot.ready(start):start(hot?.data);
+window.__S=S;
+}
+</script>
+</body>
+</html>

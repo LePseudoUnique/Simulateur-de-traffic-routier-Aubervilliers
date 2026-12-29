@@ -1,0 +1,18 @@
+u 32.6132 681
+RD 20 vers les Quatre-Chemins 7050.0 3268 -53.6
+RD 20 vers la Mairie 4850.0 4236 -12.7
+RN 2 (vers S) 8985.0 8315 -7.5
+RN 2 (vers N) 10252.0 8783 -14.3
+RD 27 (vers SE) 3885.0 4645 19.6
+RD 27 (vers NO) 3853.0 3813 -1.0
+systra 45.8 0.5873436742607853
+FILTRES v57.1 [('Cours du Fort', 'residential'), ('Rue Camille Claudel', 'residential'), ('Avenue de la Division Leclerc', 'residential'), ('Rue Charles Tillon', 'tertiary'), ('Rue Charles Tillon', 'tertiary'), ('Rue Alexandre Dumas', 'residential'), ('Rue Alfred Jarry', 'residential'), ('Rue du Buisson', 'residential'), ('Rue Claude Bernard', 'residential'), ('Rue Lautréamont', 'residential'), ('Rue André Karman', 'residential'), ('Rue André Karman', 'residential')]
+it10 S0 q 347 +0.0% interne +0.0 local +0.0 com 8285.2 {'residential': 209, 'tertiary': 138, 'unclassified': 0}
+it10 S2 q 439 +26.5% interne +5.8 local +0.5 com 8160.1 {'residential': 364, 'tertiary': 74, 'unclassified': 1}
+[('Rue Charles Tillon', -64), ('Boulevard Édouard Vaillant', 53), ('Rue Arthur Rimbaud', 46), ('Rue Anna Coleman Ladd', 39), ('Rue Hélène Cochennec', 36), ('Rue Alfred Jarry', 30), ('Cours du Fort', -24), ('Avenue de la Division Leclerc', -17), ('Allée Jane Evrard', 15), ('Allée Jane Evrard / Rue Rosa Bonheur', 12), ('Rue André Karman', -12), ('Rue Camille Claudel', -11)]
+it10 filtres v56 q 305 -12.1% interne -2.7 local -1.4 com 8029.8 {'residential': 167, 'tertiary': 138, 'unclassified': 0}
+it30 S0 q 322 +0.0% interne +0.0 local +0.0 com 8285.5 {'residential': 178, 'tertiary': 144, 'unclassified': 0}
+it30 S2 q 379 +17.7% interne +1.0 local +0.2 com 8101.2 {'residential': 309, 'tertiary': 69, 'unclassified': 1}
+[('Rue Charles Tillon', -75), ('Rue Anna Coleman Ladd', 41), ('Boulevard Édouard Vaillant', 34), ('Rue Arthur Rimbaud', 33), ('Rue Hélène Cochennec', 29), ('Cours du Fort', -22), ('Rue Alfred Jarry', 21), ('Allée Jane Evrard / Rue Rosa Bonheur', 19), ('Avenue de la Division Leclerc', -19), ('Allée Jane Evrard', 13), ('Rue André Karman', -13), ('Rue Élisée Reclus', -11)]
+it30 filtres v56 q 311 -3.4% interne -1.9 local -1.0 com 8056.5 {'residential': 165, 'tertiary': 146, 'unclassified': 0}
+END

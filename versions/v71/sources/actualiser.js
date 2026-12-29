@@ -1,0 +1,28 @@
+/* Actualiser (v70) : le plan est adapté sur 4 tirages de trajets, puis comparé au plan de départ sur d'autres tirages.
+   Le calcul tourne dans plusieurs fils à part et ne part qu'au clic. */
+const psrc=$('engine').textContent+$('optim').textContent+`
+let S0,n,A,T,Z;const eng=t=>createTrafficEngine(t.od?{...S0,od:t.od,params:{...S0.params,transit_equiv_units:t.units}}:S0,n),pct=(a,b)=>100*(a/b-1),rg=c=>({...c,regles:c.regles.map(r=>({...r,nameIdx:M0.findNameIndex(r.nom)}))});let M0,cid=0;const att={};
+const demander=b=>new Promise(ok=>{att[++cid]=ok;self.postMessage({ask:cid,b})});
+self.onmessage=async({data:m})=>{try{let o;
+ if(m.rep){att[m.rep](m.r);delete att[m.rep];return}
+ if(m.k==='init'){S0=m.sim;n=m.n;A=m.app.map(eng);M0=A[0]||eng({});T=m.test}
+ if(m.k==='eval'){const c=rg(m.ctx);Z??=A.map(E=>E.evalPlan([],c));o=A.map((E,i)=>{const x=E.evalPlan(m.b,c);return{q:pct(x.q,Z[i].q),t:pct(x.t,Z[i].t),tr:Float64Array.from(x.tr)}})}
+ if(m.k==='chef'){const c=rg(m.ctx),st=M0.etat(0,c.regles,!!c.rep,!!c.parvis),fixe=new Set(Object.keys(M0.brinsRegles(c.regles)).map(Number)),cen=c.rep||c.l15?null:[...fixe].map(e=>S0.nodes[S0.edges[e][0]]);
+  o=await OPT.adapter({S:S0,publie:m.pub,open0:st.openLoc,fixe,centres:cen,evalue:demander})}
+ if(m.k==='cmp'){const c=rg(m.ctx);o=T.map(t=>{const E=eng(t),r=m.plans.map(b=>E.evalPlan(b,c));self.postMessage({av:1});return[pct(r[1].q,r[0].q),pct(r[1].t,r[0].t)]})}
+ self.postMessage({o})}catch(e){self.postMessage({err:String(e&&e.message||e)})}}`;
+async function recalcul(){if(RC)return;RCE=null;const sg0=sig(),regles=rmap(),ctx={regles,rep:S.rep,parvis:S.rep,l15:S.l15};
+ const tir=[{},...D.tir.app].slice(0,4),W=Math.max(1,Math.min(4,navigator.hardwareConcurrency||4)),url=URL.createObjectURL(new Blob([psrc],{type:'text/javascript'})),ws=Array.from({length:W+1},()=>new Worker(url)),chef=ws[W],tot=38;let av=0,rej0;
+ const me=RC={p:0,s:Math.round((RC_S||40*4/W)/5)*5,fin(){ws.forEach(w=>w.terminate());URL.revokeObjectURL(url);rej0?.('stop')}};alertes();
+ const stop=new Promise((_,j)=>rej0=j);stop.catch(()=>{});const pas=k=>{av+=k;me.p=Math.min(.98,av/tot);const b=$('al').querySelector('progress');if(b)b.value=me.p};
+ const dem=(w,m,ask)=>Promise.race([stop,new Promise((ok,ko)=>{w.onmessage=({data:d})=>{if(d.ask)return ask(d).then(r=>w.postMessage({rep:d.ask,r}),ko);if(d.av)return pas(.3);d.err?ko(d.err):ok(d.o)};w.onerror=e=>ko(e.message||'erreur');w.postMessage(m)})]);
+ const tous=f=>Promise.all(ws.slice(0,W).map((w,i)=>dem(w,f(i))));
+ try{const t0=performance.now(),{od_communes,communes,origines,origines_rues,sources_registry,...sim}=D.sim,ini=(a,t)=>({k:'init',sim,n:C.length,app:a,test:t});
+  await Promise.all([tous(i=>ini(tir.filter((_,j)=>j%W===i),D.tir.test.filter((_,j)=>j%W===i))),dem(chef,ini([],[]))]);
+  const x=await dem(chef,{k:'chef',ctx,pub:PUB},async({b})=>{const R=(await tous(()=>({k:'eval',ctx,b}))).flat(),n=R.length,tr=new Float64Array(E0.length);R.forEach(r=>{for(let i=0;i<tr.length;i++)tr[i]+=r.tr[i]/n});pas(1);return{q:R.reduce((s,r)=>s+r.q,0)/n,t:R.reduce((s,r)=>s+r.t,0)/n,tr}});
+  const garde=x.brins.slice().sort().join()===PUB.slice().sort().join(),V=garde?[]:(await tous(()=>({k:'cmp',ctx,plans:[PUB,x.brins]}))).flat(),ms=k=>{const a=V.map(v=>v[k]),m=a.reduce((p,q)=>p+q,0)/a.length;return[m,Math.sqrt(a.reduce((p,q)=>p+(q-m)**2,0)/(a.length-1)/a.length)]};
+  RC_S=(performance.now()-t0)/1000;me.fin();RC=null;const cmp=garde?{q:[0,0],t:[0,0],n:0,app:tir.length}:{q:ms(0),t:ms(1),n:V.length,app:tir.length};
+  /* on ne remplace le plan que si le nouveau n'est pas moins bon sur les tirages de contrôle */
+  const pire=!garde&&(cmp.q[0]>0||avis(cmp)[0]==='pire');S.plan={brins:garde||pire?PUB:x.brins,garde:garde||pire,cmp,sig:sg0,regles:regles.length,s:Math.round(RC_S)};if(S.sc===1)upd();else alertes();if($('dlg').open)pane()}
+ catch(e){if(RC!==me)return;me.fin();RC=null;RCE=String(e);alertes()}}
+let RC_S=0;

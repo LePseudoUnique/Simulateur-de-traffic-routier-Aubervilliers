@@ -1,0 +1,387 @@
+/* ---------- détail et méthode ---------- */
+const TABS = [
+  ['res', 'Résultats'],
+  ['plan', 'Propositions'],
+  ['niv', 'Niveaux'],
+  ['cmp', 'Comparer'],
+  ['com', 'Commerces'],
+  ...(OR ? [['ori', 'Origine']] : []),
+  ['cnt', 'Comptages'],
+  ['src', 'Sources'],
+  ['jour', 'La journée'],
+  ['gui', 'Guide'],
+  ['reg', 'Réglages et contrôles'],
+  ['ver', 'Versions'],
+];
+let tab = 'res',
+  sf = 'ALL';
+function show(t) {
+  tab = t;
+  pane();
+  if (!$('dlg').open) $('dlg').showModal();
+}
+$('b_ver').textContent = 'Version ' + D.versions[0].v;
+$('b_ver').onclick = () => show('ver');
+$('b_meth').onclick = () => show('src');
+$('dlgx').onclick = () => $('dlg').close();
+$('dlg').onclick = e => {
+  if (e.target === $('dlg')) $('dlg').close();
+};
+$('tabs').onclick = e => {
+  const b = e.target.closest('[data-t]');
+  if (b) {
+    tab = b.dataset.t;
+    pane();
+    $('pane').scrollTop = 0;
+  }
+};
+const tr = (...c) => '<tr>' + c.map((x, i) => `<td class="${i ? 'n' : 'name'}">${x}</td>`).join('') + '</tr>',
+  th = (...c) => '<tr>' + c.map((x, i) => `<th class="${i ? 'n' : 'name'}">${x}</th>`).join('') + '</tr>',
+  tb = (h, r) => `<div class="scroll"><table>${h}${r.join('')}</table></div>`;
+function pane() {
+  requestAnimationFrame(() => $('tabs').querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' }));
+  $('tabs').innerHTML = TABS.filter(([k]) => k !== 'plan' || HI.length)
+    .map(([k, t]) => `<button role="tab" data-t="${k}" aria-selected="${tab === k}">${t}</button>`)
+    .join('');
+  let h = '';
+  if (tab === 'res') {
+    if (!B) h = '<p>Calcul en cours.</p>';
+    else {
+      const k = calc(B),
+        e = k.e,
+        r = k.r,
+        s = B.shares,
+        sec = x => nf(x) + ' s';
+      h =
+        projetPane() +
+        bilan() +
+        (changed()
+          ? controlePane(effets()) +
+            contrePane([...contreparties(effets()), ...contreClimat(climat())]) +
+            typesPane() +
+            climatPane() +
+            ruesPane() +
+            '<h2>Les trois objectifs</h2>' +
+            tb(th('Objectif', 'Verdict'), [
+              tr('Au moins ' + nf(NS.bilan_min_quartiers_drop_pct) + ' % de transit en moins dans les rues de quartier', VT[verd[0]]),
+              tr(
+                'Transit découragé : traversée plus longue de ' +
+                  nf(NS.bilan_min_tr_pen_pct) +
+                  ' %, ' +
+                  nf(NS.bilan_min_veh_com_drop_pct) +
+                  ' % de voitures en moins en ville, ou ' +
+                  nf(NS.bilan_min_bypass_gain_pts) +
+                  ' points de contournement en plus',
+                VT[verd[1]],
+              ),
+              tr(
+                'Trajets dans la ville allongés de ' +
+                  nf(NS.bilan_max_interne_pen_pct, 1) +
+                  ' % au plus, trajets sortants de ' +
+                  nf(NS.bilan_max_sortant_pen_pct) +
+                  ' %, ensemble local de ' +
+                  nf(NS.bilan_max_desserte_pen_pct) +
+                  ' %',
+                VT[verd[2]],
+              ),
+            ]) +
+            '<p>' +
+            (multi()
+              ? 'Verdicts établis sur ' + D.sim.multiseed.n_seeds + ' tirages. Les tableaux ci-dessous montrent le tirage affiché sur la carte.'
+              : 'Verdicts et tableaux établis sur un seul tirage.') +
+            '</p>'
+          : '') +
+        (nivs().length
+          ? "<h2>Selon le report vers le vélo</h2><p>Part des trajets dans la ville qui passent de la voiture au vélo. Les écarts entre hypothèses restent souvent plus petits que la variation d'un tirage à l'autre (±).</p>" +
+            tb(
+              th('Hypothèse', 'Report visé', 'Durée en ville', 'Voitures en ville', 'Transit de quartier', 'Habitants'),
+              nivs().map(x =>
+                tr(
+                  x.lab,
+                  nf(x.cible, x.cible % 1 ? 1 : 0) + ' %',
+                  pct(x.m.int_m) + ' ± ' + nf(x.m.int_sd, 1),
+                  pct(x.m.vcom_m) + ' ± ' + nf(x.m.vcom_sd, 1),
+                  pct(x.m.q_m) + ' ± ' + nf(x.m.q_sd),
+                  VT[x.m.v_h] || x.m.v_h,
+                ),
+              ),
+            )
+          : '') +
+        '<h2>Temps perdu dans les bouchons</h2><p>Durée du trajet moins durée du même trajet dans des rues vides, avec le délai normal des feux.</p>' +
+        tb(
+          th('Trajets', RF(), 'Avec', 'Écart'),
+          [
+            ['Habitants qui sortent', 1],
+            ['Personnes qui entrent', 2],
+            ['Trajets dans la ville', 3],
+          ].map(([n, i]) => {
+            const f = x => Math.max(0, x.times[i] - x.timesVide[i]),
+              a = f(r),
+              b = f(e);
+            return tr(n, sec(a), sec(b), (b - a < 0 ? '−' : '+') + sec(Math.abs(b - a)) + (a >= 1 ? `, <b>${pct(100 * (b / a - 1))}</b>` : ''));
+          }),
+        ) +
+        '<h2>Durée des trajets en voiture</h2>' +
+        (NV ? '<p>Temps comparés sur les mêmes trajets, avant et après.</p>' : '') +
+        tb(
+          th('Trajets', RF(), 'Avec', 'Écart'),
+          [
+            ['Transit régional (' + nf(100 * s[0]) + ' % des flux)', r.times[0], e.times[0], k.dT[0]],
+            ["dont traversée d'Aubervilliers", r.transitCommuneS, e.transitCommuneS, k.dTC],
+            ['Habitants qui sortent (' + nf(100 * s[1]) + ' %)', r.times[1], e.times[1], k.dT[1]],
+            ['Personnes qui entrent (' + nf(100 * s[2]) + ' %)', r.times[2], e.times[2], k.dT[2]],
+            ['Trajets dans la ville (' + nf(100 * s[3]) + ' %)', r.times[3], e.times[3], k.dT[3]],
+            ['<b>Habitants et trafic local</b>', k.loc0, k.loc, k.dL],
+            ['Tous les trajets', r.allWeighted, e.allWeighted, k.dAll],
+          ].map(x => tr(x[0], sec(x[1]), sec(x[2]), pct(x[3]))),
+        ) +
+        '<h2>Voitures et kilomètres, par heure</h2>' +
+        tb(
+          th('Mesure', RF(), 'Avec', 'Écart'),
+          [
+            ['Voitures sur tout le réseau', r.vehReseauH, e.vehReseauH],
+            ['Voitures dans la ville, hors A86', r.vehCommuneH, e.vehCommuneH],
+            ['dont trafic local', r.vehLocauxH, e.vehLocauxH],
+            ['Kilomètres parcourus en ville', r.vehKmUrbainH, e.vehKmUrbainH],
+            ['Voitures présentes au même moment', r.stockVehUrbain, e.stockVehUrbain],
+            ['Km de transit dans les rues de quartier', r.vkmTrQuartiers, e.vkmTrQuartiers],
+          ].map(x => tr(x[0], nf(x[1]), nf(x[2]), pct(x[1] ? 100 * (x[2] / x[1] - 1) : 0))),
+        ) +
+        `<p>${nf(k.by, 1)} % du transit contourne la ville, contre ${nf(k.by0, 1)} % au départ. Report modal du transit : ${nf(B.modalShiftPct || 0, 1)} %.</p>` +
+        '<h2>Les bus</h2><p>Durée de toutes les lignes de jour dans la ville : ' +
+        pct(100 * (busT(e) / busT(r) - 1)) +
+        '. Aucune rue de bus ne change de sens dans le plan de sens uniques. Avec les filtres, les bus passent.</p><h2>Deux axes suivis de près</h2>' +
+        tb(
+          th('Axe', RF(), 'Avec', 'Écart'),
+          [
+            [
+              'Avenue de la République, trajets équivalents',
+              nf(r.republiqueFlow, 1),
+              nf(e.republiqueFlow, 1),
+              pct(r.republiqueFlow ? 100 * (e.republiqueFlow / r.republiqueFlow - 1) : 0),
+            ],
+            [
+              'Rue du Landy, trajets équivalents',
+              nf(r.landyFlow, 1),
+              nf(e.landyFlow, 1),
+              pct(r.landyFlow ? 100 * (e.landyFlow / r.landyFlow - 1) : 0),
+            ],
+          ].map(x => tr(...x)),
+        ) +
+        '<h2>Axes les plus chargés</h2><ol>' +
+        e.top5.map(x => `<li>${esc(x.nom)} (${nf(x.val, 1)} trajets équivalents)</li>`).join('') +
+        '</ol>';
+    }
+  }
+  if (tab === 'cmp') {
+    const p = S.prd === 'offpeak' ? 'off' : 'pk',
+      m = (NV ? NV.multiseed[S.niv] : D.sim.multiseed)?.[p];
+    h = `<h2>Les aménagements, ${p === 'off' ? 'en journée' : "à l'heure de pointe"}</h2><p>Le point est la moyenne de ${D.sim.multiseed?.n_seeds || 0} tirages de trajets, la barre l'écart type autour. Situation : ${SITS[S.sit][1].toLowerCase()}. Sans ligne 15, sans projet et sans rue modifiée.</p>`;
+    if (m)
+      [
+        ['q', 'Transit dans les rues de quartier', 'v_q'],
+        ['vcom', 'Voitures dans la ville', ''],
+        ['int', 'Durée des trajets dans la ville', 'v_h'],
+      ].forEach(([k, t, v]) => {
+        const a = ORDV.map(i => m[i]),
+          lo = Math.min(0, ...a.map(x => x[k + '_m'] - x[k + '_sd'])),
+          hi = Math.max(0, ...a.map(x => x[k + '_m'] + x[k + '_sd'])),
+          P = x => 4 + (92 * (x - lo)) / (hi - lo || 1);
+        h +=
+          `<h2>${t}</h2><div class="cmp">` +
+          a
+            .map(
+              (x, i) =>
+                `<b>${NOMC[ORDV[i]]}</b><div class="t" style="--z:${P(0)}%"><span class="r" style="left:${P(x[k + '_m'] - x[k + '_sd'])}%;width:${P(x[k + '_m'] + x[k + '_sd']) - P(x[k + '_m'] - x[k + '_sd'])}%"></span><span class="d" style="left:${P(x[k + '_m'])}%"></span></div><span><b>${pct(x[k + '_m'])}</b><br><span class="tag">${v ? VT[x[v]] || x[v] : ''}</span></span>`,
+            )
+            .join('') +
+          '</div>';
+      });
+    h += bilCmp();
+    const tq = D.sit.sit[S.sit].transit?.[p];
+    if (tq)
+      h +=
+        '<h2>Où passe le transit dans les quartiers</h2><p>Le premier graphique compte ensemble les petites rues et les rues collectrices (Charles Tillon, Henri Barbusse, quais). Les filtres ferment les traversées des petites rues, pas celles des collectrices : ' +
+        QE[1] +
+        ' quartiers sur ' +
+        QE[2] +
+        ' avec ' +
+        nF +
+        ' filtres, ' +
+        QE[0] +
+        ' avec ' +
+        nE +
+        ' filtres.</p>' +
+        tb(th('Transit, moyenne de 5 tirages', ...ORDV.map(i => NOMC[i])), [
+          tr('Petites rues', ...ORDV.map(i => tq.local[i]).map(tqv)),
+          tr('Rues collectrices', ...ORDV.map(i => tq.coll[i]).map(tqv)),
+        ]);
+    const q = D.sim.sensitivity,
+      VQ = [...VL.map(v => v.id).filter(i => q?.by_sc[i]), '4', '2'];
+    if (q && p === 'pk' && S.sit === 'aujourdhui')
+      h +=
+        '<h2>Solidité face aux hypothèses</h2><p>' +
+        q.n_configs +
+        " jeux d'hypothèses. Un aménagement tient quand les trois objectifs sont atteints ensemble.</p>" +
+        tb(
+          th('Aménagement', 'Tient dans', 'Avis'),
+          ORDV.filter(i => q.by_sc[i]).map(i => tr(NOMC[i], nf(q.by_sc[i].glob_pct) + ' % des cas', esc(q.by_sc[i].tag.toLowerCase()))),
+        ) +
+        solPane(q) +
+        (q.jeux
+          ? '<p>Transit dans les rues de quartier, puis durée des trajets en ville, avec chaque hypothèse.</p>' +
+            tb(
+              th('Hypothèse', ...VQ.map(c => NOMC[c])),
+              q.jeux.map(j => tr(esc(j.nom), ...VQ.map(c => pct(j.r[c].q[0]) + ' ± ' + nf(j.r[c].q[1], 0) + ', durée ' + pct(j.r[c].int[0])))),
+            ) +
+            '<p>± : écart type entre 5 tirages de trajets.</p>'
+          : '');
+  }
+  if (tab === 'plan') h = planPane();
+  if (tab === 'niv') h = nivPane();
+  if (tab === 'com') h = B ? comPane() : '<p>Calcul en cours.</p>';
+  if (tab === 'ori') h = oPane();
+  if (tab === 'cnt')
+    h =
+      notePane() +
+      "<details class='src'><summary>En voitures par jour, comme dans les versions précédentes</summary><h2>Comptages réels</h2><p>Véhicules par jour. Le simulé vient du modèle, avec la traversée rouverte : tous les comptages datent d'avant le chantier.</p>" +
+      ['ok', 'mid']
+        .map(
+          f =>
+            (f === 'mid'
+              ? "<h2>Volumes de l'étude Systra</h2><p>Lus sur les cartes de l'étude, à 20 % près. L'étude s'appuie sur 50 comptages.</p>"
+              : '') +
+            tb(
+              th('Axe', f === 'ok' ? 'Compté' : 'Étude', 'Simulé', 'Écart'),
+              D.cnt
+                .filter(c => c.f === f)
+                .map(c =>
+                  tr(
+                    `<span style="display:inline-flex;gap:7px">${relI(c.f)}<span>${esc(c.rue)} ${VERS[c.sens]}<br><small class="tag">${f === 'ok' ? esc(c.src) : ''}</small></span></span>`,
+                    nf(c.obs),
+                    nf(c.sim),
+                    pct(100 * (c.sim / c.obs - 1)),
+                  ),
+                ),
+            ),
+        )
+        .join('') +
+      '</details><h2>Entrées de ville</h2>' +
+      tb(
+        th('Porte', 'Entrées/j', 'Sorties/j', 'Simulé/h'),
+        D.gates.map(g =>
+          tr(
+            esc(g.nom),
+            ...[
+              ['ent', 'fe'],
+              ['sor', 'fs'],
+            ].map(([v, f]) => (g[v] == null ? '' : `<span style="display:inline-flex;gap:6px">${g[f] ? relI(g[f], 15) : ''}${nf(g[v])}</span>`)),
+            B?.ev.gateInH ? `${nf(B.ev.gateInH[g.g] || 0)} / ${nf(B.ev.gateOutH[g.g] || 0)}` : '',
+          ),
+        ),
+      );
+  if (tab === 'src') {
+    const R = D.sim.sources_registry,
+      F = {
+        ALL: 'Toutes',
+        OFFICIEL_OBSERVE: 'Données officielles',
+        SCRAPE_GEOSPATIAL: 'OpenStreetMap et API',
+        HYPOTHESE_MODELE: 'Hypothèses du modèle',
+      };
+    h =
+      '<h2>D\'où viennent les données</h2><div class="pick">' +
+      Object.entries(F)
+        .map(
+          ([k, t]) =>
+            `<button data-f="${k}" aria-pressed="${sf === k}">${t} (${k === 'ALL' ? R.length : R.filter(r => r.statut === k).length})</button>`,
+        )
+        .join('') +
+      '</div>' +
+      R.filter(r => sf === 'ALL' || r.statut === sf)
+        .map(
+          r =>
+            `<details class="src"><summary>${esc(r.domaine)} <span class="tag">${esc(r.statut_label)}</span></summary><p><b>Source.</b> ${esc(r.source_exacte)}</p><p><b>Valeurs.</b> ${esc(r.valeurs_injectees)}</p><p><b>Rôle.</b> ${esc(r.usage_modele)}</p><p><b>Limite.</b> ${esc(r.limite_et_verification)}</p></details>`,
+        )
+        .join('');
+  }
+  if (tab === 'ver') {
+    const jr = d => new Date(d + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    h =
+      `<p>Vous utilisez la version ${D.versions[0].v}, du ${jr(D.versions[0].date)}. Les chiffres d'une version à l'autre ne sont pas toujours comparables, car le modèle change.</p>` +
+      D.versions
+        .map(
+          x =>
+            `<div class="jv"><h2>Version ${x.v} : ${esc(x.titre)}</h2><p class="meta" style="margin:2px 0">${jr(x.date)}</p><ul>${x.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>${x.correction ? `<p class="cor"><b>Correction.</b> ${esc(x.correction)}</p>` : ''}</div>`,
+        )
+        .join('') +
+      '<p>Les versions 1 à 56 ont été faites avant ce journal.</p>';
+  }
+  if (tab === 'jour') h = jPane();
+  if (tab === 'gui')
+    h =
+      guidePane();
+  if (tab === 'reg')
+    h =
+      (NV
+        ? '<h2>Report vers le vélo</h2><p>Combien de trajets dans la ville quittent la voiture quand les rues sont apaisées. Le réglage central sert par défaut.</p><div class="pick">' +
+          NV.ordre.map(k => `<button data-n="${k}" aria-pressed="${S.niv === k}">${NV.libelles[k]}</button>`).join('') +
+          '</div>' +
+          tb(
+            th('Aménagement', ...NV.ordre.map(k => NV.libelles[k])),
+            [1, 2, 3].map(i => tr(COURT[i], ...NV.ordre.map(k => nf(NV.cibles_interne_pct[k][i], 1) + ' %'))),
+          )
+        : '') +
+      '<h2>Réglage avancé</h2><p>Quand la route devient plus lente, une partie des conducteurs renonce à la voiture. Ce réglage évite que ce report rende la route plus rapide qu\'aujourd\'hui.</p><div class="pick">' +
+      [
+        ['symetrique', 'Sur tous les trajets'],
+        ['transit', 'Sur le transit seul'],
+        ['off', 'Sans amortissement'],
+      ]
+        .map(([k, t]) => `<button data-w="${k}" aria-pressed="${S.wm === k}">${t}</button>`)
+        .join('') +
+      '</div><h2>Contrôles automatiques</h2>' +
+      [
+        ['INTEGRITE', 'Le calcul est-il cohérent ?'],
+        ['VALIDATION', 'Le modèle colle-t-il au terrain ?'],
+      ]
+        .map(([f, t]) => {
+          const a = D.sim.audit.checks.filter(c => c.family === f);
+          return (
+            `<h2>${t} ${a.filter(c => c.ok).length} sur ${a.length}</h2>` +
+            a
+              .map(c => `<details class="src"><summary>${c.ok ? 'Réussi' : 'Échoué'} : ${esc(c.label)}</summary><p>${esc(c.detail)}</p>${c.pourquoi ? `<p><b>Ce que cela veut dire.</b> ${esc(c.pourquoi)}</p>` : ''}</details>`)
+              .join('')
+          );
+        })
+        .join('');
+  $('pane').innerHTML = h;
+}
+$('pane').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.t) {
+    tab = b.dataset.t;
+    pane();
+    $('pane').scrollTop = 0;
+    return;
+  }
+  if (b.dataset.rue) {
+    $('dlg').close();
+    open_(+b.dataset.rue, true);
+    return;
+  }
+  if (b.dataset.f) {
+    sf = b.dataset.f;
+    pane();
+  }
+  if (b.dataset.n) {
+    S.niv = b.dataset.n;
+    pane();
+    run();
+  }
+  if (b.dataset.w) {
+    S.wm = b.dataset.w;
+    pane();
+    run();
+  }
+};

@@ -1,0 +1,20 @@
+graine 345 S2 v57.1 q 1255 +2.3% interne +3.5 local +0.9 com 9998.2 {'tertiary': 106, 'residential': 1138, 'unclassified': 11}
+graine 143 S2 v57.1 q 231 +5.8% interne +4.0 local +1.0 com 8023.2 {'tertiary': 104, 'residential': 107, 'unclassified': 20}
+graine 345 filtres v56 q 1220 -0.5% interne +2.1 local +0.5 com 10081.7 {'tertiary': 85, 'residential': 1132, 'unclassified': 3}
+graine 143 filtres v56 q 142 -34.8% interne +3.5 local +0.3 com 8119.1 {'tertiary': 62, 'residential': 77, 'unclassified': 3}
+graine 345 12_vagues q 1190 -3.0% interne +2.2 local +0.3 com 9997.6 {'tertiary': 102, 'residential': 1084, 'unclassified': 4}
+graine 143 12_vagues q 178 -18.5% interne +2.1 local +0.1 com 7995.7 {'tertiary': 101, 'residential': 67, 'unclassified': 10}
+graine 345 24_filtres_8_vagues q 1117 -8.9% interne +7.5 local +1.2 com 9965.1 {'tertiary': 15, 'residential': 1094, 'unclassified': 7}
+graine 143 24_filtres_8_vagues q 99 -54.4% interne +5.2 local +0.9 com 8050.4 {'residential': 77, 'tertiary': 15, 'unclassified': 7}
+graine 345 sans_tertiaire q 1183 -3.5% interne +4.7 local +0.8 com 9911.4 {'tertiary': 81, 'residential': 1099, 'unclassified': 3}
+graine 143 sans_tertiaire q 162 -25.5% interne +2.6 local +0.5 com 8005.7 {'residential': 87, 'tertiary': 66, 'unclassified': 9}
+graine 345 sans_tertiaire_12_vagues q 1186 -3.3% interne +4.2 local +0.7 com 9963.7 {'tertiary': 82, 'residential': 1102, 'unclassified': 3}
+END
+graine 143 sans_tertiaire_12_vagues q 149 -31.5% interne +2.4 local +0.4 com 8045.4 {'residential': 91, 'tertiary': 52, 'unclassified': 6}
+graine 244 S2 v57.1 q 197 -4.4% interne +4.2 local +0.7 com 7784.4 {'residential': 151, 'tertiary': 46, 'unclassified': 1}
+graine 244 filtres v56 q 187 -9.4% interne +4.0 local +0.8 com 7825.1 {'residential': 132, 'tertiary': 55, 'unclassified': 0}
+graine 244 12_vagues q 195 -5.7% interne +5.1 local +0.7 com 7809.8 {'residential': 141, 'tertiary': 52, 'unclassified': 2}
+graine 244 24_filtres_8_vagues q 162 -21.7% interne +8.9 local +1.5 com 7817.5 {'tertiary': 15, 'residential': 147}
+graine 244 sans_tertiaire q 133 -35.5% interne +2.3 local +0.4 com 7798.8 {'residential': 85, 'tertiary': 48, 'unclassified': 0}
+graine 244 sans_tertiaire_12_vagues q 153 -25.8% interne +2.5 local +0.5 com 7799.6 {'residential': 91, 'tertiary': 62, 'unclassified': 0}
+END

@@ -1,0 +1,13 @@
+﻿hypothese;scenario;temps_interne_affiche_pct;ecart_type;temps_interne_memes_trajets_pct;ecart_type;baisse_trajets_auto_internes_pct;variation_vehicules_commune_pct
+v56 telle quelle;S1;-0.05;1.68;2.73;1.76;8.25;-1.75
+v56 telle quelle;S2;-3.77;1.76;0.88;1.95;12.52;-2.97
+v56 telle quelle;S3;0.18;0.33;6.53;0.31;17.05;-4.45
+report velo divise par 2,3 (S2 = 6 %);S1;1.89;1.73;3.02;1.75;4.22;-1.2
+report velo divise par 2,3 (S2 = 6 %);S2;-0.03;1.11;1.84;1.17;5.45;-1.52
+report velo divise par 2,3 (S2 = 6 %);S3;4.95;0.43;7.7;0.46;9.43;-2.83
+sans report velo;S1;3.5;1.63;3.5;1.63;1.58;-0.72
+sans report velo;S2;2.18;0.82;2.18;0.82;0.72;-1.1
+sans report velo;S3;8.79;0.45;8.79;0.45;4.54;-1.68
+sans aucun report;S1;4.25;2.52;4.25;2.52;0.0;-0.54
+sans aucun report;S2;2.33;0.75;2.33;0.75;0.0;-1.02
+sans aucun report;S3;9.35;0.56;9.35;0.56;0.0;-1.42

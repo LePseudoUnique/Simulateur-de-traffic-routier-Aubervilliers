@@ -1,0 +1,228 @@
+# Simulateur d'Aubervilliers, version 86
+
+Outil réalisé par Léo Hardi-Bost.
+
+Ouvrir `simulateur_v86.html` dans un navigateur. Le fichier est autonome. Aucune version précédente n'a été modifiée.
+
+## Ce qui change
+
+Correction de l'affichage, demandée par Léo le 28 décembre 2026. **Le calcul, la recherche et les résultats sont ceux de la v85.**
+
+- **Voitures roses et bleu-vert** : visibles en permanence tant que des changements sont affichés. Elles montrent l'écart avec la situation de départ. Avant, elles duraient quelques secondes, et une recherche qui gardait la même liste ne les montrait pas.
+- **« Revoir les changements »** est retiré de la légende : il n'a plus d'utilité.
+
+Seul fichier de page modifié : `sources/page/animation.js`. Méthode : `methode_animation.md`. Contrôle : `sources/tests/animation_ecarts.js`, qui remplace `animation_rejouer.js`.
+
+## Rappel de la v85
+
+Cette version part de la v84. **Le trafic et les résultats publiés sont exactement les mêmes.** Ce qui change, c'est la façon de s'en servir. Méthode complète : `methode_recherche.md`.
+
+- **Un parcours en trois étapes** : le contexte, à quel point changer, « Lancer la simulation ». Un seul bouton, toujours utilisable. Il n'y a plus de plan prédéfini à choisir.
+- **Un élu impose un changement sur une rue, l'outil cherche une réponse pour toute la ville**, sans toucher à ce choix.
+- **Quatre niveaux** au lieu d'un nombre fixe de sens uniques et de filtres. **L'allongement des trajets que le niveau accepte est écrit avant de lancer** : dans le menu, à côté du bouton, et dans l'en-tête.
+- **Tout ce qui est proposé entre dans « Votre liste »** : à garder, inverser ou retirer, puis à relancer.
+- **« Chercher encore mieux » remet aussi les filtres en question.** Ce qui est choisi ou gardé ne bouge jamais.
+- Le bouton « Chercher un plan » de la v84 est remplacé par ce parcours. Les plans étudiés restent accessibles par un code de partage (`plan=1`, `1b`, `1c`, `2` à `5`).
+
+### Les niveaux, sur les données de la v83
+
+Ville d'aujourd'hui, heure de pointe, sans rue imposée, mélange type, 10 tirages ± écart type.
+
+| Niveau | Trajets acceptés, environ | Transit mesuré | Trajets mesurés |
+|---|---|---|---|
+| Léger | +1,5 % | -16,7 % ± 6,5 | +1,2 % ± 0,8 |
+| Modéré | +3 % | -21,2 % ± 5,1 | +1,7 % ± 0,8 |
+| Ambitieux | +8 % | -24,8 % ± 4,6 | +4,6 % ± 0,5 |
+| Très ambitieux | +20 % | -44,0 % ± 5,9 | +19,2 % ± 2,1 |
+
+Ces limites sont des choix de l'outil, pas des normes.
+
+### Recherches essayées dans la page
+
+Heure de pointe, 6 tirages de contrôle, transit de quartier / durée des trajets en ville (± écart type). Recherches lancées à la suite dans certains cas : le résultat dépend du chemin.
+
+| Cas | Avant | Après la recherche |
+|---|---|---|
+| Ville d'aujourd'hui, Modéré (après Léger) | -18 ± 4,6 / +1,2 ± 0,6 % | -22 ± 4,1 / +2,9 ± 0,7 % : 12 rues, 20 km/h près des écoles |
+| Ville d'aujourd'hui, Ambitieux (après Modéré) | -22 ± 4,1 / +2,9 ± 0,7 % | -29 ± 8,9 / +7,0 ± 1,2 % : 12 rues, 1 filtre, 20 km/h |
+| Un filtre imposé rue Sadi Carnot, Très ambitieux | -23 ± 3,3 / +2,8 ± 0,7 % | -47 ± 3,8 / +20 ± 1,4 % : 18 filtres proposés, 20 km/h |
+| Affiner, 12 rues et 15 filtres, recherche relancée | -25 ± 6,1 / +4,4 ± 1,0 % | -25 ± 4,9 / +3,1 ± 0,7 % : 11 rues, 6 filtres |
+| Traversée fermée pour toujours, rue Trevet imposée, Très ambitieux | +29 ± 19,0 / +7,0 ± 0,6 % (choix seul : +58 ± 19,8 / +5,3 ± 0,4 %) | -18 ± 8,7 / +23 ± 1,5 % : 14 filtres, 20 km/h |
+
+- **La première recherche du cas « Affiner » ne change rien** : c'est en relançant que la liste passe de 15 à 6 filtres. Même transit, moins d'aménagements. L'exemple donné avec la maquette (15 filtres ramenés à 9) venait des données de la v82.
+- **La fermeture définitive est comparée à la traversée rouverte.** La baisse a un prix élevé : des trajets environ 23 % plus longs.
+- Dans la maquette, certains filtres étaient notés « Placé par l'outil » alors qu'ils font partie des 35 emplacements étudiés (rue Sadi Carnot par exemple). L'étiquette est corrigée.
+
+## Repris de la v84
+
+### Le projet République et la fermeture définitive
+
+Heure de pointe, moyenne ± écart type. La fermeture définitive est comparée à la traversée rouverte.
+
+| Transit dans les rues de quartier | 5 tirages publiés | 12 autres tirages |
+|---|---|---|
+| Fermeture définitive, sans plan | +41 % ± 23 (net) | **+64 % ± 18** (net) |
+| Fermeture définitive, 12 rues | +9 % ± 15 (pas net) | **+31 % ± 18** (net) |
+| Fermeture définitive, projet République | +37 % ± 22 (net) | **+45 % ± 12** (net) |
+| Fermeture définitive, projet et 12 rues | +3 % ± 15 (pas net) | **+11 % ± 12** (pas net) |
+| Traversée rouverte, projet République | +21 % ± 15 (net) | +20 % ± 14 (net) |
+| Traversée rouverte, projet et 12 rues | -7 % ± 11 (pas net) | -9 % ± 9 (pas net) |
+| Ville d'aujourd'hui, projet République | -7 % ± 5 (net) | -13 % ± 7 (net) |
+| Ville d'aujourd'hui, projet et 12 rues | -28 % ± 6 (net) | -35 % ± 5 (net) |
+
+**À retenir pour la mairie :**
+
+- **Si la traversée ferme pour toujours, les 12 rues ne suffisent pas à éviter une hausse du transit.** Elle est d'environ 31 % sur les 12 tirages de contrôle. La page l'écrit maintenant en premier, à la place de « pas net ».
+- **Avec le projet République en plus, la hausse n'est plus nette, mais elle reste probable** : le transit augmente dans 13 tirages sur 17. En échange, les trajets en voiture dans la ville durent environ 7 % de plus (9 % au contrôle), et les petites rues portent environ 9 % de voitures en plus.
+- **Cette combinaison est une hypothèse, pas un projet annoncé.** Le calcul suppose que les bus et les vélos traversent la partie fermée. Le résultat est donc plutôt favorable.
+- Pour la ville d'aujourd'hui et la traversée rouverte, le contrôle confirme les résultats publiés des plans de sens uniques.
+
+### 12 ou 13 rues
+
+Ville d'aujourd'hui, heure de pointe.
+
+| | 12 rues | 13 rues |
+|---|---|---|
+| Transit de quartier | -20,5 % ± 6,3 | -16,2 % ± 5,8 |
+| Durée des trajets en ville | +0,5 % ± 1,1 | -0,8 % ± 0,8 |
+| Transit, selon les 11 jeux | -12 à -23 % | -13 à -21 % |
+| Objectif de 15 % de transit en moins | atteint dans 10 jeux sur 11 | atteint dans 9 jeux sur 11 |
+| Les trois objectifs ensemble | 0 sur 11 | 0 sur 11 |
+
+**Les 13 rues sont plus convaincantes qu'en v82** : leur baisse est maintenant nette. L'écart entre les deux plans est plus petit que la marge. Les 12 rues restent affichées à l'ouverture, selon le choix de Léo du 27 décembre 2026.
+
+### Où vont les voitures, ville d'aujourd'hui
+
+| Plan | Grands axes | Rues collectrices | Petites rues |
+|---|---|---|---|
+| 12 rues | +0,2 % ± 0,3 | -4,2 % ± 2,4 | -6,2 % ± 2,0 |
+| 13 rues | 0,0 % ± 0,5 | -1,0 % ± 3,6 | -4,9 % ± 1,6 |
+
+Si la traversée ferme pour toujours, c'est l'inverse, même avec les 12 rues : +9,7 % dans les petites rues et -4,7 % sur les grands axes, par rapport à la traversée rouverte.
+
+Une recherche de plan qui charge moins les petites rues n'a pas trouvé mieux : `regle_choix_du_plan.md`, note v83.
+
+### Le modèle est-il plus juste ?
+
+En partie. Il suit mieux les points du réglage et la plupart des autres. **Mais un contrôle devient moins bon** : quand on cache une route au modèle, l'écart médian sur 13 points passe de 20 à 33 %, au-dessus des 25 % visés. Ce contrôle est maintenant affiché comme échoué. Sur les mêmes points, l'écart moyen baisse de 34 à 30 %, et de 41 à 31 % sur les 6 vrais comptages. Tableau complet : `methode_corrections_rues.md`.
+
+## CO2 et accidents
+
+**La page estime le CO2 et les accidents corporels potentiellement évités**, pour chaque plan et pour chaque rue modifiée. Le détail est dans Résultats, « CO2 et accidents ». Méthode et sources : `methode_co2_accidents.md`.
+
+**Aucun plan publié ne donne de gain certain.** La première page le dit, et renvoie à l'estimation. Un gain y apparaît seulement s'il est net et s'il reste une baisse sans aucun trajet supposé passer au vélo, au bus ou à la ligne 15.
+
+Ville d'aujourd'hui, par jour de 6 h à 22 h, moyenne de 5 tirages ± marge :
+
+| Plan | CO2 | CO2 sans aucun report | Accidents par an, sur 125 |
+|---|---|---|---|
+| 12 rues (par défaut) | -1,4 t ± 0,3 | +0,6 t ± 0,3 | -0,5 ± 0,6 (pas net) |
+| 12 rues + boucle Karman | -1,3 t ± 0,2 | +0,8 t ± 0,2 | -1,0 ± 0,6 (pas net) |
+| 13 rues | -1,7 t ± 0,2 | +0,4 t ± 0,2 | -0,4 ± 0,5 (pas net) |
+| 15 filtres | -2,4 t ± 0,1 | +1,0 t ± 0,2 | -1,5 ± 0,5 (net, mais +0,3 sans aucun report) |
+| 15 filtres et 20 km/h | -2,2 t ± 0,1 | +1,4 t ± 0,2 | -2,1 ± 0,5 (net, mais trafic déplacé possible) |
+| 35 filtres | -0,1 t ± 0,3 (pas net) | +9,3 t ± 0,5 | -1,2 ± 3,4 (pas net) |
+| 35 filtres et 20 km/h | 0,0 t ± 0,3 (pas net) | +9,8 t ± 0,5 | -1,2 ± 3,3 (pas net) |
+
+Repère : les voitures émettent environ 36 t par jour dans la ville. La baisse de CO2 vient donc des trajets supposés abandonner la voiture. Sans eux, les détours font rouler un peu plus.
+
+## Les trois plans de sens uniques, ville d'aujourd'hui, heure de pointe
+
+| Plan | Transit de quartier | Durée des trajets en ville | Durée des bus | Rue qui se charge le plus |
+|---|---|---|---|---|
+| **12 rues (par défaut)** | -20 % ± 6 | +0,5 % ± 1,1 | +0,7 % | Rue Solférino, de 12 à 91 voitures par heure |
+| 12 rues + boucle Karman | -22 % ± 10 | +1,6 % ± 0,9 | +2,0 % | Rue Solférino, de 12 à 102 |
+| 13 rues, sans rue de déviation | -16 % ± 6 | -0,8 % ± 0,8 | 0,0 % | Rue Paul Doumer, de 39 à 96 |
+
+- Avec les 12 rues, la rue des Cités passe de 70 à 138 voitures par heure et la rue Ernest Prévost de 143 à 183.
+- **La boucle soulage surtout une rue** : rue André Karman, de 89 à 34 voitures par heure. Le transit total ne baisse pas nettement plus, et les trajets dépassent l'objectif de +1,5 %.
+
+## Ce que le chantier a changé
+
+Par rapport à l'avant-chantier : +42 % ± 21 de transit dans les rues de quartier et +2,6 % ± 0,9 de durée. La rue qui se charge le plus est Bernard et Mazoyer (de 52 à 250 voitures par heure). Les quais Lucien Lefranc (de 548 à 691) et Adrien Agnés (de 508 à 622, deux sens) prennent aussi une partie du trafic dévié.
+
+## Rappel des versions précédentes
+
+- **v84** : projet République combinable avec tout, alerte « non respecté », contrôle sur 12 autres tirages. `methode_projet_republique.md`, `methode_controle_tirages.md`
+- **v83** : quai Adrien Agnés et rue du Landy corrigés, trafic et résultats entièrement recalculés, forme des accidents selon la gravité. `methode_corrections_rues.md`
+- **v82.1** : voitures animées réparées.
+- **v82** : partage et fiche à imprimer, grands axes d'abord, pourcentages partout, plus de bilan des commerces en première page.
+- **v81** : CO2 et accidents. Modifier une rue à la main ne retire plus de trajets d'office.
+- **v80** : la part de la journée dans l'heure de pointe passe de 8,5 % à 7 %. `methode_heure_de_pointe.md`
+
+## Limites
+
+- **Les 5 tirages publiés sont optimistes pour la fermeture définitive.** Les tableaux et la carte viennent toujours de ces 5 tirages. Le contrôle porte sur le transit, les voitures dans la ville, les petites rues et la durée des trajets, pas sur les bus, le CO2, les accidents ni les listes de rues.
+- **Le plan à 13 rues inverse la rue Auvry**, qui est probablement sur un itinéraire de remplacement du Département. Le plan schématique ne permet pas de trancher : à confirmer avec le Département.
+- La solidité (11 jeux d'hypothèses) n'est pas calculée avec le projet République. Le projet avec les filtres ou les 13 rues n'est calculé que sur un seul tirage.
+- **CO2 et accidents sont des ordres de grandeur.** Les accidents ne suivent que le trafic : ni la baisse de la vitesse, ni les travaux sur la rue, ni les vélos en plus. Ils sont comptés dans la ville seulement.
+- **Rues encore mal suivies vers une seule direction** : rue Heurtault vers le sud (77 voitures par heure pour 480 selon Systra), boulevard de la Commanderie (56 pour 535), rue de Crèvecœur vers l'est (25 pour 230). La cause n'est pas trouvée. Aucune n'a été forcée pour coller aux chiffres.
+- **Deux lectures de la carte Systra sont peut-être fausses** et n'ont pas été corrigées : rue Charles Tillon (les deux sens du soir semblent échangés) et boulevard de la Commanderie (le sens de la flèche).
+- **La rue du Landy à double sens** vient d'OpenStreetMap seulement. Si c'est faux sur place, mettre `actif` à 0 dans `calcul/corrections_rues.csv` et tout refaire.
+- **La part de 7 % reste incertaine.** Elle s'appuie sur deux avenues et sur des volumes par heure issus d'un modèle. Paris donne 5 à 6 %. Un comptage heure par heure à Aubervilliers trancherait.
+- **Quand on lui cache une route, le modèle se trompe encore trop** : 33 % d'écart médian sur 13 points (20 % en v82, 25 % visés). Ce contrôle porte sur un seul tirage.
+- **La forme de la journée vient de comptages de Paris**, à moins de 3 km, pas d'Aubervilliers. Comparée aux horaires de bus : corrélation 0,96, 13 secondes par kilomètre d'écart moyen. Le contrôle n'est pas tout à fait indépendant.
+- **Mêmes départs et arrivées à toute heure.** Dans la journée, la carte montre un seul tirage ; les chiffres des plans publiés en moyennent 5. Avant 7 h et après 20 h, c'est le moins sûr.
+- **Les durées de trajet ont été comparées à 6 relevés Google Maps seulement** (5 dans la fourchette, la rue du Goulet dépasse). Elles servent surtout à comparer avant et après.
+- 585 adresses sur 5 139 sont dans une allée ou une résidence absente du modèle : la page prend la rue la plus proche et le dit.
+- **Un seul vrai téléphone essayé.** Léo a ouvert la v77 sur son téléphone Android, à l'horizontale, sans problème le 27 décembre 2026. La v85 n'a été essayée que sur un téléphone simulé.
+- **Une recherche prend 2 à 3 minutes** seule sur 4 cœurs (139 à 178 s), 3 à 6 minutes avec d'autres calculs en cours. Durée non mesurée sur un vrai téléphone, sans doute plus longue. Autres limites de la recherche : `methode_recherche.md`.
+- Toutes les limites de la v73 restent valables. Un chiffre pour une rue précise est un ordre de grandeur.
+- **Aucun comptage ne date d'après la fermeture de l'avenue de la République.** Le modèle compte environ 90 voitures par heure rue André Karman, sans doute trop peu.
+- La solidité de la variante avec la boucle Karman n'a pas été refaite.
+- **Le lien de partage** donne les chiffres de la version ouverte : une autre version peut donner d'autres chiffres, et la page le dit.
+- **Un code, pas un lien, tant que l'outil n'est pas en ligne** : il faut envoyer le fichier avec.
+- La boucle Karman est à vérifier sur place : largeur pour les camions, bennes et secours, vélos, entrées de parking.
+- Avec une rue modifiée, les chiffres et les voitures animées viennent d'un seul tirage. La marge affichée est alors la marge habituelle des plans publiés (médiane), pas une marge calculée pour ce cas.
+- Aucune donnée TomTom n'est utilisée.
+
+## Vérifications
+
+- **Le trafic et les résultats publiés de la v84 sont repris à l'identique.** `moteur.js` reçoit des fonctions en plus pour les mélanges. Dans `donnees_page.json`, seuls changent le journal des versions, le quartier noté sur chaque filtre du plan et les données des niveaux. Les tests des chiffres publiés passent sans changement.
+- **32 passages de contrôle sur la page livrée, sans erreur** : ouverture, chiffres mis en avant, projet République et alerte (93), CO2 et accidents, partage et fiche, types de rue, téléphone simulé, note de fiabilité, couleurs, situations, accidents, voitures animées, adresse et trajet, journée, présentation, gestes au hasard (120), liste de rues, niveaux, filtres imposés ou gardés, 30 combinaisons de contexte et de réglages. Tout relancer : `bash sources/tests/tous.sh <dossier de la version> <dossier des journaux>` (environ 1 h).
+- Les anciens contrôles passaient par des menus retirés : `sources/tests/menus.js` fait le même choix par le code de partage. `actualiser.js`, `progression.js` et `chercher.js`, qui testaient des boutons disparus, sont remplacés par `niveaux.js`, `filtres_bougent.js`, `filtres_fixes.js`, `liste.js` et `impose.js`.
+- La route cachée échoue toujours, comme en v83 : 33 % d'écart médian pour 25 % visés.
+- Impression essayée avec Chromium seulement : à vérifier une fois avec le navigateur et l'imprimante utilisés pour la réunion.
+- Aucune requête réseau, rien d'écrit dans le navigateur.
+
+## Fichiers
+
+- `methode_recherche.md` : la liste, les niveaux et la recherche (v85).
+- `methode_projet_republique.md` : le projet combiné aux autres choix, et l'alerte. `methode_controle_tirages.md` : le contrôle sur 12 autres tirages.
+- `methode_corrections_rues.md` : les corrections du réseau (v83) et leur effet sur les comptages.
+- `methode_partage_et_fiche.md` : lien et fiche. `methode_types_de_rues.md` : grands axes, collectrices, petites rues, pourcentages.
+- `methode_co2_accidents.md` : le CO2 et les accidents. Paramètres : `calcul/parametres_co2_accidents.json`.
+- `methode_heure_de_pointe.md` : la correction de la v80. Scripts : `preparation/part_pointe/`.
+- `methode_fiabilite.md` : la note de fiabilité. `fiabilite_par_comptage.csv` : la note de chaque point, avec le détail du calcul.
+- `methode_journee.md` : la journée en accéléré. `methode_adresse_et_trajet.md` : adresse et trajet. `methode_animation.md` : voitures animées, rideau, présentation. Les autres `methode_*.md` viennent de la v73.
+- `plan_par_rue.csv` : plan par défaut et filtres. `variantes_par_rue.csv` : les trois plans de sens uniques.
+- `calcul/` : script et données, réglage refait en v83, plus `variantes_sens_uniques.json`, `profil_journee.csv` (trafic de chaque heure) et `journee/` (données et scripts de ce profil)
+- `sources/` : la page (`page/`), le moteur (`moteur.js`), les données et les contrôles (`tests/`). `tirages/` : les 17 tirages de trajets. `preparation/` : traces des études.
+
+## Faire évoluer l'outil
+
+- **Changer un niveau** (limite de trajets, nombre de rues ou de filtres) : `sources/niveaux.csv`, puis `construire.sh`. Après un changement de données : `bash sources/refaire_niveaux.sh` d'abord (environ 15 min).
+- **Corriger une rue mal décrite dans OpenStreetMap** (catégorie, sens manquant) : une ligne dans `calcul/corrections_rues.csv`, puis « Tout refaire ».
+- **Changer la forme d'une gravité, ou la taille des zones d'accidents** : `GRAV` et `ZONE` dans `sources/page/victimes.js`.
+- **Ajouter ou corriger un comptage** : une ligne dans `calcul/points_de_comptage.csv`, puis `construire.sh`. La note est recalculée. Seuils : `calcul/reglages_note.csv`.
+- **Changer la part de l'heure de pointe** : ligne `part_pointe` du même fichier, puis refaire le réglage (`methode_heure_de_pointe.md`).
+- **Changer le trafic d'une heure** : une ligne dans `calcul/profil_journee.csv`, puis `bash sources/construire.sh sortie.html`. Relancer aussi l'effet heure par heure (ci-dessous), sinon la page revient à un seul tirage par heure et `construire.sh` le signale.
+- **Changer ce que le projet République demande** : `calcul/projet_republique_regles.json`, puis `construire.sh`.
+- **Publier une autre combinaison avec le projet** : `PROJET` dans `sources/cas.js`, puis `bash sources/projet.sh` (environ 45 min), le contrôle ci-dessous, puis `construire.sh`.
+- **Refaire le contrôle sur 12 autres tirages**, après un changement de trafic, de plan ou de rue : dans `sources/`, `node controle_tirages.js donnees_page.json moteur.js ../tirages plan2/rend.json controle_tirages.json` (environ 1 h), puis `construire.sh`. Un contrôle périmé est signalé et n'est pas affiché.
+- **Refaire l'effet heure par heure**, après un changement de plan, de rue ou de profil : dans `sources/`, `node heures_tirages.js donnees_page.json moteur.js ../tirages quartiers_par_troncon.json ../calcul/profil_journee.csv heures_tirages.json` (environ 25 min), puis `construire.sh`.
+- **Refaire le CO2 et les accidents**, après un changement de trafic, de plan ou de rue : quatre commandes à la fin de `methode_co2_accidents.md` (environ 1 h 30).
+- **Changer un facteur d'émission ou un exposant** : `calcul/parametres_co2_accidents.json`, puis les mêmes commandes.
+- **Refaire la solidité**, après un changement de trafic ou de plan. Pour les 13 rues, depuis le dossier de la version : `node sources/sensibilite.js preparation/part_pointe/sensibilite/jeux.json sources/moteur.js preparation/part_pointe/sensibilite/plan_13_rues.json sources/plan2/rend.json sources/plan2/sensibilite_1c.json` (15 à 30 min) ; pour les 12 rues, `plan_12_rues.json` et `sensibilite.json`, puis `construire.sh`. Un calcul périmé n'est pas repris.
+- **Changer la fiche imprimée** : `sources/page/imprimer.js`. **Le lien** : `partage.js`. **Le guide** : `guide.js`. **Les textes des sources et des contrôles** : `sources/textes.py`.
+- **Changer les chiffres mis en avant** : `sources/page/effets.js`.
+- **Mettre à jour les adresses** : `sources/adresses.py` avec les fichiers récents de la Base Adresse Nationale, puis `construire.sh`.
+- **Régler les deux fonctions** : `MOI` et `SORTIE` dans `sources/page/moi.js`, `R` au début de `sources/trajet.js`.
+- **Changer le plan par défaut** : `defaut` dans `calcul/variantes_sens_uniques.json` (`1` = 12 rues, `1b` = avec la boucle, `1c` = 13 rues). Puis `bash sources/construire.sh sortie.html`, sans refaire le calcul.
+- **Ajouter une variante** : un bloc dans ce même fichier, puis `situations.sh` et `construire.sh`.
+- **Changer l'état d'une rue** (travaux, sens, fermeture) : une ligne dans `calcul/etat_des_rues.csv`, puis `situations.sh` et `construire.sh`.
+- **Changer la page** : `sources/page/`, puis `construire.sh`. Structure dans `page.html`, apparence dans `style.css`, un fichier par fonction : `phrase.js` (menus et liste des rues), `reponse.js` (la réponse), `carte.js` et `couches.js` (carte), `calques.js` (couleurs et ajouts), `animation.js`, `rideau.js`, `presentation.js`, `journee.js`, `moi.js` (adresse et trajet), `calcul.js` (lien avec le moteur), `reglages.js`, `liste.js` et `actualiser.js` (parcours, liste, recherche).
+- **Ajouter une fonction** : un nouveau fichier dans `sources/page/` et son nom dans `ordre.txt`. `construire.sh` s'arrête si un fichier est oublié.
+- **Ajouter une étape à la présentation** : une ligne dans `sources/page/presentation.js`.
+- **Tout refaire**, dans l'ordre : le script de `calcul/`, les 17 tirages (`preparation/part_pointe/LISEZMOI.md`), `bash sources/refaire_donnees.sh`, `python3 preparation/origines_par_commune.py sources/base/donnees_v62.json origines_par_commune.csv`, la solidité, l'effet heure par heure, le CO2 et les accidents, le contrôle sur 12 autres tirages, puis `construire.sh`. Compter environ 5 heures sur 4 cœurs. Le paquet Python `shapely` est nécessaire.
+- **Contrôler** : les programmes de `sources/tests/`. La première ligne de chacun dit comment le lancer. À passer en premier : `ouverture.js`, `telephone.js` et `hasard.js` (gestes au hasard).

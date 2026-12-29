@@ -1,0 +1,63 @@
+﻿intervention;rue;plan_sens_uniques;plan_35_filtres;plan_15_filtres;sens_de_circulation;depuis;vers;lignes_de_bus;itineraire_substitution_departement;limite_communale_a_verifier;latitude;longitude
+mise en sens unique;Allée Jane Evrard / Rue Rosa Bonheur;oui;non;non;vers le sud;Allée Jane Evrard / Rue Colette / Rue Colette / Cours du Fort;Rue Camille Claudel / Rue Rosa Bonheur;;non;non;48.91068;2.40314
+mise en sens unique;Cours du Fort;oui;non;non;vers le nord-ouest;Rue Anna Coleman Ladd / Rue Colette / Cours du Fort;Avenue Jean Jaurès;;non;non;48.91218;2.40208
+mise en sens unique;Rue Alfred Jarry;oui;non;non;vers l'ouest;Rue Ferragus (est);Rue Charles Tillon / Rue Raspail;;non;non;48.92172;2.39449
+mise en sens unique;Rue Alfred Jarry;oui;non;non;vers le nord-ouest;Rue Charles Baudelaire / Rue des Prévoyants / Rue Alfred Jarry;Rue Lautréamont / Rue Racine;;non;non;48.92179;2.40051
+mise en sens unique;Rue Alfred Jarry;oui;non;non;vers le nord-ouest;Rue Lautréamont / Rue Racine;Rue Arthur Rimbaud;;non;non;48.92202;2.39976
+mise en sens unique;Rue Alfred Jarry;oui;non;non;vers l'ouest;Rue Arthur Rimbaud;Rue Colbert;;non;non;48.9221;2.3988
+mise en sens unique;Rue Alfred Jarry;oui;non;non;vers l'ouest;Rue Colbert;Passage Sainte-Foix;;non;non;48.92194;2.39687
+mise en sens unique;Rue Alfred Jarry;oui;non;non;vers l'ouest;Passage Sainte-Foix;Rue Ferragus (est);;non;non;48.92177;2.39501
+mise en sens unique;Rue Anna Coleman Ladd;oui;non;non;vers le sud-ouest;Cours du Fort / Rue Colette / Cours du Fort;Allée Jane Evrard;;non;non;48.91176;2.4024
+mise en sens unique;Rue Anna Coleman Ladd;oui;non;non;vers le nord-est;Rue Camille Claudel;Allée Jane Evrard;;non;non;48.91129;2.40189
+sens unique inversé;Rue Auvry;oui;non;non;vers le sud-est;Rue des Postes;Avenue Jean Jaurès;;non;non;48.90291;2.39011
+mise en sens unique;Rue Colette;oui;non;non;vers le sud-ouest;Allée Jane Evrard / Allée Jane Evrard / Rue Rosa Bonheur / Rue Colette / Cours du Fort;Rue Camille Claudel;;non;non;48.91088;2.40272
+sens unique inversé;Rue Gaétan Lamy;oui;non;non;vers l'est;Rue Paul Lafargue;Rue Albinet;;non;non;48.91643;2.36797
+sens unique inversé;Rue Gaétan Lamy;oui;non;non;vers l'est;Rue Cesaria Evora;Quai Adrien Agnés;;non;non;48.91646;2.36975
+sens unique inversé;Rue Gaétan Lamy;oui;non;non;vers l'est;Rue Bengali;Rue Cesaria Evora;;non;non;48.91642;2.36889
+sens unique inversé;Rue Henri Barbusse;oui;non;non;vers le sud;Avenue de la République;Rue des Écoles;;oui;non;48.90553;2.38959
+sens unique inversé;Rue Henri Barbusse;oui;non;non;vers le sud;Rue des Écoles;Rue Auvry;;oui;non;48.90439;2.38916
+sens unique inversé;Rue Hémet;oui;non;non;vers le sud-est;Passage de La Frette / Rue Paul Doumer;Rue Léopold Réchossière;;non;non;48.91587;2.39021
+sens unique inversé;Rue Lécuyer;oui;non;non;vers le sud;Rue Trevet;Avenue de la République;;non;non;48.9051;2.39193
+sens unique inversé;Rue Lécuyer;oui;non;non;vers le sud-ouest;Rue de Presles / Rue de la Motte;Rue Trevet;;non;non;48.90699;2.3935
+sens unique inversé;Rue des Quatre Chemins;oui;non;non;vers le nord-est;Rue des Postes;Avenue de la République;;non;non;48.90402;2.39048
+sens unique inversé;Rue des Écoles;oui;non;non;vers l'ouest;Rue Henri Barbusse;Rue des Cités;;non;non;48.90525;2.38829
+sens unique inversé;Rue des Écoles;oui;non;non;vers l'ouest;Rue des Postes;Rue Henri Barbusse;;non;non;48.90508;2.38982
+sens unique inversé;Rue des Écoles;oui;non;non;vers l'ouest;Rue des Cités;Rue Julie-Victoire Daubié;;non;non;48.90551;2.3866
+filtre modal;Boulevard Édouard Vaillant;non;oui;oui;;;;;non;non;48.91815;2.4054
+filtre modal;Passage Sainte-Foix;non;oui;oui;;;;;non;non;48.92194;2.39555
+filtre modal;Rue Adrien Huzard;non;oui;oui;;;;;non;non;48.92069;2.39101
+filtre modal;Rue Alfred Jarry;non;oui;oui;;;;;non;non;48.9221;2.3988
+filtre modal;Rue André Karman;non;oui;non;;;;;non;non;48.90677;2.38444
+filtre modal;Rue Bernard et Mazoyer;non;oui;non;;;;35;non;non;48.91219;2.38232
+filtre modal;Rue Bordier;non;oui;non;;;;;non;non;48.9038;2.38453
+filtre modal;Rue Cesaria Evora;non;oui;oui;;;;;non;non;48.91588;2.36898
+filtre modal;Rue Chouveroux;non;oui;non;;;;;non;non;48.90723;2.38144
+filtre modal;Rue Edgar Quinet;non;oui;oui;;;;;non;non;48.91645;2.37824
+filtre modal;Rue Henri Barbusse;non;oui;non;;;;;oui;non;48.90557;2.38955
+filtre modal;Rue Hélène Cochennec;non;oui;oui;;;;;non;non;48.91922;2.39697
+filtre modal;Rue Hélène Cochennec;non;oui;oui;;;;;non;non;48.91721;2.4046
+filtre modal;Rue Lopez et Jules Martin;non;oui;non;;;;;non;non;48.9147;2.39941
+filtre modal;Rue Lécuyer;non;oui;non;;;;;non;non;48.90509;2.39194
+filtre modal;Rue Léopold Réchossière;non;oui;non;;;;;oui;non;48.91171;2.39931
+filtre modal;Rue Léopold Réchossière;non;oui;non;;;;;oui;non;48.91432;2.39185
+filtre modal;Rue Racine;non;oui;oui;;;;;non;oui;48.92238;2.40055
+filtre modal;Rue Sadi Carnot;non;oui;non;;;;;oui;non;48.90821;2.38003
+filtre modal;Rue Schaeffer;non;oui;oui;;;;;non;non;48.91586;2.37915
+filtre modal;Rue Suzanne Masson / Petit Chemin du Pont Blanc;non;oui;oui;;;;249;non;oui;48.92255;2.39028
+filtre modal;Rue Trevet;non;oui;non;;;;;non;non;48.9057;2.39314
+filtre modal;Rue de Presles;non;oui;non;;;;;oui;non;48.9078;2.39544
+filtre modal;Rue des Cités;non;oui;non;;;;;oui;non;48.90607;2.38741
+filtre modal;Rue des Cités;non;oui;non;;;;;oui;non;48.90274;2.38595
+filtre modal;Rue des Noyers;non;oui;oui;;;;173;non;non;48.91761;2.3784
+filtre modal;Rue des Ouvrières Pivereuses;non;oui;non;;;;;non;non;48.91093;2.39854
+filtre modal;Rue des Postes;non;oui;non;;;;;non;non;48.90509;2.39041
+filtre modal;Rue des Prévoyants;non;oui;oui;;;;;non;oui;48.91968;2.40436
+filtre modal;Rue des Quatre Chemins;non;oui;non;;;;;non;non;48.90385;2.39052
+filtre modal;Rue des Écoles;non;oui;non;;;;;non;non;48.90586;2.38513
+filtre modal;Rue du Commandant l'Herminier;non;oui;oui;;;;;non;non;48.91944;2.38703
+filtre modal;Rue Édouard Poisson;non;oui;non;;;;150, 170, 35;non;non;48.91099;2.38153
+filtre modal;Voie DI/19 / Rue Henri Barbusse;non;oui;non;;;;;non;non;48.90164;2.38828
+filtre modal;voie sans nom;non;oui;oui;;;;;non;oui;48.91951;2.38669
+passage à double sens;Rue Hélène Cochennec;non;oui;oui;;;;;non;non;48.91914;2.39727
+passage à double sens;Rue de la Commune de Paris;non;oui;non;;;;;non;non;48.91176;2.38085
+passage à double sens;Rue des Écoles;non;oui;non;;;;;non;non;48.90561;2.38616

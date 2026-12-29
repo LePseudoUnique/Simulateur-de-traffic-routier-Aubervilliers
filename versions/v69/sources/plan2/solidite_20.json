@@ -1,0 +1,18 @@
+{
+ "2": {
+  "tr_pct": 88.9,
+  "q_pct": 100.0,
+  "hab_pct": 100.0,
+  "glob_pct": 88.9,
+  "tag": "ROBUSTE",
+  "flip_note": "Bascules observées : U_tr=33/loc=x1.00/pk=2.40->transit"
+ },
+ "3": {
+  "tr_pct": 100.0,
+  "q_pct": 100.0,
+  "hab_pct": 11.1,
+  "glob_pct": 11.1,
+  "tag": "FRAGILE",
+  "flip_note": "Bascules observées : U_tr=33/loc=x1.92/pk=2.40->habitants (int +2.4%) ; U_tr=25/loc=x1.92/pk=2.40->habitants (int +2.7%)"
+ }
+}

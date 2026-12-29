@@ -1,0 +1,9 @@
+rue;noeud_a;noeud_b;action;situations;du;au;source;remarque
+Avenue de la République;256241467;256241325;ferme;aujourdhui,definitive;2025-08-01;2027-09;https://www.grandparisexpress.fr/sites/default/files/2025-07/305085-pclgk0almp.pdf;Chantier de la ligne 15, date de fin annoncée. Situation « definitive » : hypothèse testée, aucune annonce trouvée au 26/12/2026.
+Avenue de la République;256241327;256241325;ferme;aujourdhui,definitive;2025-08-01;2027-09;https://www.grandparisexpress.fr/sites/default/files/2025-07/305085-pclgk0almp.pdf;Même tronçon fermé, jusqu'à la rue du Docteur Pesqué.
+Rue Ferragus;6798286333;256241325;ferme;aujourdhui,definitive;2024-10;2031;https://www.openstreetmap.org/way/107539227;Partie est, entre l'arrière de la mairie et l'avenue de la République.
+Rue Bernard et Mazoyer;256242952;256243528;sens_b_a;rouverte,definitive;2025-07-01;2027-09-01;https://www.openstreetmap.org/way/1412123085;Sens d'avant le chantier. Pendant le chantier : vers l'est, arrêté temporaire 2025-326 cité par OpenStreetMap.
+Rue Bernard et Mazoyer;256243528;256240618;sens_b_a;rouverte,definitive;2025-07-01;2027-09-01;https://www.openstreetmap.org/way/1412123085;Même changement de sens.
+Rue Villebois-Mareuil;544472052;544472050;sens_b_a;rouverte,definitive;2025-07;2027-09;https://www.openstreetmap.org/way/1425439823;Sens d'avant le chantier, selon l'historique OpenStreetMap.
+Rue de la Commune de Paris;12980397461;256241325;ajoute_a_b;rouverte;2025-02-03;2031;https://www.openstreetmap.org/way/1425653772;Débouché sur l'avenue de la République, en impasse depuis le chantier.
+Rue Achille Domart;256241325;5834431923;ajoute_a_b;rouverte;2025-08-01;2027-09;https://www.openstreetmap.org/way/1425440304;Entrée depuis l'avenue de la République, en impasse depuis le chantier.

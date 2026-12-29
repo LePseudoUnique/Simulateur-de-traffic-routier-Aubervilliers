@@ -1,0 +1,26 @@
+31 départ -34.8/1.2/-0.1 J -33.9 6s
+30 -Rue de Saint-Gobain -35.3/1.0/-0.2 J -35.3 90s
+29 -Rue Achille Domart -35.3/1.0/-0.2 J -35.3 108s
+28 -Avenue des Tilleuls -35.3/1.0/-0.2 J -35.3 127s
+27 -Rue Alain Raillard -35.3/1.0/-0.2 J -35.3 145s
+26 -Rue Émile Dubois -35.3/1.0/-0.2 J -35.3 163s
+25 -Passage Meyniel -35.0/1.0/-0.2 J -35.0 182s
+24 -Rue de l'Abeille -35.2/0.9/-0.2 J -35.2 200s
+23 -Rue Adrien Huzard -34.9/1.0/-0.1 J -34.8 218s
+22 -Rue Madeleine Vionnet -34.9/1.0/-0.2 J -34.9 237s
+21 -Chemin du Marcreux -34.8/1.0/-0.1 J -34.7 255s
+20 -Rue Anna Coleman Ladd -34.0/1.0/-0.1 J -33.9 274s
+19 -Rue Claude Bernard -33.1/0.8/-0.1 J -33.1 293s
+18 -Rue Gaétan Lamy -31.8/0.7/-0.2 J -31.8 311s
+17 -Rue du Long Sentier / Rue Jules Guesde -31.2/0.8/-0.2 J -31.2 330s
+16 -Rue Charles Baudelaire -30.3/0.6/-0.2 J -30.3 348s
+15 -Rue Hélène Cochennec -29.3/0.5/-0.1 J -29.3 367s
+14 -Rue Mendel Kalmenson -28.1/1.0/-0.1 J -28.1 385s
+13 -Rue des Cités -27.8/0.9/-0.2 J -27.8 404s
+12 -Rue Alexandre Dumas -25.7/0.9/-0.2 J -25.7 422s
+11 -Rue Molière -24.4/0.8/-0.2 J -24.4 440s
+10 -Rue Schaeffer -22.9/0.9/-0.1 J -22.9 459s
+9 -Rue André Karman -22.7/1.1/-0.1 J -22.2 477s
+8 -Rue Ernest Prévost -20.4/0.7/-0.4 J -20.4 496s
+7 -Rue Élisée Reclus -18.8/0.4/-0.3 J -18.8 514s
+6 -Rue Lécuyer -18.9/1.1/-0.2 J -18.6 530s

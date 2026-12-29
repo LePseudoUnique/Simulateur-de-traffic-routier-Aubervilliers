@@ -1,0 +1,42 @@
+﻿nom;fiabilite;lat;lon;source;obs;simule;ecart_pct;predit_axe_cache;ecart_axe_cache_pct
+RD 20 vers les Quatre-Chemins;vert;48.91029;2.38555;Département 93, comptage directionnel d'octobre 2022;7050.0;4284;-39.2;3770.0;-46.5
+RD 20 vers la Mairie;vert;48.90849;2.38728;Département 93, comptage directionnel d'octobre 2022;4850.0;3870;-20.2;2969.0;-38.8
+RN 2 (vers S);vert;48.90795;2.396806;DRIEAT, comptage une semaine 2024, note État 16/20;8985.0;9055;0.8;7473.0;-16.8
+RN 2 (vers N);vert;48.90935;2.398414;DRIEAT, comptage une semaine 2024, note État 17/20;10252.0;10586;3.3;9291.0;-9.4
+RD 27 (vers SE);vert;48.909665;2.416518;DRIEAT, comptage une semaine 2023, note État 20/20;3885.0;3428;-11.8;2184.0;-43.8
+RD 27 (vers NO);vert;48.911135;2.413042;DRIEAT, comptage une semaine 2023, note État 20/20;3853.0;3882;0.8;3829.0;-0.6
+Avenue Victor Hugo (vers SO);orange;48.90463;2.373469;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;6000.0;4059;-32.4;;
+Avenue Victor Hugo (vers NE);orange;48.90603;2.375091;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;3600.0;3195;-11.2;;
+Avenue Victor Hugo (vers N);orange;48.91049;2.378994;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;4400.0;4087;-7.1;;
+Avenue Victor Hugo (vers S);orange;48.90909;2.378266;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;5800.0;6072;4.7;;
+Avenue de la Porte d'Aubervilliers (vers NE);orange;48.90266;2.370859;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;7900.0;3680;-53.4;;
+Avenue de la Porte d'Aubervilliers (vers SO);orange;48.90126;2.369941;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;11900.0;7122;-40.2;;
+Avenue du Président Roosevelt (vers NO);orange;48.91653;2.38007;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;5500.0;5134;-6.7;;
+Avenue du Président Roosevelt (vers SE);orange;48.91513;2.38103;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;5400.0;4905;-9.2;;
+Boulevard Anatole France (vers S);orange;48.91638;2.381688;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;5900.0;6297;6.7;;
+Boulevard Anatole France (vers N);orange;48.91939;2.382623;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;2400.0;3782;57.6;;
+Boulevard Félix Faure (vers SE);orange;48.9021;2.384971;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;5900.0;4604;-22.0;;
+Boulevard Félix Faure (vers NO);orange;48.9081;2.378556;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;7300.0;2782;-61.9;;
+Boulevard Félix Faure (vers SE);orange;48.9067;2.380004;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;6000.0;4843;-19.3;;
+Boulevard Félix Faure (vers N);orange;48.91536;2.374073;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;3800.0;1789;-52.9;;
+Boulevard Pasteur (vers S);orange;48.91953;2.382665;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;7800.0;6879;-11.8;;
+Boulevard Pasteur (vers N);orange;48.92093;2.383095;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;4300.0;2255;-47.6;;
+Pont de Stains (vers SO);orange;48.90712;2.376366;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;12000.0;5975;-50.2;;
+Pont de Stains (vers NE);orange;48.90852;2.377994;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;6500.0;6602;1.6;;
+Quai Adrien Agnés (vers N);orange;48.92005;2.368284;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;4500.0;472;-89.5;;
+Quai Adrien Agnés (vers S);orange;48.91865;2.369156;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;7200.0;2431;-66.2;;
+Quai Lucien Lefranc (vers N);orange;48.91012;2.374434;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;4900.0;2131;-56.5;;
+Quai Lucien Lefranc (vers N);orange;48.91449;2.371728;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;4200.0;1335;-68.2;;
+Rue Charles Tillon (vers N);orange;48.9219;2.394539;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;3700.0;29;-99.2;;
+Rue Charles Tillon (vers S);orange;48.9205;2.393961;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;4600.0;2089;-54.6;;
+Rue Danielle Casanova (vers NO);orange;48.9181;2.394028;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;3300.0;3102;-6.0;3186.0;-3.5
+Rue Danielle Casanova (vers O);orange;48.91835;2.39044;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;6000.0;4536;-24.4;4777.0;-20.4
+Rue Danielle Casanova (vers E);orange;48.91835;2.39044;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;4600.0;2558;-44.4;3061.0;-33.5
+Rue de Crèvecœur (vers O);orange;48.91861;2.38727;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;7100.0;5886;-17.1;5076.0;-28.5
+Rue de Crèvecœur (vers E);orange;48.91883;2.38403;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;3300.0;542;-83.6;362.0;-89.0
+Rue de Saint-Denis (vers S);orange;48.91964;2.377925;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;8000.0;7785;-2.7;6851.0;-14.4
+Rue de Saint-Denis (vers N);orange;48.92104;2.377075;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;5100.0;8489;66.4;8041.0;57.7
+Rue du Landy (vers O);orange;48.91455;2.37541;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;4600.0;2673;-41.9;;
+Rue du Landy (vers E);orange;48.91455;2.37541;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;9000.0;1862;-79.3;;
+Rue du Landy (vers O);orange;48.91457;2.374;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;5000.0;3113;-37.7;;
+Rue du Landy (vers E);orange;48.91457;2.374;étude Systra pour la Ville (2022-2024), modèle calé sur 50 comptages, volume lu sur la carte à 20 % près;8800.0;2993;-66.0;;

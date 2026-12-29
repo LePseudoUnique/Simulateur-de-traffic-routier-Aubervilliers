@@ -1,0 +1,48 @@
+﻿plan;type;rue_ou_carrefour;latitude;longitude;branches_reliees
+12_rues_boucle_karman;sens unique;Rue Lécuyer;;;
+12_rues_boucle_karman;sens unique;Rue Alfred Jarry;;;
+12_rues_boucle_karman;sens unique;Rue Auvry;;;
+12_rues_boucle_karman;sens unique;Rue Gaétan Lamy;;;
+12_rues_boucle_karman;sens unique;Rue des Quatre Chemins;;;
+12_rues_boucle_karman;sens unique;Cours du Fort;;;
+12_rues_boucle_karman;sens unique;Rue Hémet;;;
+12_rues_boucle_karman;sens unique;Rue des Écoles;;;
+12_rues_boucle_karman;sens unique;Rue Henri Barbusse;;;
+12_rues_boucle_karman;sens unique;Rue Colette;;;
+12_rues_boucle_karman;sens unique;Rue Anna Coleman Ladd;;;
+12_rues_boucle_karman;sens unique;Allée Jane Evrard / Rue Rosa Bonheur;;;
+12_rues_boucle_karman;boucle;Rue André Karman / Rue des Écoles;48.906109;2.384232;Rue des Écoles (SE) + Rue André Karman (NE) | Rue des Écoles (NO) + Rue André Karman (SO)
+11_rues_4_boucles;sens unique;Rue Anna Coleman Ladd;;;
+11_rues_4_boucles;sens unique;Rue Anne Marie Fettier;;;
+11_rues_4_boucles;sens unique;Rue Auvry;;;
+11_rues_4_boucles;sens unique;Rue Gaétan Lamy;;;
+11_rues_4_boucles;sens unique;Rue Hémet;;;
+11_rues_4_boucles;sens unique;Rue Lécuyer;;;
+11_rues_4_boucles;sens unique;Rue Trevet;;;
+11_rues_4_boucles;sens unique;Rue des Bergeries;;;
+11_rues_4_boucles;sens unique;Rue des Quatre Chemins;;;
+11_rues_4_boucles;sens unique;Rue du Docteur Jules Troncin;;;
+11_rues_4_boucles;sens unique;Rue Élisée Reclus;;;
+11_rues_4_boucles;boucle;Rue des Écoles / Rue des Cités;48.905371;2.387174;Rue des Cités (SO) + Rue des Écoles (SE) | Rue des Cités (NE) + Rue des Écoles (NO)
+11_rues_4_boucles;boucle;Rue des Écoles / Rue Henri Barbusse;48.905124;2.389398;Rue Henri Barbusse (SO) + Rue des Écoles (SE) | Rue Henri Barbusse (NE) + Rue des Écoles (NO)
+11_rues_4_boucles;boucle;Rue Ernest Prévost / Rue Henri Barbusse / Rue des Postes;48.90251;2.388578;Rue Henri Barbusse (SO) + Rue Ernest Prévost (SE) | Rue des Postes (NE) + Rue Henri Barbusse (NE)
+11_rues_4_boucles;boucle;Allée Jane Evrard / Rue Colette / Allée Jane Evrard / Rue Rosa Bonheur / Rue Colette / Cours du Fort;48.911158;2.40302;Rue Colette (SO) + Allée Jane Evrard / Rue Rosa Bonheur (SE) | Rue Colette / Cours du Fort (NO) + Allée Jane Evrard (NO)
+12_rues_7_boucles;sens unique;Rue Lécuyer;;;
+12_rues_7_boucles;sens unique;Rue Alfred Jarry;;;
+12_rues_7_boucles;sens unique;Rue Auvry;;;
+12_rues_7_boucles;sens unique;Rue Gaétan Lamy;;;
+12_rues_7_boucles;sens unique;Rue des Quatre Chemins;;;
+12_rues_7_boucles;sens unique;Cours du Fort;;;
+12_rues_7_boucles;sens unique;Rue Hémet;;;
+12_rues_7_boucles;sens unique;Rue des Écoles;;;
+12_rues_7_boucles;sens unique;Rue Henri Barbusse;;;
+12_rues_7_boucles;sens unique;Rue Colette;;;
+12_rues_7_boucles;sens unique;Rue Anna Coleman Ladd;;;
+12_rues_7_boucles;sens unique;Allée Jane Evrard / Rue Rosa Bonheur;;;
+12_rues_7_boucles;boucle;Rue André Karman / Rue des Écoles;48.906109;2.384232;Rue des Écoles (SE) + Rue André Karman (NE) | Rue des Écoles (NO) + Rue André Karman (SO)
+12_rues_7_boucles;boucle;Rue Villebois-Mareuil / Rue du Goulet;48.912057;2.377401;Rue Villebois-Mareuil (SE) + Rue du Goulet (NE) | Rue Villebois-Mareuil (NO) + Rue du Goulet (SO)
+12_rues_7_boucles;boucle;Rue Sadi Carnot / Rue des Cités;48.906762;2.387643;Rue Sadi Carnot (SE) + Rue des Cités (NE) | Rue Sadi Carnot (NO) + Rue des Cités (SO)
+12_rues_7_boucles;boucle;Rue Régine Gosset / Rue du Port / Rue Claude Bernard;48.916257;2.374769;Rue Claude Bernard (SO) + Rue du Port (SO) | Rue Régine Gosset (SE) + Rue du Port (NE)
+12_rues_7_boucles;boucle;Rue Nicolas Rayer / Rue Marcel Carné / Rue du Port;48.917743;2.374765;Rue du Port (SE) + Rue Nicolas Rayer (NE) | Rue du Port (NO) + Rue Marcel Carné (SO)
+12_rues_7_boucles;boucle;Rue de la Nouvelle France / Rue André Karman / Rue Achille Domart;48.913615;2.38548;Rue de la Nouvelle France (SE) + Rue André Karman (NE) | Rue Achille Domart (NO) + Rue André Karman (SO)
+12_rues_7_boucles;boucle;Rue André Karman / Rue Bordier;48.903909;2.38373;Rue André Karman (SO) + Rue Bordier (SE) | Rue André Karman (NE) + Rue Bordier (NO)

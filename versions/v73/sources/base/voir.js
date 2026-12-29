@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const [,,f,o]=process.argv;
+await Promise.all([['g',1440,900],['m',390,844]].map(async([n,w,h])=>{const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>console.log(n,'ERREUR',e.message));p.on('console',m=>m.type()==='error'&&console.log(n,m.text()));
+await p.goto('file://'+f);const wt=async()=>{await p.waitForTimeout(150);await p.waitForFunction(()=>window.__bundle&&!document.body.classList.contains('busy'),null,{timeout:90000})};await wt();await p.screenshot({path:o+n+'1.png'});
+if(n==='g')await p.click('[data-l=amen]').catch(()=>console.log('pas amen'));await p.waitForTimeout(400);await p.screenshot({path:o+n+'2.png'});
+await p.click('#b_det');await p.waitForTimeout(200);await p.click('[data-t=cmp]');await p.waitForTimeout(200);await p.screenshot({path:o+n+'3.png'});console.log(n,'debord',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth));
+await p.click('#dlgx');await p.click('[data-m=ru]').catch(()=>{});await p.fill('#find','réchossière');await p.click('.hit');await p.waitForTimeout(400);await p.screenshot({path:o+n+'4.png'});await p.close()}));await b.close()})()

@@ -1,0 +1,43 @@
+base                                           parti/reçu 0.62 dedans 3828 dehors 11680 rues bloquées 192
+    10 Boulevard Anatole France 2418 1233>435 q 424 capf 638 long 44 r 3
+    10 Avenue du Président Roosevelt 2422 1234>435 q 328 capf 707 long 43 r 3
+    10 Avenue Victor Hugo 2576 1322>463 q 756 capf 1280 long 75 r 3
+    10 Avenue Victor Hugo 2829 1459>1322 q 730 capf 0 long 56 r 3
+    15 Boulevard Anatole France 2439 1243>1233 q 449 capf 1273 long 118 r 3
+    15 Avenue Victor Hugo 2579 1323>1459 q 731 capf 0 long 53 r 3
+    15 Rue Émile Dubois 3565 1806>1052 q 61 capf 170 long 79 r 1
+    20 Avenue du Président Roosevelt 819 434>1121 q 443 capf 0 long 59 r 3
+    20 Boulevard Anatole France 1658 836>1243 q 479 capf 0 long 185 r 3
+    20 Avenue du Président Roosevelt 2212 1121>1234 q 500 capf 1273 long 152 r 3
+    25 Avenue du Président Roosevelt 816 433>442 q 459 capf 0 long 8 r 3
+    25 Boulevard Anatole France 838 439>836 q 487 capf 0 long 181 r 3
+    25 Avenue du Président Roosevelt 846 442>434 q 459 capf 0 long 74 r 3
+    25 Avenue Jean Jaurès 2081 1055>1063 q 1235 capf 0 long 197 r 3
+    30 Allée Gabriel Rabot 3566 1807>1808 q 65 capf 0 long 75 r 1
+    35 Avenue du Président Roosevelt 1271 657>433 q 527 capf 0 long 175 r 3
+    35 Avenue Jean Jaurès 2072 1051>1215 q 1260 capf 2560 long 158 r 3
+    40 Rue de Saint-Denis 828 436>656 q 386 capf 1286 long 52 r 3
+    40 Rue Heurtault 844 441>657 q 318 capf 530 long 149 r 3
+    40 Rue de Saint-Denis 847 443>735 q 708 capf 0 long 98 r 3
+    40 Rue de Saint-Denis 1267 656>657 q 458 capf 0 long 17 r 3
+    40 Rue de Crèvecœur 1323 679>441 q 325 capf 1280 long 8 r 3
+sans blocage tourne-à-gauche                   parti/reçu 0.71 dedans 3221 dehors 8741 rues bloquées 150
+    20 Rue Émile Dubois 3565 1806>1052 q 61 capf 170 long 79 r 1
+    25 Avenue Jean Jaurès 2081 1055>1063 q 1235 capf 0 long 197 r 3
+    25 Avenue Jean Jaurès 2100 1063>1051 q 1264 capf 0 long 40 r 3
+    40 Rue Léopold Réchossière 2941 1513>479 q 74 capf 238 long 179 r 1
+    40 Allée Gabriel Rabot 3566 1807>1808 q 65 capf 0 long 75 r 1
+    55 Rue Émile Dubois 2080 1054>1807 q 57 capf 0 long 77 r 1
+    60 Avenue Jean Jaurès / Avenue Paul Vaillant Couturier 1487 754>1055 q 1230 capf 2560 long 51 r 3
+    60 Avenue Jean Jaurès 2072 1051>1215 q 1260 capf 2560 long 158 r 3
+    60 Avenue Jean Jaurès 2085 1056>1054 q 1113 capf 2546 long 121 r 3
+    60 Avenue Jean Jaurès 2384 1215>1384 q 1258 capf 1470 long 45 r 3
+    60 Rue Henri Manigart 2936 1510>1513 q 103 capf 0 long 211 r 1
+    60 Rue de la Motte 3424 1728>1513 q 58 capf 0 long 90 r 1
+graine 0 (gêne étalée)                         parti/reçu 0.57 dedans 5205 dehors 12661 rues bloquées 252
+demande x0.3                                   parti/reçu 0.99 dedans 152 dehors 1 rues bloquées 0
+demande x0.5                                   parti/reçu 0.99 dedans 249 dehors 0 rues bloquées 0
+demande x0.6                                   parti/reçu 0.99 dedans 353 dehors 2 rues bloquées 0
+demande x0.7                                   parti/reçu 0.93 dedans 1657 dehors 414 rues bloquées 61
+demande x0.8                                   parti/reçu 0.62 dedans 4797 dehors 7788 rues bloquées 228
+demande x0.9                                   parti/reçu 0.70 dedans 3355 dehors 7915 rues bloquées 173

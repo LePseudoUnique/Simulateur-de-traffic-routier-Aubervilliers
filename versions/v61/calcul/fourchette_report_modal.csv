@@ -1,0 +1,25 @@
+﻿niveau;periode;scenario;nb_tirages;cible_report_interne_pct;trajets_internes_retires_pct;temps_interne_pct;temps_interne_ecart_type;temps_interne_ancienne_methode_pct;temps_sortant_pct;temps_desserte_pct;vehicules_commune_pct;transit_quartiers_pct;transit_quartiers_ecart_type;bilan_transit;bilan_quartiers;bilan_habitants;bilan_global
+prudent;hors_pointe;S0 - État actuel;5;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;-;-;-;-
+prudent;hors_pointe;S1 - Sens uniques + DSC vélo;5;3.9;3.78;1.12;0.66;0.45;-0.07;0.06;-1.43;-3.44;9.5;INSIG.;NON;INSIG.;NON
+prudent;hors_pointe;S2 - Filtres modaux;5;6.0;21.69;30.77;2.55;29.59;4.01;5.25;-4.75;-53.61;30.93;OK;OK;NON;NON
+prudent;hors_pointe;S3 - Filtres + 20 km/h;5;6.0;25.23;37.17;2.89;35.91;5.22;6.65;-5.26;-54.69;30.61;OK;OK;NON;NON
+prudent;heure_de_pointe;S0 - État actuel;5;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;-;-;-;-
+prudent;heure_de_pointe;S1 - Sens uniques + DSC vélo;5;3.9;4.43;2.44;1.17;1.78;0.2;-0.13;-1.13;-2.8;12.34;INSIG.;NON;NON;NON
+prudent;heure_de_pointe;S2 - Filtres modaux;5;6.0;25.54;41.36;16.19;40.06;5.38;5.67;-3.32;-57.76;37.29;INSIG.;OK;NON;NON
+prudent;heure_de_pointe;S3 - Filtres + 20 km/h;5;6.0;27.04;47.96;19.78;46.58;6.2;6.85;-3.65;-58.12;37.11;INSIG.;OK;NON;NON
+central;hors_pointe;S0 - État actuel;5;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;-;-;-;-
+central;hors_pointe;S1 - Sens uniques + DSC vélo;5;6.4;6.08;1.02;0.68;-0.11;-0.12;-0.01;-1.95;-2.18;9.12;INSIG.;NON;INSIG.;NON
+central;hors_pointe;S2 - Filtres modaux;5;10.0;24.55;30.45;2.42;28.39;3.9;5.11;-5.46;-53.56;30.97;OK;OK;NON;NON
+central;hors_pointe;S3 - Filtres + 20 km/h;5;10.0;27.93;36.8;2.82;34.61;5.11;6.5;-6.03;-54.64;30.65;OK;OK;NON;NON
+central;heure_de_pointe;S0 - État actuel;5;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;-;-;-;-
+central;heure_de_pointe;S1 - Sens uniques + DSC vélo;5;6.4;6.45;2.0;0.77;0.89;0.09;-0.66;-1.64;-1.56;10.46;INSIG.;NON;INSIG.;NON
+central;heure_de_pointe;S2 - Filtres modaux;5;10.0;28.45;40.3;15.62;38.07;4.38;4.78;-3.87;-56.45;36.4;INSIG.;OK;NON;NON
+central;heure_de_pointe;S3 - Filtres + 20 km/h;5;10.0;30.21;46.99;19.21;44.62;5.29;6.02;-4.03;-57.17;36.72;INSIG.;OK;NON;NON
+optimiste;hors_pointe;S0 - État actuel;5;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;-;-;-;-
+optimiste;hors_pointe;S1 - Sens uniques + DSC vélo;5;9.0;8.46;0.87;0.68;-0.76;-0.19;-0.07;-2.5;0.96;10.3;OK;NON;OK;NON
+optimiste;hors_pointe;S2 - Filtres modaux;5;14.0;27.43;30.1;2.36;27.11;3.79;4.97;-6.2;-53.56;30.98;OK;OK;NON;NON
+optimiste;hors_pointe;S3 - Filtres + 20 km/h;5;19.0;34.1;36.01;2.62;31.47;4.88;6.2;-7.52;-55.05;30.46;OK;OK;NON;NON
+optimiste;heure_de_pointe;S0 - État actuel;5;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;-;-;-;-
+optimiste;heure_de_pointe;S1 - Sens uniques + DSC vélo;5;9.0;8.66;1.68;0.58;0.08;0.45;-1.04;-2.14;-0.12;11.06;INSIG.;NON;INSIG.;NON
+optimiste;heure_de_pointe;S2 - Filtres modaux;5;14.0;30.68;39.3;15.1;36.05;4.15;4.06;-4.38;-57.32;37.01;OK;OK;NON;NON
+optimiste;heure_de_pointe;S3 - Filtres + 20 km/h;5;19.0;36.05;44.13;17.88;39.28;4.56;4.3;-5.43;-56.61;36.59;OK;OK;NON;NON

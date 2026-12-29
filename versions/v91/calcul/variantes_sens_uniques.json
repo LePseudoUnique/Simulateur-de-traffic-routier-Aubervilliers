@@ -1,0 +1,389 @@
+{
+ "note": "Variantes du plan de sens uniques proposées dans la page. defaut : plan montré à l'ouverture (un des id). troncons : chaque ligne ferme le sens u -> v ; inverse : la rue était à sens unique, elle passe de v vers u. interdictions : on ne peut plus aller de « de » vers « vers » en passant par le carrefour « par ». Numéros : carrefours OpenStreetMap. La variante « 1 » est le plan de calcul/plan_sens_uniques_73.json.",
+ "defaut": "1",
+ "variantes": [
+  {
+   "id": "1",
+   "nom": "12 rues",
+   "court": "12 sens uniques",
+   "phrase": "on changeait des sens uniques",
+   "desc": "Le plan retenu en v73. Il change le sens de la rue Henri Barbusse, prévue comme déviation par le Département."
+  },
+  {
+   "id": "1b",
+   "nom": "12 rues et la boucle André Karman",
+   "court": "12 rues + boucle Karman",
+   "phrase": "on changeait des sens uniques, avec la boucle Karman",
+   "desc": "Les mêmes 12 rues, plus une obligation de tourner au carrefour des rues André Karman et des Écoles. Aucune rue fermée.",
+   "troncons": [
+    {
+     "u": 255094434,
+     "v": 255094446,
+     "rue": "Rue Lécuyer",
+     "inverse": true
+    },
+    {
+     "u": 485598748,
+     "v": 6399996903,
+     "rue": "Rue Alfred Jarry",
+     "inverse": false
+    },
+    {
+     "u": 988600446,
+     "v": 256325802,
+     "rue": "Rue Auvry",
+     "inverse": true
+    },
+    {
+     "u": 1908583277,
+     "v": 1908583310,
+     "rue": "Rue Gaétan Lamy",
+     "inverse": true
+    },
+    {
+     "u": 1908583282,
+     "v": 5376822298,
+     "rue": "Rue Gaétan Lamy",
+     "inverse": true
+    },
+    {
+     "u": 3450444044,
+     "v": 256325803,
+     "rue": "Rue des Quatre Chemins",
+     "inverse": true
+    },
+    {
+     "u": 5376822298,
+     "v": 1908583262,
+     "rue": "Rue Gaétan Lamy",
+     "inverse": true
+    },
+    {
+     "u": 10738186075,
+     "v": 10738186082,
+     "rue": "Cours du Fort",
+     "inverse": false
+    },
+    {
+     "u": 255094446,
+     "v": 255094444,
+     "rue": "Rue Lécuyer",
+     "inverse": true
+    },
+    {
+     "u": 255691223,
+     "v": 255691225,
+     "rue": "Rue Alfred Jarry",
+     "inverse": false
+    },
+    {
+     "u": 255691254,
+     "v": 255691223,
+     "rue": "Rue Alfred Jarry",
+     "inverse": false
+    },
+    {
+     "u": 256242712,
+     "v": 348206767,
+     "rue": "Rue Hémet",
+     "inverse": true
+    },
+    {
+     "u": 256325225,
+     "v": 256325469,
+     "rue": "Rue des Écoles",
+     "inverse": true
+    },
+    {
+     "u": 256325469,
+     "v": 346735210,
+     "rue": "Rue Henri Barbusse",
+     "inverse": true
+    },
+    {
+     "u": 256325469,
+     "v": 256325468,
+     "rue": "Rue des Écoles",
+     "inverse": true
+    },
+    {
+     "u": 348221693,
+     "v": 256325469,
+     "rue": "Rue Henri Barbusse",
+     "inverse": true
+    },
+    {
+     "u": 485598745,
+     "v": 255691254,
+     "rue": "Rue Alfred Jarry",
+     "inverse": false
+    },
+    {
+     "u": 599914851,
+     "v": 485598745,
+     "rue": "Rue Alfred Jarry",
+     "inverse": false
+    },
+    {
+     "u": 6399996903,
+     "v": 599914851,
+     "rue": "Rue Alfred Jarry",
+     "inverse": false
+    },
+    {
+     "u": 7832082295,
+     "v": 256325225,
+     "rue": "Rue des Écoles",
+     "inverse": true
+    },
+    {
+     "u": 10738186078,
+     "v": 10738186077,
+     "rue": "Rue Colette",
+     "inverse": false
+    },
+    {
+     "u": 10738186083,
+     "v": 10738186082,
+     "rue": "Rue Anna Coleman Ladd",
+     "inverse": false
+    },
+    {
+     "u": 10738186083,
+     "v": 10738186079,
+     "rue": "Rue Anna Coleman Ladd",
+     "inverse": false
+    },
+    {
+     "u": 10738186085,
+     "v": 10738186077,
+     "rue": "Allée Jane Evrard / Rue Rosa Bonheur",
+     "inverse": false
+    }
+   ],
+   "interdictions": [
+    {
+     "de": 256325338,
+     "par": 256325455,
+     "vers": 256325647
+    },
+    {
+     "de": 256325338,
+     "par": 256325455,
+     "vers": 544472339
+    },
+    {
+     "de": 544472339,
+     "par": 256325455,
+     "vers": 7832082295
+    },
+    {
+     "de": 544472339,
+     "par": 256325455,
+     "vers": 256325338
+    },
+    {
+     "de": 7832082295,
+     "par": 256325455,
+     "vers": 256325647
+    },
+    {
+     "de": 7832082295,
+     "par": 256325455,
+     "vers": 544472339
+    },
+    {
+     "de": 256325647,
+     "par": 256325455,
+     "vers": 7832082295
+    },
+    {
+     "de": 256325647,
+     "par": 256325455,
+     "vers": 256325338
+    }
+   ],
+   "boucles": [
+    {
+     "carrefour": 256325455,
+     "texte": "Tourner obligatoire",
+     "liens": [
+      [
+       256325338,
+       7832082295
+      ],
+      [
+       256325647,
+       544472339
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1c",
+   "nom": "13 rues, sans rue de déviation",
+   "court": "13 sens uniques",
+   "phrase": "on changeait 13 sens uniques",
+   "desc": "Un autre choix de rues, qui ne touche aucune déviation prévue par le Département pendant le chantier.",
+   "troncons": [
+    {
+     "u": 10738186085,
+     "v": 10738186077,
+     "rue": "Allée Jane Evrard / Rue Rosa Bonheur",
+     "inverse": false
+    },
+    {
+     "u": 10738186075,
+     "v": 10738186082,
+     "rue": "Cours du Fort",
+     "inverse": false
+    },
+    {
+     "u": 574738782,
+     "v": 574738741,
+     "rue": "Rue Alexandre Dumas",
+     "inverse": false
+    },
+    {
+     "u": 485598748,
+     "v": 6399996903,
+     "rue": "Rue Alfred Jarry",
+     "inverse": false
+    },
+    {
+     "u": 6399996903,
+     "v": 599914851,
+     "rue": "Rue Alfred Jarry",
+     "inverse": false
+    },
+    {
+     "u": 599914851,
+     "v": 485598745,
+     "rue": "Rue Alfred Jarry",
+     "inverse": false
+    },
+    {
+     "u": 485598745,
+     "v": 255691254,
+     "rue": "Rue Alfred Jarry",
+     "inverse": false
+    },
+    {
+     "u": 255691254,
+     "v": 255691223,
+     "rue": "Rue Alfred Jarry",
+     "inverse": false
+    },
+    {
+     "u": 255691223,
+     "v": 255691225,
+     "rue": "Rue Alfred Jarry",
+     "inverse": false
+    },
+    {
+     "u": 10738186083,
+     "v": 10738186079,
+     "rue": "Rue Anna Coleman Ladd",
+     "inverse": false
+    },
+    {
+     "u": 10738186083,
+     "v": 10738186082,
+     "rue": "Rue Anna Coleman Ladd",
+     "inverse": false
+    },
+    {
+     "u": 348221693,
+     "v": 348221763,
+     "rue": "Rue Auvry",
+     "inverse": true
+    },
+    {
+     "u": 4413870567,
+     "v": 256325802,
+     "rue": "Rue Auvry",
+     "inverse": true
+    },
+    {
+     "u": 10738186078,
+     "v": 10738186077,
+     "rue": "Rue Colette",
+     "inverse": false
+    },
+    {
+     "u": 256242712,
+     "v": 348206767,
+     "rue": "Rue Hémet",
+     "inverse": true
+    },
+    {
+     "u": 348206767,
+     "v": 256242598,
+     "rue": "Rue Hémet",
+     "inverse": true
+    },
+    {
+     "u": 255094434,
+     "v": 255094446,
+     "rue": "Rue Lécuyer",
+     "inverse": true
+    },
+    {
+     "u": 255094446,
+     "v": 255094444,
+     "rue": "Rue Lécuyer",
+     "inverse": true
+    },
+    {
+     "u": 256241718,
+     "v": 256241291,
+     "rue": "Rue de la Courneuve",
+     "inverse": true
+    },
+    {
+     "u": 348206847,
+     "v": 256241718,
+     "rue": "Rue de la Courneuve",
+     "inverse": true
+    },
+    {
+     "u": 348206847,
+     "v": 348206496,
+     "rue": "Rue de la Courneuve",
+     "inverse": false
+    },
+    {
+     "u": 7832082295,
+     "v": 256325225,
+     "rue": "Rue des Écoles",
+     "inverse": true
+    },
+    {
+     "u": 256325225,
+     "v": 256325469,
+     "rue": "Rue des Écoles",
+     "inverse": true
+    },
+    {
+     "u": 256325469,
+     "v": 256325468,
+     "rue": "Rue des Écoles",
+     "inverse": true
+    },
+    {
+     "u": 256242466,
+     "v": 634984019,
+     "rue": "Rue du Buisson",
+     "inverse": true
+    },
+    {
+     "u": 256242379,
+     "v": 668047285,
+     "rue": "Rue du Long Sentier",
+     "inverse": true
+    }
+   ]
+  }
+ ]
+}
