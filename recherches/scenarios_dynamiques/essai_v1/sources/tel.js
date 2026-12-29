@@ -1,0 +1,4 @@
+// une recalculation (3 vagues) sur 1 tirage dans Chromium, processeur normal puis ralenti 4x et 6x
+const {chromium}=require('playwright'),fs=require('fs'),L=require('./dyn/lib');(async()=>{const M=L.moteur(0),b=await chromium.launch(),p=await b.newPage();await p.setContent('<p>x</p>');
+await p.evaluate(([s,S,n])=>{window.M=new Function(s+';return createTrafficEngine')()(S,n)},[fs.readFileSync('dyn/moteur.js','utf8'),M.S,M.d.cat.length]);const c=await p.context().newCDPSession(p);
+for(const r of[1,4,6]){await c.send('Emulation.setCPUThrottlingRate',{rate:r});console.log('x'+r,await p.evaluate(()=>{const o=[];for(let i=0;i<2;i++){const t=performance.now();M.planSensUniques({rep:true,parvis:true,bus:true});o.push(Math.round(performance.now()-t))}return o}),'ms par tirage')}await b.close()})()

@@ -1,0 +1,5 @@
+niveau;nom;texte;trajets_max_pct;rues_max;filtres_max;v20_max;repere;pourquoi
+1;Léger;Quelques sens uniques, sans allonger les trajets.;1;6;0;0;6||0;Sous le seuil de 1,5 % déjà utilisé par l'outil pour dire que les trajets s'allongent. Moitié des 12 rues étudiées.
+2;Modéré;Davantage de sens uniques, 20 km/h près des écoles si c'est utile.;3;12;0;1;12||0;Choix de l'outil : environ 1 % au-dessus de ce que coûtent les 12 rues seules (+1,7 %).
+3;Ambitieux;Sens uniques et 20 km/h, plus quelques filtres modaux si c'est utile.;8;12;8;2;12||2;Choix de l'outil : couvre les 12 rues avec 20 km/h (+4,9 %) et avec les filtres d'un quartier en plus (+7,3 %).
+4;Très ambitieux;Sens uniques, 20 km/h et de nombreux filtres modaux. Les habitants font de vrais détours en voiture.;20;12;20;2;12|3+5|2;Choix de l'outil : couvre les filtres de deux quartiers avec 20 km/h (+19,6 %).

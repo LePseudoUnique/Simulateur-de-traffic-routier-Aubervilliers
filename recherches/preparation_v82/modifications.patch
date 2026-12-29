@@ -1,0 +1,1618 @@
+diff --git a/methode_commerces.md b/methode_commerces.md
+index 67bf0ad..86e1ecd 100644
+--- a/methode_commerces.md
++++ b/methode_commerces.md
+@@ -40,6 +40,8 @@ Un repère local : la partie est de la rue du Moutier est piétonne depuis [les
+ 
+ Demander à quelques commerçants quelle part de leurs clients vient à pied, en transport ou en voiture. Puis comparer les ventes avant et après, avec des rues témoins, si un aménagement est réalisé.
+ 
+-## Affichage (v75)
++## Affichage (v82)
+ 
+-Sous la carte, le bilan n'est chiffré que si plus de commerces ont une rue plus calme que plus chargée. Sinon, la page affiche « Commerces : voir le détail ». Le tableau complet, hausses et baisses, est toujours dans l'onglet Commerces. La règle suit aussi les rues modifiées et les plans actualisés. Avec les 12 rues, ville d'aujourd'hui, en pointe : 23 commerces dans une rue plus calme, 41 dans une rue plus chargée.
++La première page ne donne plus aucun bilan des commerces, que le résultat soit bon ou mauvais (choix de Léo, 27 décembre 2026). De la v75 à la v81, le bilan n'était chiffré que s'il était favorable : c'était une présentation trompeuse.
++
++Le lien « Commerces : voir le détail » est toujours là. Il ouvre le tableau complet, hausses et baisses, dans l'onglet Commerces. Contrôles : `sources/tests/moi.js` et `sources/tests/partage.js`.
+diff --git a/methode_partage_et_fiche.md b/methode_partage_et_fiche.md
+new file mode 100644
+index 0000000..4d22c9b
+--- /dev/null
++++ b/methode_partage_et_fiche.md
+@@ -0,0 +1,23 @@
++# Partager un scénario et imprimer une fiche (v82)
++
++Bouton « Partager », en haut de la page.
++
++## Le lien
++
++Il contient seulement : la version, la situation de la ville, le plan, le moment de la journée, les projets ajoutés (avenue de la République, ligne 15), les réglages et les rues modifiées à la main.
++
++**Jamais d'adresse.** Les textes tapés dans « Ma rue » et « Mon trajet » sont gardés à part, dans `page/moi.js`. `page/partage.js` ne les lit pas.
++
++- Si l'outil est en ligne, c'est une adresse web complète. Tout est après le signe `#`, une partie que le navigateur n'envoie pas au serveur (RFC 3986, section 3.5 : https://www.rfc-editor.org/rfc/rfc3986#section-3.5).
++- Si l'outil est ouvert comme un fichier, c'est un code court, à envoyer avec le fichier. La personne le colle dans « Ouvrir un scénario reçu ».
++- Chaque valeur reçue est vérifiée. Une valeur inconnue est ignorée, et la page le dit.
++- Un plan recalculé par « Actualiser » n'est repris que dans la même version : les numéros de rues changent d'une version à l'autre.
++- Les chiffres sont recalculés à l'ouverture. Une autre version de l'outil peut donc donner d'autres chiffres.
++
++Pour ajouter un réglage au lien : une ligne dans `lienCode()` et une dans `lienLire()`.
++
++## La fiche
++
++Une page A4 : le plan, la carte de la ville, les chiffres avec leur marge, les rues modifiées, les contreparties, les rues qui se chargent et s'allègent le plus, et ce qu'il faut savoir sur la fiabilité. Elle reprend les chiffres de la page affichée, sans autre calcul. Si le texte est trop long, elle est un peu réduite. Les listes trop longues finissent par « et N de plus ».
++
++Contrôle : `sources/tests/partage.js` (`PARTIE=1` à `4` pour lancer les parties en parallèle) : tous les plans dans les trois situations, une seule page A4, aucune adresse, liens abîmés refusés, téléphone.
+diff --git a/methode_types_de_rues.md b/methode_types_de_rues.md
+new file mode 100644
+index 0000000..d929843
+--- /dev/null
++++ b/methode_types_de_rues.md
+@@ -0,0 +1,33 @@
++# Les grands axes d'abord (v82)
++
++Demande de Léo du 27 décembre 2026 : le trafic doit aller sur les grands axes avant les rues de quartier, car une avenue supporte bien mieux d'être chargée qu'une petite rue. L'outil le dit maintenant, et montre si le plan affiché va dans ce sens.
++
++## Les trois types
++
++| Type | Définition | Longueur (v79) | Capacité dans le modèle, par sens, rue à double sens |
++|---|---|---|---|
++| Grands axes | rues classées « grand axe » dans le modèle, hors A86 | 17 km | 850 voitures par heure |
++| Rues collectrices | relient un quartier à un grand axe | 6 km | 600 |
++| Petites rues | toutes les autres | 48 km | 300 |
++
++Capacité : valeur du milieu, pondérée par la longueur, avant l'effet des feux. Celles des rues locales viennent de MATSim (600 voitures par heure et par voie). Le partage en deux d'une rue étroite à double sens est une hypothèse. Source et détail : `methode_feux.md` et l'onglet « Sources ».
++
++Quand une rue est pleine, le modèle y fait rouler environ 4,6 fois plus lentement si elle est petite, et 1,9 fois sur un grand axe, hors feux. La page recalcule ces nombres à partir de ses propres réglages.
++
++## Où c'est affiché
++
++- Première page : l'évolution sur les grands axes et les rues collectrices, sous celle des petites rues.
++- « Voir le détail », partie « Où roulent les voitures » : kilomètres avant et après, %, marge, et une phrase qui dit si le plan va dans le sens du principe.
++- Fiche imprimée et onglet « Guide ».
++
++La phrase dépend seulement des effets nets (même règle que partout). Petites rues en baisse nette : le principe est respecté. En hausse nette : c'est contraire au principe. Sinon : le principe n'est pas atteint.
++
++**Une hausse sur les grands axes n'est plus comptée comme un défaut** dans « Gains et contreparties ». Elle est affichée à part. Elle a quand même un coût pour ceux qui y habitent, et la page le dit.
++
++Le choix des plans, lui, ne change pas ici.
++
++## Les pourcentages
++
++Chaque « de X à Y voitures » a son %. Un astérisque prévient quand la rue avait moins de 50 voitures par heure au départ, car le % y grossit vite. Sous 5 voitures, aucun % : « presque vide avant ».
++
++Contrôle : `sources/tests/types.js`.
+diff --git a/sources/construire.sh b/sources/construire.sh
+index efa2a15..6cfe5ee 100644
+--- a/sources/construire.sh
++++ b/sources/construire.sh
+@@ -3,6 +3,7 @@ set -e; H="$(cd "$(dirname "$0")"; pwd)"; T="$(mktemp -d)"
+ python3 "$H/plan2/donnees66.py" "$H/donnees_etats.json" "$H/quartiers_par_troncon.json" "$T/a.json"
+ python3 "$H/donnees67.py" "$T/a.json" "$H/quartiers_67.json" "$T/b.json"
+ python3 "$H/donnees.py" "$T/b.json" "$H/troncons_bus.json" "$H/donnees_page.json" "$H/../calcul/rues_hors_plan.csv"
++python3 "$H/textes.py" "$H/donnees_page.json" "$H/../calcul"
+ node "$H/fiabilite.js" "$H/donnees_page.json" "$H/moteur.js" "$H/../calcul" "$H/../tirages" "$H/../fiabilite_par_comptage.csv"
+ node "$H/depart.js" "$H/donnees_page.json" "$H/moteur.js"
+ python3 "$H/assemble.py" "$H/donnees_page.json" "$H/moteur.js" "$1"; rm -r "$T"
+diff --git a/sources/donnees.py b/sources/donnees.py
+index e57d192..e938693 100644
+--- a/sources/donnees.py
++++ b/sources/donnees.py
+@@ -2,7 +2,7 @@
+ import json,sys,os
+ d=json.load(open(sys.argv[1]));t=set(json.load(open(sys.argv[2]))['troncons'])
+ d['bouchonsMesures']=[i for i,c in enumerate(d['cat']) if c['id'] in t];assert len(d['bouchonsMesures'])>.95*len(t)
+-d['guide']=d['guide'].replace('v69','v73')
++d.pop('guide',None)   # v82 : le guide est écrit dans page/guide.js, avec les valeurs du modèle
+ d.pop('planRep',None);d.pop('etudePlan',None)   # remplacés par le calcul en direct (optim.js)
+ # rues trop circulées selon les comptages : jamais proposées par « Actualiser »
+ import csv
+diff --git a/sources/page/base.js b/sources/page/base.js
+index a9e9cd4..4af712f 100644
+--- a/sources/page/base.js
++++ b/sources/page/base.js
+@@ -10,6 +10,10 @@ const sg = (x, d = 0) => {
+   const r = +(+x).toFixed(d);
+   return (r > 0 ? '+' : '') + nf(r, d);
+ };
++/* évolution d'une rue en % (v82, demande de Léo : le % partout). Un astérisque si elle avait peu de voitures au départ (seuil PEU, comme la carte) : le % y grossit vite. */
++const evoR = (a, b) => (a < 5 ? 'presque vide avant' : pct(100 * (b / a - 1)) + (a < PEU ? ' *' : '')),
++  NOTE_PEU = () => `* Moins de ${PEU} voitures par heure au départ : un petit écart donne vite un grand pourcentage.`,
++  notePeu = l => (l.some(v => v[1] >= 5 && v[1] < PEU) ? NOTE_PEU() : '');
+ const pct = x => (Math.abs(x) < 0.05 ? '0 %' : sg(x, Math.abs(x) < 10 ? 1 : 0) + ' %');
+ const vh = x => (Math.abs(x) < 0.05 ? '0' : Math.abs(x) < 10 ? nf(x, 1) : nf(x));
+ /* couleurs du style : lues une fois par thème, car chaque lecture oblige le navigateur à recalculer la page (v77). theme() vide cette mémoire. */
+diff --git a/sources/page/bilan.js b/sources/page/bilan.js
+index db4e569..7c535fc 100644
+--- a/sources/page/bilan.js
++++ b/sources/page/bilan.js
+@@ -4,7 +4,7 @@ const CAS = NOMC;
+ const IK = [
+   ['loc', 'Voitures dans les petites rues', -1, 'km parcourus'],
+   ['coll', 'Voitures dans les rues collectrices', -1, 'km parcourus'],
+-  ['axe', 'Voitures sur les grands axes', -1, 'km parcourus'],
++  ['axe', 'Voitures sur les grands axes', 0, 'km parcourus'] /* v82 : ni bien ni mal, c'est là que le trafic doit aller */,
+   ['q', 'Transit dans les rues de quartier', -1, 'km parcourus'],
+   ['vcom', 'Voitures dans la ville', -1, ''],
+   ['int', 'Durée des trajets en voiture dans la ville', -1, ''],
+@@ -42,11 +42,11 @@ function bilan() {
+       : '';
+   const o = IN[S.prd === 'offpeak' ? 'off' : 'pk'][c],
+     G = { 1: [], '-1': [], 0: [] };
+-  IK.forEach(k => G[sens(o[k[0]], k[2])].push(k));
++  IK.filter(k => k[2]).forEach(k => G[sens(o[k[0]], k[2])].push(k));
+   const li = k =>
+       `<li><b>${k.length > 4 ? pair(o, k) : pv(o[k[0]], k)}</b><span>${k[1]}${k.length < 5 && k[3] ? ` (${k[3]})` : ''}${k[0] === 'ed' ? `, sur ${IN.ecoles}` : ''}</span></li>`,
+     b = (t, l, cl) => `<section class="${cl}"><h3>${t}</h3>${l.length ? `<ul>${l.map(li).join('')}</ul>` : '<p>Rien de net.</p>'}</section>`;
+-  return `<h2>Gains et contreparties</h2><p>${relI('ko', 14)} Simples estimations du modèle, moyenne de ${IN.n} tirages. Un effet est dit net si au moins 8 tirages sur 10 vont dans le même sens et si l\'effet dépasse sa marge (±).</p><div class="bil">${b("Ce qui s'améliore", G[1], 'dn')}${b('Ce qui se dégrade', G[-1], 'up')}</div>${G[0].length ? `<details class="src"><summary>Pas d'effet net (${G[0].length})</summary><ul class="bn">${G[0].map(li).join('')}</ul></details>` : ''}
++  return `<h2>Gains et contreparties</h2><p>${relI('ko', 14)} Simples estimations du modèle, moyenne de ${IN.n} tirages. Un effet est dit net si au moins 8 tirages sur 10 vont dans le même sens et si l\'effet dépasse sa marge (±).</p><div class="bil">${b("Ce qui s'améliore", G[1], 'dn')}${b('Ce qui se dégrade', G[-1], 'up')}</div>${G[0].length ? `<details class="src"><summary>Pas d'effet net (${G[0].length})</summary><ul class="bn">${G[0].map(li).join('')}</ul></details>` : ''}<p><b>${pv(o.axe, IK.find(k => k[0] === 'axe'))}</b> de voitures sur les grands axes. Ce n'est compté ni comme un gain ni comme un défaut\u00a0: c'est là que le trafic doit aller.</p>
+  <h3>Repères sur la sécurité</h3><p>${relI('ok', 14)} De ${IN.ans[0]} à ${IN.ans[1]}, ${nf(IN.victimes20)} des ${nf(IN.victimes)} victimes d'accidents l'ont été dans les rues prévues à 20 km/h.</p><p>${relI('mid', 14)} À Londres, les quartiers à trafic limité ont eu 35 % de blessés en moins, sans hausse nette sur les rues voisines (<a href="https://researchonline.lshtm.ac.uk/id/eprint/4676732" target="_blank" rel="noopener">étude 2012-2024</a>). Ce résultat ne se transpose pas directement à Aubervilliers.</p>`;
+ }
+ const tqv = x => (x[1] > 50 ? 'trop variable' : pct(x[0]) + ' ± ' + nf(x[1]));
+diff --git a/sources/page/carte.js b/sources/page/carte.js
+index 81be9d5..c685d09 100644
+--- a/sources/page/carte.js
++++ b/sources/page/carte.js
+@@ -322,7 +322,7 @@ const PEU = 50,
+       ? { v: sg((100 * d) / a, 0) + ' %', s: `de voitures, soit ${n} de ${d < 0 ? 'moins' : 'plus'} par heure`, k }
+       : {
+           v: sg(d, Math.abs(d) < 10 ? 1 : 0),
+-          s: `${u ? 'voitures' : 'voiture'} par heure. ${b >= PEU ? 'La rue était presque vide' : 'La rue reste peu circulée'}, un pourcentage serait trompeur.`,
++          s: `${u ? 'voitures' : 'voiture'} par heure${a >= 5 ? `, soit ${pct((100 * d) / a)}. ${b >= PEU ? 'La rue avait peu de voitures' : 'La rue reste peu circulée'} : le pourcentage est à lire avec prudence.` : '. La rue était presque vide.'}`,
+           k,
+           peu: 1,
+         };
+diff --git a/sources/page/commerces.js b/sources/page/commerces.js
+index 7272326..289272b 100644
+--- a/sources/page/commerces.js
++++ b/sources/page/commerces.js
+@@ -126,7 +126,7 @@ function comPane() {
+             .filter(q => q.calme + q.charge + q.flou)
+             .map(q => tr(esc(q.nom), q.n, q.calme || '', q.charge || '', q.flou || '')),
+         ) +
+-        "<p>Toutes les rues où au moins un commerce est concerné. Sous la carte, le bilan des commerces n'est chiffré que si plus de commerces ont une rue plus calme que plus chargée. Sinon, un lien mène ici.</p>"
++        "<p>Toutes les rues où au moins un commerce est concerné.</p>"
+       : '<p>Choisissez un aménagement pour voir les rues qui changent.</p>') +
+     `<p>Une rue compte comme plus calme ou plus chargée à partir de 20 % d'écart, et seulement au-dessus de 50 voitures par heure. Ces deux seuils sont des choix.</p>
+  <h2>Pourquoi ne pas chiffrer les ventes</h2><p>Les études faites ailleurs trouvent des baisses, des hausses ou aucun effet net. Exemples : ${A('https://council.vancouver.ca/20110728/documents/penv3-BusinessImpactStudyReportDowntownSeparatedBicycleLanes-StantecReport.pdf', 'Vancouver')}, ${A('https://senseable.mit.edu/papers/pdf/20211028_Yoshimura-etal_StreetPedestrianization_Cities.pdf', 'Espagne')}, ${A('https://www.zukunft-nachhaltige-mobilitaet.de/wp-content/uploads/2020/10/Arancibia-et-al.-2019_Measuring-the-Local-Economic-Impacts-of-Replacing-On-Street-Parking-With-Bike-Lanes.pdf', 'Toronto et New York')}. Aucune ne porte sur une ville comme Aubervilliers. Leurs résultats sont détaillés dans la note methode_commerces.md. Demander aux commerçants comment viennent leurs clients serait le meilleur moyen d'en savoir plus.</p>
+diff --git a/sources/page/couches.js b/sources/page/couches.js
+index 82a9bb9..cade44d 100644
+--- a/sources/page/couches.js
++++ b/sources/page/couches.js
+@@ -298,12 +298,12 @@ map.on('mousemove', e => {
+   }
+   const c = C[i];
+   let t = '<b>' + esc(c.nom === '(sans nom)' ? 'Voie sans nom' : c.nom) + '</b>';
+-  if (B && S.lens === 'trafic') t += S.rid ? `<br>${vh(flow(i, 1))} → ${vh(flow(i))} véh/h` : `<br>${vh(flow(i))} véh/h`;
++  if (B && S.lens === 'trafic') t += S.rid ? `<br>${vh(flow(i, 1))} → ${vh(flow(i))} véh/h${flow(i, 1) >= 5 ? ` (${pct(100 * (flow(i) / flow(i, 1) - 1))})` : ''}` : `<br>${vh(flow(i))} véh/h`;
+   if (B && S.lens === 'delta') {
+     const a = flow(i, 1),
+       b = flow(i),
+       x = evo(a, b);
+-    t += x.peu ? `<br>${vh(a)} → ${vh(b)} véh/h` : `<br><b>${x.v}</b> de trafic<br>${vh(a)} → ${vh(b)} véh/h`;
++    t += x.peu ? `<br>${vh(a)} → ${vh(b)} véh/h${a >= 5 ? ` (${pct(100 * (b / a - 1))})` : ''}` : `<br><b>${x.v}</b> de trafic<br>${vh(a)} → ${vh(b)} véh/h`;
+   }
+   if (B && S.lens === 'bou') t += bouTip(i);
+   if (S.lens === 'enjeu') t += `<br>Enjeu ${nf(c.enjeu)}/100`;
+diff --git a/sources/page/depart.js b/sources/page/depart.js
+index adb4a6f..a19e4eb 100644
+--- a/sources/page/depart.js
++++ b/sources/page/depart.js
+@@ -22,6 +22,8 @@ const start = d => {
+     Object.assign(S, d.S, { sel: null });
+     situation(S.sit);
+   }
++  const lien = lienLire(location.hash);
++  if (lien) lienPoser(lien);
+   ask();
+   lens();
+   drawBase();
+@@ -32,6 +34,7 @@ const start = d => {
+   requestAnimationFrame(() => {
+     map.invalidateSize();
+     home();
++    if (lien) lienSuite(lien);
+   });
+ };
+ const hot = window.claude?.hot;
+diff --git a/sources/page/detail.js b/sources/page/detail.js
+index 686b6ba..dbe3b8b 100644
+--- a/sources/page/detail.js
++++ b/sources/page/detail.js
+@@ -55,6 +55,7 @@ function pane() {
+         bilan() +
+         (changed()
+           ? contrePane(contreparties(effets())) +
++            typesPane() +
+             ruesPane() +
+             '<h2>Les trois objectifs</h2>' +
+             tb(th('Objectif', 'Verdict'), [
+@@ -113,7 +114,7 @@ function pane() {
+             const f = x => Math.max(0, x.times[i] - x.timesVide[i]),
+               a = f(r),
+               b = f(e);
+-            return tr(n, sec(a), sec(b), (b - a < 0 ? '−' : '+') + sec(Math.abs(b - a)));
++            return tr(n, sec(a), sec(b), (b - a < 0 ? '−' : '+') + sec(Math.abs(b - a)) + (a >= 1 ? `, <b>${pct(100 * (b / a - 1))}</b>` : ''));
+           }),
+         ) +
+         '<h2>Durée des trajets en voiture</h2>' +
+@@ -221,6 +222,7 @@ function pane() {
+           th('Aménagement', 'Tient dans', 'Avis'),
+           ORD.map(i => tr(COURT[i], nf(q.by_sc[i].glob_pct) + ' % des cas', esc(q.by_sc[i].tag.toLowerCase()))),
+         ) +
++        solPane(q) +
+         (q.jeux
+           ? '<p>Transit dans les rues de quartier, puis durée des trajets en ville, avec chaque hypothèse.</p>' +
+             tb(
+@@ -311,9 +313,7 @@ function pane() {
+   if (tab === 'jour') h = jPane();
+   if (tab === 'gui')
+     h =
+-      '<h2>Comment le modèle calcule</h2><p>Texte du script de calcul. Les commerces sont expliqués dans l\'onglet Commerces.</p><div id="guide">' +
+-      D.guide +
+-      '</div>';
++      guidePane();
+   if (tab === 'reg')
+     h =
+       (NV
+@@ -343,7 +343,7 @@ function pane() {
+           return (
+             `<h2>${t} ${a.filter(c => c.ok).length} sur ${a.length}</h2>` +
+             a
+-              .map(c => `<details class="src"><summary>${c.ok ? 'Réussi' : 'Échoué'} : ${esc(c.label)}</summary><p>${esc(c.detail)}</p></details>`)
++              .map(c => `<details class="src"><summary>${c.ok ? 'Réussi' : 'Échoué'} : ${esc(c.label)}</summary><p>${esc(c.detail)}</p>${c.pourquoi ? `<p><b>Ce que cela veut dire.</b> ${esc(c.pourquoi)}</p>` : ''}</details>`)
+               .join('')
+           );
+         })
+@@ -353,6 +353,12 @@ function pane() {
+ $('pane').onclick = e => {
+   const b = e.target.closest('button');
+   if (!b) return;
++  if (b.dataset.t) {
++    tab = b.dataset.t;
++    pane();
++    $('pane').scrollTop = 0;
++    return;
++  }
+   if (b.dataset.rue) {
+     $('dlg').close();
+     open_(+b.dataset.rue, true);
+diff --git a/sources/page/fiche.js b/sources/page/fiche.js
+index 901a32e..64b9fb2 100644
+--- a/sources/page/fiche.js
++++ b/sources/page/fiche.js
+@@ -96,7 +96,7 @@ function card() {
+     });
+     const L_ = Object.entries(m).map(([n, v]) => [n, ...v]),
+       row = (x, k) =>
+-        `<button class="go" data-go="${x[2]}"><span>${esc(x[0])}</span><span class="ev"><b class="${k}">${(z => (z.peu ? z.v + ' véh/h' : z.v))(evo(flow(x[2], 1), flow(x[2])))}</b><small>${vh(flow(x[2], 1))} → ${vh(flow(x[2]))}</small></span></button>`;
++        `<button class="go" data-go="${x[2]}"><span>${esc(x[0])}</span><span class="ev"><b class="${k}">${(z => (z.peu ? z.v + ' véh/h' : z.v))(evo(flow(x[2], 1), flow(x[2])))}</b><small>${vh(flow(x[2], 1))} → ${vh(flow(x[2]))}${flow(x[2], 1) >= 5 && flow(x[2], 1) < PEU ? `, ${pct(100 * (flow(x[2]) / flow(x[2], 1) - 1))}` : ''}</small></span></button>`;
+     const dn = L_.filter(x => x[1] < 0)
+         .sort((p, q) => p[1] - q[1])
+         .slice(0, 3),
+diff --git a/sources/page/guide.js b/sources/page/guide.js
+new file mode 100644
+index 0000000..bf593ff
+--- /dev/null
++++ b/sources/page/guide.js
+@@ -0,0 +1,47 @@
++/* ---------- guide : comment le modèle calcule (v82) ----------
++   Les nombres viennent des réglages du modèle (D.sim.params), du plan et des résultats. Pour ajouter un point : une ligne dans la liste. */
++function guidePane() {
++  const p = NS,
++    od = D.sim.od,
++    pc = x => nf(100 * x) + ' %',
++    guide = od.transit_pur.reduce((s, x) => s + (x[7] ? x[6] : 0), 0) / od.transit_pur.reduce((s, x) => s + x[6], 0),
++    local = p.local_ref_equiv_units * p.peak_demand_factor * p.demand_scale_h,
++    velo = i => NV.ordre.map(k => nf(NV.cibles_interne_pct[k][i], NV.cibles_interne_pct[k][i] % 1 ? 1 : 0)),
++    fv = i => ((a) => `${a[1]} %, entre ${a[0]} et ${a[2]} % selon l'hypothèse`)(velo(i)),
++    evap = D.sim.audit.checks.find(c => c.id.startsWith('I12'))?.detail || '';
++  const L = [
++    ['Les trajets', `Le modèle ne suit pas de vraies voitures. Il crée des trajets types à partir du recensement et de l'enquête régionale sur les déplacements. À l'heure de pointe, environ ${nf(Math.round(local / 100) * 100)} trajets par heure partent d'Aubervilliers, y arrivent ou restent dans la ville. Le trafic de passage s'y ajoute. Il est réglé pour se rapprocher des comptages réels et des volumes de l'étude Systra.`],
++    ['Le choix de la route', `Chaque voiture prend le trajet le plus rapide. Comme les voitures se gênent entre elles, le calcul est refait ${p.bpr_iters} fois, jusqu'à un équilibre. Les conducteurs préfèrent un peu les grands axes. Pour le trafic de passage, environ ${pc(guide)} des conducteurs suivent un GPS et coupent plus facilement par les petites rues : c'est une hypothèse, sans mesure publique.`],
++    ["Les grands axes d'abord", `${PRINCIPE} Dans le modèle, une petite rue à double sens accepte environ ${nf(capType('loc')[0])} voitures par heure et par sens, un grand axe environ ${nf(capType('axe')[0])}, avant l'effet des feux. Quand elle est pleine, on roule environ ${nf(plein(0), 1)} fois plus lentement dans une petite rue, et ${nf(plein(1), 1)} fois sur un grand axe. Une voiture peut quand même couper par une petite rue si elle y gagne du temps : c'est ce que les plans cherchent à éviter. L'onglet « Résultats » compare les trois types de rue.`],
++    ['Les bouchons et les feux', `Une rue ralentit quand elle se remplit, et plus vite si elle est étroite et à double sens. Chaque feu a un cycle de ${nf(p.feu_cycle_s)} secondes, partagé selon le trafic. Une file trop longue bloque le carrefour précédent. Les retards sont comparés aux horaires des bus.`],
++    ['Les sens uniques', `${rueB(PB())} rues locales passent en sens unique ou changent de sens dans le plan affiché par défaut ou choisi. Le plan a été trouvé par essais successifs. Il ne touche aucune rue de bus et n'isole aucun carrefour. Les vélos gardent le double sens.`],
++    ['Les filtres modaux', `Un filtre laisse passer les vélos, les piétons, les bus et les secours, mais pas les voitures. Le grand plan compte ${nF} filtres, le plan léger ${nE}. Dans les quartiers traités, aucun trajet en voiture par les petites rues ne relie plus deux grands axes. Chaque adresse reste accessible.`],
++    ['Les trajets qui passent au vélo', `Quand les rues sont plus calmes, une partie des trajets dans la ville quitte la voiture. Report visé avec les sens uniques : ${fv(1)}. Avec les filtres : ${fv(2)}. Ces valeurs sont des hypothèses. Elles se changent dans « Réglages et contrôles ».`],
++    ['Les conducteurs qui renoncent', `Si traverser la ville prend au moins ${pc(p.evap_trigger_pen)} de temps en plus, le modèle peut retirer une partie du trafic de passage : jusqu'à ${pc(p.evap_cairns_rate)} du trafic touché, d'après une synthèse d'études (Cairns, 2002). ${/ 0\.0 % du transit/.test(evap) ? 'Aucun plan publié n\'atteint ce seuil : cet effet y est nul.' : ''}`],
++    ['La ligne 15', `Hypothèse pour 2031 : le métro prend jusqu'à ${pc(p.l15_max_capture[0])} du trafic de passage et ${pc(p.l15_max_capture[1])} des trajets entrants et sortants, seulement pour les trajets est-ouest proches des gares. Les autres trajets changent peu.`],
++    ["Le projet avenue de la République", "Une file vers les Quatre-Chemins, un couloir de bus en face et une piste cyclable. Le centre piéton, avec détour par la rue Ferragus, vient de l'étude Systra, pas du Département."],
++    ['Plusieurs tirages', `Les trajets types sont tirés au sort. Les plans publiés sont calculés sur ${D.sit.n} tirages. La marge (±) montre l'écart entre ces tirages. Elle ne couvre pas toutes les erreurs du modèle. Avec une rue modifiée, il n'y a qu'un tirage.`],
++    ["Le score d'enjeu", "Il va de 0 à 100 : gravité des accidents proches (45 points au plus), transit actuel (25) et écoles ou parcs proches (30)."],
++  ];
++  return (
++    `<h2>Comment le modèle calcule</h2><p>L'outil compare deux situations, avant et après. Il donne des ordres de grandeur, pas une prévision exacte pour une rue.</p><div id="guide">${L.map(([t, x]) => `<div><h3>${t}</h3><p>${x}</p></div>`).join('')}</div>` +
++    `<h2>Pour aller plus loin</h2><p><button class="lk" data-t="cnt">Le modèle face aux comptages</button>, <button class="lk" data-t="src">les sources</button>, <button class="lk" data-t="reg">les contrôles automatiques</button>, <button class="lk" data-t="com">les commerces</button>.</p>`
++  );
++}
++/* solidité, objectif par objectif : le critère ne change pas, on montre seulement lequel échoue (v82) */
++function solPane(q) {
++  const l = q.jeux ? c => q.jeux.map(j => j.r[c].int[0]) : null,
++    dur = c => [Math.min(...l(c)), Math.max(...l(c))].map(pct).join(' à '),
++    A = (u, t) => `<a href="${u}" target="_blank" rel="noopener" style="color:var(--link)">${t}</a>`,
++    p = x => nf(x) + ' %';
++  return (
++    '<h3>Quel objectif échoue</h3><p>Part des jeux d\'hypothèses où chaque objectif est atteint, pris séparément.</p>' +
++    tb(
++      th('Aménagement', 'Moins de transit dans les quartiers', 'Transit découragé', 'Durée des trajets préservée', ...(l ? ['Durée des trajets en ville'] : [])),
++      ORD.filter(i => q.by_sc[i]).map(i => tr(COURT[i], p(q.by_sc[i].q_pct), p(q.by_sc[i].tr_pct), p(q.by_sc[i].hab_pct), ...(l ? [dur(i)] : []))),
++    ) +
++    (l
++      ? `<p><b>Pourquoi les filtres échouent.</b> Des trajets en voiture un peu plus longs font partie du principe : ${A('https://www.livingstreets.org.uk/media/smynmwyj/lcc021-low-traffic-neighbourhoods-detail-v9.pdf', 'le guide de Living Streets et de la London Cycling Campaign')} parle de détours légers, qui découragent la voiture. Ici, avec ${nF} filtres, l'allongement est bien plus fort : ${dur(2)}. C'est une vraie contrepartie pour les habitants qui ont besoin de leur voiture. L'objectif reste donc le même pour tous les plans, et l'échec reste affiché.</p>`
++      : '')
++  );
++}
+diff --git a/sources/page/imprimer.js b/sources/page/imprimer.js
+new file mode 100644
+index 0000000..fac9da3
+--- /dev/null
++++ b/sources/page/imprimer.js
+@@ -0,0 +1,200 @@
++/* ---------- fiche imprimable d'une page (v82) ----------
++   Elle est refaite à chaque impression, avec le scénario affiché. La carte est dessinée exprès (SVG), toujours sur la ville entière et en couleurs claires.
++   Elle n'affiche ni l'adresse ni le trajet saisis par un habitant. Contrôle : tests/partage.js (une seule page A4 pour tous les plans). */
++const IMP = { l: 460, h: 440, rues: 60, regles: 14, liste: 5 }; /* carte en points ; nombres de lignes au plus */
++/* rues changées par le plan : une ligne par rue, avec le même numéro sur la carte */
++function impPlan() {
++  const m = new Map(),
++    ajout = (nom, quoi, c, subst) => {
++      const o = m.get(nom) || { nom, quoi, pts: [], subst: false };
++      if (!o.quoi.includes(quoi)) o.quoi += ' et ' + quoi;
++      o.pts.push(c);
++      o.subst ||= !!subst;
++      m.set(nom, o);
++    },
++    SU = new Set(D.subst || []);
++  if (S.sc === 1)
++    (recal() ? S.plan.brins : PB())
++      .filter(e => e >= 0)
++      .forEach(e => {
++        const c = C[catB(e)]?.coords || [D.sim.nodes[E0[e][0]], D.sim.nodes[E0[e][1]]];
++        ajout(nomB(e), INV(e) ? 'sens inversé' : 'sens unique', c, SU.has(nomB(e)));
++      });
++  if (S.sc >= 2) {
++    duPlan(D.plan.filtres).forEach(x => ajout(x.rue, 'filtre', [x.c], x.subst));
++    duPlan(D.plan.double_sens).forEach(x => ajout(x.rue, 'double sens', x.c));
++  }
++  return [...m.values()].sort((a, b) => a.nom.localeCompare(b.nom, 'fr')).map((x, i) => ({ ...x, n: i + 1 }));
++}
++function impCarte(plan) {
++  const la = D.comm.map(p => p[0]),
++    lo = D.comm.map(p => p[1]),
++    k = Math.cos((48.914 * Math.PI) / 180),
++    b = [Math.min(...lo), Math.max(...lo), Math.min(...la), Math.max(...la)],
++    z = Math.min((IMP.l - 16) / ((b[1] - b[0]) * k), (IMP.h - 16) / (b[3] - b[2])),
++    dx = (IMP.l - (b[1] - b[0]) * k * z) / 2,
++    dy = (IMP.h - (b[3] - b[2]) * z) / 2,
++    P = p => [+(dx + (p[1] - b[0]) * k * z).toFixed(1), +(dy + (b[3] - p[0]) * z).toFixed(1)],
++    T = c => 'M' + c.map(p => P(p).join(' ')).join('L'),
++    mil = c => (c.length > 2 ? c[c.length >> 1] : c.length === 2 ? [(c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2] : c[0]),
++    trait = (d, s) => `<path d="${d}" fill="none" stroke-linecap="round" stroke-linejoin="round" style="${s}"/>`,
++    aire = (l, s) => `<path d="${l.map(x => T(x.c || x) + 'Z').join('')}" style="${s}"/>`,
++    ville = C.filter(c => c._t);
++  let h =
++    aire([D.comm], 'fill:#fbfaf7;stroke:#77756e;stroke-dasharray:5 4') +
++    aire(D.parks, 'fill:#e2ecd8') +
++    aire(D.water, 'fill:#bfdcea') +
++    trait(ville.filter(c => !c.struct).map(c => T(c.coords)).join(''), 'stroke:#d3d1ca;stroke-width:1') +
++    trait(ville.filter(c => c.struct).map(c => T(c.coords)).join(''), 'stroke:#bdbbb3;stroke-width:2');
++  if (changed()) {
++    const sc = echD(B),
++      mini = Math.max(sc < 35 ? 0.25 : 1, sc * 0.05);
++    C.map((c, i) => [flow(i) - flow(i, 1), c])
++      .filter(x => x[1]._t && Math.abs(x[0]) >= mini)
++      .sort((p, q) => Math.abs(p[0]) - Math.abs(q[0]))
++      .forEach(([d, c]) => {
++        const n = Math.min(1, Math.abs(d) / sc);
++        h += trait(T(c.coords), `stroke:var(${d < 0 ? '--less' : '--more'});stroke-width:${(1.2 + 5.5 * n ** 0.6).toFixed(1)};opacity:${(0.4 + 0.55 * n ** 0.5).toFixed(2)}`);
++      });
++  } else {
++    const mx = echT(B);
++    C.map((c, i) => [flow(i), c])
++      .filter(x => x[1]._t && x[0] > 1)
++      .sort((p, q) => p[0] - q[0])
++      .forEach(([v, c]) => (h += trait(T(c.coords), `stroke:${v > mx / 4 ? '#131c46' : '#7d8db5'};stroke-width:${(0.8 + 5 * Math.sqrt(Math.min(1, v / mx))).toFixed(1)}`)));
++  }
++  ETS()
++    .filter(x => x.action === 'ferme')
++    .forEach(x => catE(x).forEach(i => (h += trait(T(C[i].coords), 'stroke:#c3161c;stroke-width:3.2;stroke-dasharray:1.5 4.5;stroke-linecap:butt'))));
++  S.rules.forEach(r => segDe(r).forEach(i => (h += trait(T(C[i].coords), 'stroke:#a87f00;stroke-width:3;stroke-dasharray:5 3'))));
++  const pris = [],
++    libre = (x, y, l, t) => !pris.some(p => Math.abs(p[0] - x) < (p[2] + l) / 2 && Math.abs(p[1] - y) < (p[3] + t) / 2),
++    rond = (c, t, f, enc = '#fff') => {
++      const [x, y] = P(c);
++      pris.push([x, y, 13, 13]);
++      h += `<g><circle cx="${x}" cy="${y}" r="6.6" style="fill:${f};stroke:#fff;stroke-width:1"/><text x="${x}" y="${y + 2.9}" text-anchor="middle" style="font-size:8px;font-weight:700;fill:${enc}">${t}</text></g>`;
++    };
++  plan.forEach(x => {
++    if (S.sc === 1) x.pts.forEach(c => (h += trait(T(c), 'stroke:#0b4da2;stroke-width:1.6')));
++    /* un seul numéro par rue si ses tronçons se touchent, un par filtre sinon */
++    let mis = 0;
++    x.pts.forEach(c => {
++      const q = P(mil(c));
++      if (!mis || libre(q[0], q[1], 13, 13)) {
++        if (S.sc !== 1 || !mis) rond(mil(c), x.n, '#0b4da2');
++        mis++;
++      }
++    });
++  });
++  S.rules.slice(0, 26).forEach((r, i) => rond(mil(C[idx[r.key]].coords), String.fromCharCode(65 + i), '#ffcf00', '#14181f'));
++  let n = 0;
++  for (const q of LN) {
++    if (n >= 9) break;
++    const t = q.n.replace('Avenue', 'Av.').replace('Boulevard', 'Bd'),
++      [x, y] = P(mil(q.c.coords)),
++      w = t.length * 4.2 + 4;
++    if (!q.s || x < w / 2 + 4 || x > IMP.l - w / 2 - 4 || !libre(x, y, w, 11)) continue;
++    pris.push([x, y, w, 11]);
++    h += `<text x="${x}" y="${y + 2.5}" text-anchor="middle" style="font-size:8px;font-weight:600;fill:#14181f;stroke:#fbfaf7;stroke-width:2.6;paint-order:stroke">${esc(t)}</text>`;
++    n++;
++  }
++  return `<svg viewBox="0 0 ${IMP.l} ${IMP.h}" role="img" aria-label="Carte du scénario">${h}</svg>`;
++}
++function impLegende(plan) {
++  const t = (c, w, x, d = '') => `<span><svg width="20" height="8"><path d="M1 4h18" style="stroke:${c};stroke-width:${w};${d}"/></svg>${x}</span>`;
++  return (
++    '<p class="ilg">' +
++    (changed() ? t('var(--less)', 5, 'moins de voitures') + t('var(--more)', 5, 'plus de voitures') : t('#131c46', 5, 'beaucoup de voitures') + t('#7d8db5', 2, 'moins de voitures')) +
++    (ETS().some(x => x.action === 'ferme') ? t('#c3161c', 3.5, DEF() ? 'fermé, hypothèse testée' : 'fermé, chantier de la ligne 15', 'stroke-dasharray:2 4') : '') +
++    (plan.length ? '<span><i class="rd">1</i>rue changée par le plan</span>' : '') +
++    (S.rules.length ? '<span><i class="rd j">A</i>rue modifiée à la main</span>' : '') +
++    '</p>'
++  );
++}
++/* les effets affichés : ceux de l'heure choisie dans « La journée », sinon ceux de la première page */
++function impEffets() {
++  if (!JO) return effets();
++  const o = Object.fromEntries(['q', 'vcom', 'loc', 'int'].map(q => [q, jEffet(JO.h, q)]));
++  return Object.values(o).every(Boolean) ? o : effets();
++}
++const impTitre = () => {
++  const l = [recal() ? 'Sens uniques, plan actualisé' : S.sc ? COURT[cs_()] : '', S.sc === 1 && !recal() ? VA().court : ''],
++    t = S.sc === 1 && !recal() ? l[1] : l[0],
++    a = [t, S.rep && 'projet avenue de la République', S.l15 && 'métro ligne 15', S.rules.length && plur(S.rules.length, 'rue modifiée', 'rues modifiées')].filter(Boolean);
++  return a.length ? Maj(a.join(', ')) : 'Aucun aménagement';
++};
++function impPage() {
++  const v = D.versions[0],
++    jour = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }),
++    tete = `<div class="it"><b>Circuler à Aubervilliers</b><span>Version ${esc(v.v)}, fiche du ${jour}. Outil réalisé par Léo Hardi-Bost.</span></div>`;
++  if (!B || busy) return tete + '<h1>Le calcul est en cours</h1><p>Attendez la fin du calcul, puis relancez l\'impression.</p>';
++  const on = changed(),
++    x = on ? impEffets() : null,
++    ty = on ? parType() : null,
++    plan = impPlan(),
++    r = on ? rues() : { plus: [], moins: [], n: 1 },
++    c = cas(),
++    I = c && IN[per()][c],
++    li = (a, max, f) => a.slice(0, max).map(f).join('') + (a.length > max ? `<li>et ${a.length - max} de plus</li>` : ''),
++    ch = (e, t) => `<div class="ic"><b>${pct(e.m)}</b> <span>${mar(e.sd)}</span><div>${t}</div><small>${e.s < 0 ? 'Baisse nette' : e.s > 0 ? 'Hausse nette' : 'Effet pas net'}</small></div>`,
++    f0 = (n, t) => `<div class="ic"><b>${n}</b><div>${t}</div></div>`,
++    ligne = q => `<li><b>${evoR(q[1], q[2])}</b> ${esc(q[0])} : de ${nf(q[1])} à ${nf(q[2])}${q[3] ? ' (±\u00a0' + nf(q[3]) + ')' : ''}</li>`,
++    al = [...$('al').querySelectorAll(':scope > div > span')].map(e => e.textContent.trim()),
++    co = on ? contreparties(x).map(a => a[1].replace(' La liste est plus bas.', '')) : [],
++    med = (D.sim.audit.checks.find(k => k.id.startsWith('V03'))?.detail.match(/MdAPE = ([\d.]+)/) || [])[1],
++    re = FG[0].l,
++    k = calc(B),
++    s = D.sim.sensitivity?.by_sc?.[cid()];
++  return (
++    tete +
++    `<h1>${esc(impTitre())}</h1><p class="iq">${esc(PRD[S.prd][1])}. Ville de départ : ${esc(SITS[S.sit][1].replace(/^La ville/, 'la ville').replace(/^Traversée/, 'traversée').replace(/^Fermeture/, 'fermeture'))}.${on ? ` Comparée à : ${esc(RF().toLowerCase())}${S.sit === 'definitive' || S.sit === 'chantier' ? '' : ', sans aménagement'}.` : ''}</p>` +
++    `<div class="ih"><div>${impCarte(plan)}${impLegende(plan)}</div><div class="in">${
++      on
++        ? ch(x.q, 'de transit dans les rues de quartier') +
++          ch(x.vcom, 'de voitures dans la ville') +
++          `<div class="ic"><table class="ity"><caption>Voitures, selon le type de rue</caption>${TYPES.map(([t, n]) => `<tr><th>${n}</th><td><b>${pct(ty[t].m)}</b></td><td>${mar(ty[t].sd)}</td></tr>`).join('')}</table></div>` +
++          ch(x.int, 'de durée pour un trajet en voiture dans la ville') +
++          (I ? ch(effet(...I.bus, IN.n), 'de durée pour les bus') : '')
++        : f0(nf(k.r.vkmTrQuartiers) + ' km', 'parcourus chaque heure par le transit dans les rues de quartier') +
++          f0(nf(k.r.vehCommuneH), 'voitures par heure dans la ville, hors A86') +
++          f0(nf(kmPetites(B, 1)) + ' km', 'parcourus chaque heure dans les petites rues')
++    }<p>${on ? (x.q.n > 1 ? `Moyenne de ${x.q.n} tirages ± écart type.${ty.loc.n > 1 ? '' : ' Types de rue : un seul tirage.'}` : 'Un seul tirage. Marge habituelle des plans publiés.') : 'Un seul tirage.'}${on && S.sc ? ' ' + VELO : ''}</p></div></div>` +
++    `<div class="ib">${
++      plan.length || S.rules.length || S.rep || S.l15
++        ? `<section class="ir"><h2>Rues modifiées</h2><ol class="${plan.length > 14 ? 'deux' : ''}">${plan
++            .slice(0, IMP.rues)
++            .map(q => `<li><i>${q.n}</i>${esc(q.nom)} : ${q.quoi}${q.subst ? ' *' : ''}</li>`)
++            .join('')}${S.rules
++            .slice(0, IMP.regles)
++            .map((q, i) => `<li><i class="j">${String.fromCharCode(65 + i)}</i>${esc(q.nom === '(sans nom)' ? 'Voie sans nom' : q.nom)} : ${ACT[q.action].toLowerCase()}${q.action === 'oneway' ? ' ' + DIR[q.direction] : ''}${q.scope === 'street' ? ', toute la rue' : ''}</li>`)
++            .join('')}${S.rules.length > IMP.regles ? `<li>et ${S.rules.length - IMP.regles} de plus</li>` : ''}</ol>${plan.some(q => q.subst) ? '<p>* Déviation prévue par le Département pendant le chantier.</p>' : ''}${S.sc === 1 && VA().boucles.length && !recal() ? '<p>Carrefour André Karman / Écoles : obligation de tourner.</p>' : ''}${S.rep ? '<p>Avenue de la République : sens unique vers les Quatre-Chemins, couloir de bus et piste cyclable.</p>' : ''}${S.l15 ? '<p>Métro ligne 15 ouvert : hypothèse, horizon 2031.</p>' : ''}</section>`
++        : ''
++    }${
++      on
++        ? `<section><h2>Contreparties et points à vérifier</h2><ul>${[...co, ...al.map(esc)].map(t => `<li>${t}</li>`).join('') || '<li>Aucune dégradation nette dans le modèle.</li>'}</ul><h2>Les grands axes d'abord</h2><p>${PRINCIPE} ${phraseTypes(ty)}</p></section><section><h2>Rues qui se chargent le plus</h2><ul>${li(r.plus, IMP.liste, ligne) || '<li>Aucune.</li>'}</ul><h2>Rues qui s'allègent le plus</h2><ul>${li(r.moins, IMP.liste, ligne) || '<li>Aucune.</li>'}</ul><p>Voitures par heure, deux sens additionnés. ${notePeu([...r.plus.slice(0, IMP.liste), ...r.moins.slice(0, IMP.liste)])}</p></section>`
++        : ''
++    }</div>` +
++    `<div class="if"><b>À quel point s'y fier ?</b> Ce sont les estimations d'un modèle, pas des mesures. Le modèle reproduit bien ${nbNote(re, 0)} comptages réels sur ${re.length}${med ? `. Dans les rues gardées à part, il se trompe d'environ ${nf(med)} % (écart médian)` : ''}. Le chiffre d'une rue est un ordre de grandeur. ${s && S.sit === 'aujourdhui' && S.prd === 'peak' && !S.rules.length && !recal() ? `Les trois objectifs sont atteints ensemble dans ${nf(s.glob_pct)} % des ${D.sim.sensitivity.n_configs} jeux d'hypothèses testés. ` : ''}Aucun comptage ne date d'après la fermeture de l'avenue de la République. La marge (±) montre l'écart entre tirages, pas toutes les erreurs.<br>Sources : Insee, enquête régionale sur les déplacements, comptages du Département et de l'État, étude Systra, Île-de-France Mobilités, © contributeurs OpenStreetMap. Détail dans l'onglet « Sources » de l'outil.${enLigne() ? `<br>Ce scénario en ligne : <span class="iu">${esc(location.origin + location.pathname + '#' + lienCode())}</span>` : ''}</div>`
++  );
++}
++/* la fiche doit tenir sur une page A4 : si elle est trop longue, on la réduit un peu */
++function impFaire() {
++  const e = $('imp');
++  e.innerHTML = impPage();
++  e.style.zoom = '';
++  e.hidden = false;
++  e.classList.add('mes');
++  const mm = 96 / 25.4,
++    h = e.offsetHeight;
++  e.classList.remove('mes');
++  if (h > 272 * mm) e.style.zoom = Math.max(0.6, (272 * mm) / h).toFixed(3);
++}
++addEventListener('beforeprint', impFaire);
++addEventListener('afterprint', () => {
++  $('imp').hidden = true;
++  $('imp').innerHTML = '';
++});
++function imprimer() {
++  impFaire();
++  window.print();
++}
+diff --git a/sources/page/moi.js b/sources/page/moi.js
+index 02649b8..c532a9b 100644
+--- a/sources/page/moi.js
++++ b/sources/page/moi.js
+@@ -276,7 +276,7 @@ function rueHtml() {
+   else if (x.st === 'stable')
+     t = `<b>${esc(nom)} change peu à votre hauteur</b> : environ ${vph(x.a)} voitures par heure${vph(x.a) === vph(x.b) ? `, comme ${av}` : `, au lieu de ${vph(x.b)} ${av}`}.`;
+   else
+-    t = `<b>${esc(nom)} ${{ calme: 'devient plus calme', charge: 'se charge', flou: ": l'effet est incertain" }[x.st]} à votre hauteur</b>${x.st === 'flou' ? ', les tirages ne vont pas tous dans le même sens' : ''} : environ ${vph(x.a)} voitures par heure, au lieu de ${vph(x.b)} ${av}.`;
++    t = `<b>${esc(nom)} ${{ calme: 'devient plus calme', charge: 'se charge', flou: ": l'effet est incertain" }[x.st]} à votre hauteur</b>${x.st === 'flou' ? ', les tirages ne vont pas tous dans le même sens' : ''} : environ ${vph(x.a)} voitures par heure, au lieu de ${vph(x.b)} ${av}${x.b >= 10 && x.st !== 'flou' ? ` (${pct(100 * (x.a / x.b - 1))})` : ''}.`;
+   if (on) {
+     const o = autour(z),
+       c = ce(o.calme),
+@@ -290,7 +290,7 @@ function rueHtml() {
+   /* la rue entière peut changer autrement que le tronçon de l'adresse */
+   const L_ = on ? rues() : null,
+     q = L_ && [...L_.plus, ...L_.moins].find(v => v[0] === C[i].nom),
+-    ens = q && !ferme ? `Sur toute la rue, en moyenne : de ${nf(q[1])} à ${nf(q[2])} voitures par heure.` : '';
++    ens = q && !ferme ? `Sur toute la rue, en moyenne : de ${nf(q[1])} à ${nf(q[2])} voitures par heure (${evoR(q[1], q[2]).replace(' *', '')}).` : '';
+   return `<p class="rep">${t}</p>${ens ? `<p class="nota">${ens}</p>` : ''}${z.r.sa ? '' : `<p class="nota">${esc(z.nom)} n'est pas dans le modèle. La réponse porte sur la rue la plus proche, à ${nf(z.r.d)} m.</p>`}<p class="nota">Estimation du modèle, ${x.n > 1 ? `moyenne de ${x.n} tirages` : 'sur un seul tirage'}. Pour une rue précise, c'est un ordre de grandeur${on ? '' : '. Choisissez un aménagement pour voir ce qui change'}.</p>
+  <div class="mbt"><button class="btn" data-m2="traj">Tester un trajet d'ici</button><button class="txt" data-m2="fiche">Changer cette rue</button></div>`;
+ }
+diff --git a/sources/page/ordre.txt b/sources/page/ordre.txt
+index 1de25dd..4578c4b 100644
+--- a/sources/page/ordre.txt
++++ b/sources/page/ordre.txt
+@@ -12,6 +12,7 @@ couches.js
+ origines.js
+ bilan.js
+ effets.js
++types.js
+ calques.js
+ legende.js
+ reponse.js
+@@ -19,10 +20,13 @@ plan.js
+ actualiser.js
+ plan_detail.js
+ fiche.js
++guide.js
+ detail.js
+ moi.js
+ animation.js
+ rideau.js
+ presentation.js
+ journee.js
++partage.js
++imprimer.js
+ depart.js
+diff --git a/sources/page/page.html b/sources/page/page.html
+index 1a9b657..58abe4d 100644
+--- a/sources/page/page.html
++++ b/sources/page/page.html
+@@ -12,7 +12,7 @@
+ </head>
+ <body>
+ <header>
+- <div class="top"><h1>Circuler à Aubervilliers<span class="by">Outil réalisé par Léo Hardi-Bost <button id="b_ver" aria-label="Voir le journal des versions"></button></span></h1><span class="tb"><button id="b_pres">Présentation</button><button id="b_meth">Données et méthode</button></span></div>
++ <div class="top"><h1>Circuler à Aubervilliers<span class="by">Outil réalisé par Léo Hardi-Bost <button id="b_ver" aria-label="Voir le journal des versions"></button></span></h1><span class="tb"><button id="b_pres">Présentation</button><button id="b_part">Partager</button><button id="b_meth">Données et méthode</button></span></div>
+  <p id="ask"></p>
+  <div id="menu" hidden></div>
+ </header>
+@@ -33,6 +33,8 @@
+ <footer aria-live="polite"><div id="wait"></div><div id="moin"><button id="n_rue" aria-label="Et dans ma rue ?">Ma rue</button><button id="n_traj" aria-label="Tester mon trajet">Mon trajet</button><button id="n_jour" aria-label="La journée en accéléré">La journée</button></div><p id="say">Le modèle calcule la situation…</p><div id="al" hidden></div><div id="res"></div></footer>
+ <section id="pres" aria-label="Présentation" hidden><div id="ptx" aria-live="polite"></div><div id="pcm"><div id="pbar"></div><button id="pprev">Précédent</button><button id="ppl">Pause</button><button id="pnext" class="btn">Suivant</button><button id="pquit">Quitter</button></div><p class="pn">Estimations du modèle, moyenne de 5 tirages, à l'heure de pointe. Voitures animées : illustration, pas du temps réel.</p></section>
+ <dialog id="dlg" aria-label="Données et méthode"><div id="tabs" role="tablist"></div><button class="x" id="dlgx" aria-label="Fermer">×</button><div id="pane"></div></dialog>
++<dialog id="part" aria-label="Partager ou imprimer"></dialog>
++<section id="imp" hidden></section>
+ <script type="application/json" id="data">/*DATA*/</script>
+ <script type="text/plain" id="engine">/*ENGINE*/</script>
+ <script type="text/plain" id="optim">/*OPTIM*/</script>
+diff --git a/sources/page/partage.js b/sources/page/partage.js
+new file mode 100644
+index 0000000..40f2346
+--- /dev/null
++++ b/sources/page/partage.js
+@@ -0,0 +1,160 @@
++/* ---------- partager un scénario (v82) ----------
++   Le lien contient seulement les champs écrits par lienCode() : ville de départ, plan, moment, projets, rues modifiées.
++   Jamais d'adresse : « Ma rue » et « Mon trajet » (moi.js) gardent leurs textes à part, et ce fichier ne les lit pas. Contrôle : tests/partage.js.
++   Ajouter un réglage au lien : une ligne dans lienCode() et une dans lienLire(), qui n'accepte que des valeurs connues. */
++const VERSION = D.versions[0].v;
++function lienCode() {
++  const p = new URLSearchParams(),
++    h = JO ? String(JO.h) : S.prd;
++  p.set('v', VERSION);
++  p.set('ville', S.sit);
++  p.set('plan', cid());
++  p.set('heure', h);
++  if (S.l15) p.set('l15', 1);
++  if (S.rep) p.set('rep', 1);
++  if (NV && S.niv !== NV.actif) p.set('velo', S.niv);
++  if (S.wm !== (NS.wardrop_mode || 'symetrique')) p.set('amorti', S.wm);
++  if (S.rules.length) p.set('rues', S.rules.map(r => [r.key, r.action, r.action === 'oneway' ? r.direction : '', r.scope === 'street' ? 'rue' : ''].join('.')).join('~'));
++  /* plan adapté par « Actualiser » : les numéros de tronçons ne valent que pour cette version */
++  if (recal()) p.set('actu', [S.plan.brins.join('.'), [...S.plan.cmp.q, ...S.plan.cmp.t].map(x => +x.toFixed(3)).join('_'), S.plan.cmp.n, S.plan.cmp.app, +!!S.plan.garde, +(S.plan.sig === sig()), S.plan.regles, S.plan.s].join('~'));
++  return p.toString();
++}
++/* rend un scénario vérifié, ou null si le texte n'est pas un lien de l'outil */
++function lienLire(t) {
++  const i = String(t || '').indexOf('#'),
++    p = new URLSearchParams(String(t || '').slice(i + 1).trim()),
++    g = k => p.get(k);
++  if (!Object.hasOwn(SITS, g('ville')) || SITS[g('ville')][4] || !p.has('plan')) return null;
++  const o = { S: { sit: g('ville'), l15: g('l15') === '1', rep: g('rep') === '1', rules: [], plan: null, sel: null }, notes: [] },
++    s = o.S,
++    pl = g('plan');
++  if (VL.some(v => v.id === pl)) Object.assign(s, { sc: 1, va: pl, eq: false });
++  else if (/^[02345]$/.test(pl)) Object.assign(s, { sc: +pl > 3 ? +pl - 2 : +pl, eq: +pl > 3 });
++  else {
++    Object.assign(s, { sc: 0, eq: false });
++    o.notes.push("Le plan de ce lien n'existe plus.");
++  }
++  if (s.rep && s.sit !== 'rouverte') s.rep = false;
++  s.prd = Object.keys(PRD).includes(g('heure')) ? g('heure') : 'peak';
++  if (JN.includes(+g('heure'))) o.h = +g('heure');
++  s.niv = NV ? (NV.ordre.includes(g('velo')) ? g('velo') : NV.actif) : null;
++  s.wm = ['symetrique', 'transit', 'off'].includes(g('amorti')) ? g('amorti') : NS.wardrop_mode || 'symetrique';
++  let perdu = 0;
++  for (const x of (g('rues') || '').split('~').filter(Boolean).slice(0, 200)) {
++    const [k, a, d, sc] = x.split('.'),
++      c = Object.hasOwn(idx, k) ? idx[k] : -1;
++    if (c < 0 || !Object.hasOwn(ACT, a) || (a === 'oneway' && !Object.hasOwn(DIR, d)) || (a === 'ferme' && MW.has(c)) || (a !== 'ferme' && isAv(c)) || s.rules.some(r => r.key === k)) {
++      perdu++;
++      continue;
++    }
++    s.rules.push({ key: k, catIdx: c, nom: C[c].nom, action: a, direction: Object.hasOwn(DIR, d) ? d : 'ns', scope: sc === 'rue' && C[c].nom !== '(sans nom)' ? 'street' : 'segment' });
++  }
++  if (perdu) o.notes.push(`${plur(perdu, "rue modifiée n'a pas pu être reprise", "rues modifiées n'ont pas pu être reprises")}.`);
++  const meme = g('v') === VERSION;
++  if (g('actu') && s.sc === 1) {
++    const [b, c, n, app, garde, ajour, regles, sec] = g('actu').split('~'),
++      br = b.split('.').map(Number),
++      q = (c || '').split('_').map(Number);
++    if (meme && b && br.every(e => Number.isInteger(e) && E0[e < 0 ? ~e : e]) && q.length === 4 && q.every(Number.isFinite) && [n, app, regles, sec].every(x => /^\d+$/.test(x)))
++      o.actu = { brins: br, garde: garde === '1', cmp: { q: q.slice(0, 2), t: q.slice(2), n: +n, app: +app }, regles: +regles, s: +sec, ajour: ajour === '1' };
++    else o.notes.push('Le plan actualisé ne peut pas être repris : cliquez sur « Actualiser ».');
++  }
++  if (!meme) o.notes.unshift('Ce lien vient d\'une autre version : les chiffres peuvent être différents.');
++  return o;
++}
++/* pose le scénario dans l'état de la page, sans lancer le calcul */
++function lienPoser(o) {
++  Object.assign(S, o.S);
++  situation(S.sit);
++  if (o.actu) {
++    const { ajour, ...pl } = o.actu;
++    S.plan = { ...pl, sig: ajour ? sig() : '' };
++  }
++  S.rid = false;
++  past.length = 0;
++  if (S.lens === 'delta' && !changed()) S.lens = 'trafic';
++  if (S.lens === 'trafic' && changed()) S.lens = 'delta';
++  was = changed();
++}
++function lienSuite(o) {
++  if (o.h != null) {
++    journee(true);
++    jLire(false);
++    jAller(o.h);
++  }
++  if (o.notes.length) toast(o.notes.join(' '), false);
++}
++/* ouvre un lien alors que la page est déjà en service */
++function lienOuvrir(t) {
++  const o = lienLire(t);
++  if (!o) return false;
++  if (PR) presFin(false);
++  journee(false);
++  if (RC) {
++    RC.fin();
++    RC = null;
++  }
++  shut();
++  closeCard();
++  lienPoser(o);
++  upd();
++  if (!recal() && o.actu) lienPoser(o);
++  lienSuite(o);
++  return true;
++}
++/* dès que le scénario change, l'ancien lien ne reste pas dans la barre d'adresse */
++function lienVieux() {
++  if (!location.hash || location.hash.slice(1) === lienCode()) return;
++  try {
++    history.replaceState(null, '', location.pathname + location.search);
++  } catch {}
++}
++addEventListener('hashchange', () => lienOuvrir(location.hash));
++const enLigne = () => /^https?:$/.test(location.protocol) && window.top === window;
++const phraseNue = () => {
++  const x = $('ask').cloneNode(true);
++  x.querySelectorAll('.off').forEach(b => b.remove());
++  return x.textContent.replace(/\s+/g, ' ').replace(' ?', '\u00a0?').trim();
++};
++function partage() {
++  if (JO) jLire(false);
++  shut();
++  const code = '#' + lienCode(),
++    web = enLigne(),
++    url = web ? location.origin + location.pathname + code : code;
++  $('part').innerHTML = `<button class="x" id="p_x" aria-label="Fermer">×</button><h2>Partager ou imprimer</h2><p class="q">${esc(phraseNue())}</p>
++ <label for="p_url">${web ? 'Lien vers ce scénario' : 'Code de ce scénario'}</label><div class="lg"><input id="p_url" readonly value="${esc(url)}"><button class="btn" id="p_cop">Copier</button></div>
++ <p>${web ? 'Il contient la situation, le plan, le moment et les rues modifiées.' : "Il contient la situation, le plan, le moment et les rues modifiées. Envoyez-le avec le fichier du simulateur. La personne ouvre le fichier, clique sur « Partager », puis colle le code ci-dessous."} Les adresses tapées dans « Ma rue » et « Mon trajet » n'y sont jamais.</p>
++ <h3>Fiche d'une page</h3><p>Le plan, la carte, les chiffres avec leur marge, les rues modifiées et les contreparties.</p><button class="btn" id="p_imp"${busy ? ' disabled' : ''}>Imprimer ou enregistrer en PDF</button>
++ <h3>Ouvrir un scénario reçu</h3><div class="lg"><input id="p_lu" placeholder="Coller le lien ou le code" aria-label="Lien ou code reçu" autocomplete="off"><button class="btn" id="p_ouv">Ouvrir</button></div><p id="p_msg" role="status"></p>`;
++  if (!$('part').open) $('part').showModal();
++}
++$('b_part').onclick = partage;
++$('part').onclick = async e => {
++  const k = e.target.id;
++  if (k === 'part' || k === 'p_x') $('part').close();
++  if (k === 'p_cop') {
++    $('p_url').select();
++    let ok = false;
++    try {
++      await navigator.clipboard.writeText($('p_url').value);
++      ok = true;
++    } catch {
++      try {
++        ok = document.execCommand('copy');
++      } catch {}
++    }
++    if ($('p_cop')) $('p_cop').textContent = ok ? 'Copié' : 'Ctrl + C';
++  }
++  if (k === 'p_imp') {
++    $('part').close();
++    imprimer();
++  }
++  if (k === 'p_ouv') {
++    if (lienOuvrir($('p_lu').value)) $('part').close();
++    else $('p_msg').textContent = "Ce texte n'est pas un scénario du simulateur.";
++  }
++};
++$('part').addEventListener('keydown', e => {
++  if (e.key === 'Enter' && e.target.id === 'p_lu') $('p_ouv').click();
++});
+diff --git a/sources/page/phrase.js b/sources/page/phrase.js
+index c1897f1..eda83a8 100644
+--- a/sources/page/phrase.js
++++ b/sources/page/phrase.js
+@@ -257,6 +257,7 @@ function csv() {
+ let was = true;
+ function upd() {
+   propre();
++  lienVieux();
+   ask();
+   CTL = null;
+   alertes();
+diff --git a/sources/page/presentation.js b/sources/page/presentation.js
+index c78dedb..9c9cc01 100644
+--- a/sources/page/presentation.js
++++ b/sources/page/presentation.js
+@@ -65,7 +65,7 @@ const ETAPES = [
+       const r = SR('aujourdhui', S.va).plus,
+         d = ` Les trajets en voiture dans la ville changent de ${pct(SM('aujourdhui', S.va).int_m)}.`;
+       return r.length
+-        ? `Sur ${esc(la(r[0][0]))}, on passe d'environ <b>${nf(r[0][1])} à ${nf(r[0][2])} voitures par heure</b>.${r[1] ? ` ${esc(la(r[1][0])[0].toUpperCase() + la(r[1][0]).slice(1))} se charge aussi.` : ''}${d} C'est à discuter avec les habitants.`
++        ? `Sur ${esc(la(r[0][0]))}, on passe d'environ <b>${nf(r[0][1])} à ${nf(r[0][2])} voitures par heure</b> (${evoR(r[0][1], r[0][2]).replace(' *', '')}).${r[1] ? ` ${esc(la(r[1][0])[0].toUpperCase() + la(r[1][0]).slice(1))} se charge aussi.` : ''}${d} C'est à discuter avec les habitants.`
+         : 'Aucune rue ne se charge nettement dans le modèle.' + d;
+     },
+   },
+diff --git a/sources/page/reponse.js b/sources/page/reponse.js
+index d95dda3..97e4a8c 100644
+--- a/sources/page/reponse.js
++++ b/sources/page/reponse.js
+@@ -57,15 +57,15 @@ function ruesPane() {
+       `<h2>${h}</h2>` +
+       (a.length
+         ? tb(
+-            th('Rue', RF(), 'Avec', 'Écart'),
+-            a.map(v => tr(`<button class="lk" data-rue="${v[4]}">${esc(v[0])}</button>`, nf(v[1]), nf(v[2]), sg(v[2] - v[1]) + (v[3] ? ' ± ' + nf(v[3]) : ''))),
++            th('Rue', RF(), 'Avec', 'Évolution', 'Écart'),
++            a.map(v => tr(`<button class="lk" data-rue="${v[4]}">${esc(v[0])}</button>`, nf(v[1]), nf(v[2]), `<b>${evoR(v[1], v[2])}</b>`, sg(v[2] - v[1]) + (v[3] ? ' ± ' + nf(v[3]) : ''))),
+           )
+         : '<p>Aucune.</p>'),
+     S_ = RUES.S;
+   return (
+     t('Rues qui se chargent le plus', x.plus) +
+     t("Rues qui s'allègent le plus", x.moins) +
+-    `<p>Voitures par heure, deux sens additionnés, moyenne de la rue. ${x.n > 1 ? `Moyenne de ${x.n} tirages ± écart type.` : 'Un seul tirage.'} Une rue est citée si elle change d'au moins ${S_.ecart} voitures par heure et de ${nf(100 * S_.part)} %, ${x.n > 1 ? `dans le même sens pour ${nf(S_.accord * x.n)} tirages sur ${x.n}, ` : ''}et si elle en porte au moins ${S_.mini} avant ou après. Ces seuils sont des choix. ${relI('ko', 14)} Simple estimation.</p>`
++    `<p>Voitures par heure, deux sens additionnés, moyenne de la rue. ${x.n > 1 ? `Moyenne de ${x.n} tirages ± écart type.` : 'Un seul tirage.'} Une rue est citée si elle change d'au moins ${S_.ecart} voitures par heure et de ${nf(100 * S_.part)} %, ${x.n > 1 ? `dans le même sens pour ${nf(S_.accord * x.n)} tirages sur ${x.n}, ` : ''}et si elle en porte au moins ${S_.mini} avant ou après. Ces seuils sont des choix. ${notePeu([...x.plus, ...x.moins])} ${relI('ko', 14)} Simple estimation.</p>`
+   );
+ }
+ function answer() {
+@@ -112,16 +112,12 @@ function answer() {
+     $('say').insertAdjacentHTML('beforeend', lienContre(contreparties(x)));
+   }
+   const M = (v, l, sub) => `<div class="m"><b>${v}</b><div class="l">${l}</div><small>${sub}</small></div>`;
+-  const kc = com(),
+-    comOk = on && kc.calme > kc.charge;
+-  $('res').classList.toggle('four', comOk);
+-  /* v75 : le bilan des commerces n'est affiché ici que s'il est positif ; sinon, un lien neutre vers le tableau complet, toujours dans l'onglet Commerces */ const mc = `<div class="m"><b>${nf(kc.calme)}</b><div class="l">commerces dont la rue devient plus calme<span style="font-weight:400;color:var(--mute)">, et ${nf(kc.charge)} plus chargée</span></div><small>Sur ${nf(kc.total)}. Estimation du modèle.</small></div>`;
++  /* v82 : aucun bilan des commerces en première page, quel que soit le résultat. Un lien mène au tableau complet, hausses et baisses, dans l'onglet Commerces. */
+   $('res').innerHTML = on
+     ? carteEffet(x.q, 'transit dans les rues de quartier') +
+       carteEffet(x.vcom, 'voitures dans la ville', S.sc ? ' Dépend en partie du report vers le vélo, une hypothèse.' : '') +
+-      carteEffet(x.loc, 'voitures dans les petites rues') +
+-      (comOk ? mc : '') +
+-      side(!comOk)
++      carteEffet(x.loc, 'voitures dans les petites rues', typesCourt()) +
++      side(true)
+     : M(nf(k.r.vkmTrQuartiers) + ' km', 'parcourus chaque heure par le transit dans les rues de quartier', 'Hors grands axes') +
+       M(nf(k.r.vehCommuneH), 'voitures par heure dans la ville', 'Hors A86') +
+       M(nf(kmPetites(B, 1)) + ' km', 'parcourus chaque heure dans les petites rues', 'Toutes les voitures, transit compris') +
+diff --git a/sources/page/style.css b/sources/page/style.css
+index 0e624b6..bc2fac3 100644
+--- a/sources/page/style.css
++++ b/sources/page/style.css
+@@ -763,13 +763,6 @@ footer {
+   grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.95fr);
+   gap: 12px 28px;
+ }
+-#res.four {
+-  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 0.85fr);
+-  gap: 12px 24px;
+-}
+-#res.four .m b {
+-  font-size: 26px;
+-}
+ .m .rng {
+   font-size: 22px !important;
+   line-height: 30px;
+@@ -1090,13 +1083,9 @@ th {
+   display: none;
+ }
+ @media (max-width: 1000px) {
+-  #res,
+-  #res.four {
++  #res {
+     gap: 10px 14px;
+   }
+-  #res.four .m b {
+-    font-size: 21px;
+-  }
+   .m .rng {
+     font-size: 18px !important;
+   }
+@@ -1138,8 +1127,7 @@ th {
+   #ask {
+     line-height: 1.55;
+   }
+-  #res,
+-  #res.four {
++  #res {
+     grid-template-columns: 1fr;
+     gap: 6px;
+   }
+@@ -1148,9 +1136,6 @@ th {
+     line-height: 1.1;
+     white-space: nowrap !important;
+   }
+-  #res.four .m {
+-    grid-template-columns: 106px 1fr;
+-  }
+   .m {
+     display: grid;
+     grid-template-columns: 92px 1fr;
+@@ -2211,8 +2196,8 @@ body.jour #say {
+   #menu { position: fixed; inset: 8px 8px auto auto !important; max-height: calc(100vh - 16px); }
+   #say { font-size: 15.5px; }
+   .hab { font-size: 14px; }
+-  #res, #res.four { grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+-  #res .m b, #res.four .m b { font-size: 20px; }
++  #res { grid-template-columns: 1fr 1fr; gap: 8px 14px; }
++  #res .m b { font-size: 20px; }
+   #ptx { min-height: 0; }
+   #ptx h2 { font-size: 19px; }
+   #ptx p { font-size: 15.5px; }
+@@ -2296,3 +2281,247 @@ body.pres #b_ver { display: none; }
+   text-decoration: underline;
+   cursor: pointer;
+ }
++
++/* partager un scénario (v82) */
++#part {
++  width: min(560px, calc(100vw - 24px));
++  height: fit-content;
++  max-height: calc(100% - 24px);
++  padding: 20px 24px;
++  overflow: auto;
++}
++#part[open] {
++  display: block;
++}
++#part h2 {
++  margin: 0 40px 6px 0;
++  font-size: 21px;
++}
++#part h3 {
++  margin: 20px 0 4px;
++  font-size: 17px;
++}
++#part p {
++  margin: 6px 0 10px;
++  font-size: 15px;
++}
++#part .q {
++  font-weight: 600;
++}
++#part label {
++  font-size: 15px;
++  font-weight: 600;
++}
++.lg {
++  display: flex;
++  gap: 8px;
++  margin: 4px 0;
++}
++.lg input {
++  flex: 1;
++  border: 1px solid var(--mute);
++  border-radius: 6px;
++  background: var(--paper);
++  padding: 8px 10px 6px;
++  text-overflow: ellipsis;
++}
++
++/* types de rue sous la carte « petites rues » (v82) */
++.ty {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0 12px;
++}
++#res .ty b {
++  display: inline;
++  font-size: inherit;
++  color: inherit;
++}
++.ty > span {
++  white-space: nowrap;
++}
++
++/* fiche imprimable (v82) : une page A4, toujours en clair */
++#imp {
++  color-scheme: light;
++  color: #14181f;
++  background: #fff;
++  font-size: 11px;
++  line-height: 1.35;
++  width: 190mm;
++}
++#imp.mes {
++  position: absolute;
++  left: -9999px;
++  top: 0;
++  visibility: hidden;
++}
++@media screen {
++  #imp:not(.mes) {
++    display: none;
++  }
++}
++#imp h1 {
++  font-size: 23px;
++  font-weight: 700;
++  line-height: 1.15;
++  margin: 8px 0 2px;
++}
++#imp h2 {
++  font-size: 13px;
++  margin: 0 0 4px;
++}
++#imp ul + h2 {
++  margin-top: 9px;
++}
++#imp p {
++  margin: 4px 0 0;
++}
++.it {
++  display: flex;
++  justify-content: space-between;
++  border-bottom: 2px solid #0b4da2;
++  padding-bottom: 4px;
++}
++#imp .iq {
++  font-size: 13px;
++  margin: 0 0 8px;
++}
++.ih {
++  display: grid;
++  grid-template-columns: 1fr 47mm;
++  gap: 6mm;
++}
++.ih svg {
++  display: block;
++  width: 100%;
++}
++.ilg {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 2px 12px;
++}
++#imp .ilg svg {
++  display: inline-block;
++  width: 20px;
++  margin-inline-end: 4px;
++}
++.ilg .rd,
++.ir i {
++  display: inline-block;
++  font-style: normal;
++  font-weight: 700;
++  font-size: 9px;
++  line-height: 14px;
++  min-width: 14px;
++  height: 14px;
++  border-radius: 7px;
++  text-align: center;
++  background: #0b4da2;
++  color: #fff;
++  margin-inline-end: 4px;
++}
++.ilg .j,
++.ir i.j {
++  background: #ffcf00;
++  color: #14181f;
++}
++.ic {
++  border-top: 1px solid #c9ced6;
++  padding: 7px 0 8px;
++}
++.ic b {
++  font-size: 23px;
++  line-height: 1.1;
++}
++.ic small {
++  font-weight: 700;
++  font-size: 11px;
++}
++#imp .ity {
++  width: 100%;
++  border-collapse: collapse;
++  font-size: 11px;
++}
++.ity caption,
++.ity th {
++  text-align: start;
++  font-weight: 400;
++}
++.ity th {
++  font-size: 11px;
++  white-space: nowrap;
++}
++#imp .ity :is(th, td) {
++  color: inherit;
++  border: 0;
++  padding: 1px 0;
++  vertical-align: baseline;
++}
++.ity td {
++  text-align: end;
++  white-space: nowrap;
++}
++#imp .ity td b {
++  font-size: 14px;
++}
++.ib {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: 1fr;
++  gap: 6mm;
++  margin-top: 10px;
++  border-top: 1px solid #c9ced6;
++  padding-top: 8px;
++}
++.ib:empty {
++  display: none;
++}
++.ib ul,
++.ib ol {
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++.ib li {
++  margin: 0 0 3px;
++  break-inside: avoid;
++}
++.ib .deux {
++  columns: 2;
++  column-gap: 4mm;
++  font-size: 10px;
++}
++.ir:has(.deux) {
++  grid-column: span 2;
++}
++.if {
++  margin-top: 10px;
++  border-top: 1px solid #c9ced6;
++  padding-top: 6px;
++  font-size: 10px;
++}
++.iu {
++  overflow-wrap: anywhere;
++}
++@page {
++  size: A4 portrait;
++  margin: 10mm;
++}
++@media print {
++  html,
++  body {
++    display: block !important;
++    height: auto;
++    overflow: visible;
++    background: #fff;
++  }
++  body > *:not(#imp) {
++    display: none !important;
++  }
++  #imp {
++    print-color-adjust: exact;
++    -webkit-print-color-adjust: exact;
++    break-inside: avoid;
++  }
++}
+diff --git a/sources/page/types.js b/sources/page/types.js
+new file mode 100644
+index 0000000..1ccbbd1
+--- /dev/null
++++ b/sources/page/types.js
+@@ -0,0 +1,83 @@
++/* ---------- où roulent les voitures : grands axes, rues collectrices, petites rues (v82) ----------
++   Principe demandé par Léo : le trafic doit aller sur les grands axes avant les rues de quartier, car une avenue supporte bien mieux d'être chargée.
++   Mêmes définitions et même calcul (km parcourus par heure) que « loc », « coll » et « axe » dans situations.js. Contrôle : tests/types.js.
++   Pour ajouter un type de rue : une ligne dans TYPES et un cas dans TYPE_DE. */
++const TYPES = [
++  ['axe', 'Grands axes', 'les grands axes'],
++  ['coll', 'Rues collectrices', 'les rues collectrices'],
++  ['loc', 'Petites rues', 'les petites rues'],
++];
++const TYPE_DE = (() => {
++  const P = new Set(D.petitesRues || []),
++    o = {};
++  E0.forEach(e => {
++    const i = e[13];
++    if (i < 0 || !(e[11] & 8)) return;
++    if (e[11] & 2) o[i] = 'auto';
++    else if (o[i] !== 'auto') o[i] = C[i].struct ? 'axe' : P.has(i) ? 'loc' : 'coll';
++  });
++  return o;
++})();
++const kmType = (b, t, ref) => {
++  let s = 0;
++  for (const i in TYPE_DE) if (TYPE_DE[i] === t) s += (ref ? b.refS0 : b.ev).segFlow[i] * b.ev.scaleMult * LKM[i];
++  return s;
++};
++/* un effet par type de rue : les tirages publiés s'ils existent, sinon le tirage affiché avec la marge habituelle des plans */
++function parType() {
++  const c = cas(),
++    I = c && IN[per()][c];
++  return Object.fromEntries(
++    TYPES.map(([t]) => [t, I ? effet(...I[t], IN.n) : effet(ecartP(kmType(B, t), kmType(B, t, 1)), mediane(Object.values(IN[per()]).map(x => x[t][1])), 1, 1)]),
++  );
++}
++const motNet = e => (e.s < 0 ? 'baisse nette' : e.s > 0 ? 'hausse nette' : 'pas net');
++/* capacité habituelle d'un type de rue dans le modèle : la valeur du milieu, pondérée par la longueur. [à double sens, par sens ; en sens unique] */
++const capType = (() => {
++  const m = {};
++  return t => {
++    if (m[t]) return m[t];
++    const vu = new Set(),
++      l = E0.filter(e => TYPE_DE[e[13]] === t && !vu.has(e[13]) && vu.add(e[13])),
++      L = l.reduce((s, e) => s + e[4], 0),
++      med = j => {
++        let s = 0;
++        for (const e of [...l].sort((a, b) => a[j] - b[j])) if ((s += e[4]) >= L / 2) return e[j];
++      };
++    return (m[t] = [med(15), med(16)]);
++  };
++})();
++/* temps pour rouler dans une rue remplie à 100 %, par rapport à la même rue vide (hors feux) : formules de moteur.js */
++const plein = axe => {
++  const p = NS,
++    [a, b, r0, n] = axe ? [p.str_a, p.str_c, p.str_rho0, 3] : [p.loc_a, p.loc_c, p.loc_rho0, 2];
++  return 1 + a + b * Math.max(0, 1 - r0) ** n;
++};
++const PRINCIPE = "Le trafic doit d'abord passer par les grands axes. Une avenue supporte des bouchons, une petite rue beaucoup moins.";
++/* ce que le plan fait de ce principe, sans l'arranger */
++function phraseTypes(x) {
++  const a = x.axe,
++    l = x.loc;
++  if (l.s < 0 && x.coll.s > 0) return 'Ici, les petites rues se vident, mais les rues collectrices se chargent : le principe n\'est atteint qu\'en partie.';
++  if (l.s < 0 && a.s > 0) return 'Ici, les petites rues se vident et les grands axes se chargent : cela va dans le sens de ce principe.';
++  if (l.s < 0) return 'Ici, les petites rues se vident, sans hausse nette sur les grands axes : cela va dans le sens de ce principe.';
++  if (l.s > 0) return `Ici, les petites rues se chargent${a.s < 0 ? ' et les grands axes se vident' : ''} : c'est contraire à ce principe.`;
++  return "Ici, l'effet sur les petites rues n'est pas net : le principe n'est pas atteint.";
++}
++function typesPane() {
++  if (!changed()) return '';
++  const x = parType();
++  return (
++    `<h2>Où roulent les voitures</h2><p>${PRINCIPE} ${phraseTypes(x)}</p>` +
++    tb(
++      th('Type de rue', RF(), 'Avec', 'Évolution', 'Effet'),
++      TYPES.map(([t, n]) => tr(n, nf(kmType(B, t, 1)) + ' km', nf(kmType(B, t)) + ' km', `<b class="${t === 'axe' || !x[t].s ? '' : x[t].s < 0 ? 'dn' : 'up'}">${pct(x[t].m)}</b> ${mar(x[t].sd)}`, motNet(x[t]))),
++    ) +
++    `<p>Kilomètres parcourus par toutes les voitures en une heure, hors A86, sur le tirage de la carte. ${x.axe.n > 1 ? `L'évolution est la moyenne de ${x.axe.n} tirages : elle peut différer un peu.` : 'Un seul tirage : marge habituelle des plans publiés.'} Une hausse sur les grands axes n'est pas comptée comme un défaut. Elle a quand même un coût pour ceux qui y habitent, et pour les bus s'ils ralentissent. Une rue collectrice relie un quartier à un grand axe.</p>`
++  );
++}
++/* sous la carte « petites rues » de la première page : les deux autres types, côte à côte */
++const typesCourt = () => {
++  const x = parType();
++  return ` <span class="ty">${TYPES.filter(([t]) => t !== 'loc').map(([t, n]) => `<span>${n} <b>${pct(x[t].m)}</b> ${mar(x[t].sd)}</span>`).join('')}</span>`;
++};
+diff --git a/sources/tests/moi.js b/sources/tests/moi.js
+index 510b9c6..08939fb 100644
+--- a/sources/tests/moi.js
++++ b/sources/tests/moi.js
+@@ -28,6 +28,6 @@ ok('aucune requête réseau',!req.length,req[0]||'');ok('rien dans le navigateur
+ /* présentation, thème, commerces */
+ await prend('b','30 rue danielle casanova');await x_();await p.click('#b_pres');await p.waitForTimeout(400);ok('caché pendant la présentation',await p.locator('#moi').isHidden()&&!await p.locator('.epi').count());await p.keyboard.press('Escape');await w();ok('trajet retrouvé après',await p.locator('.epi').count()===2);
+ await p.locator('[data-s=shop]').click();await p.waitForTimeout(300);await s('m9_commerces');await p.click('[data-c]');await p.click('#pop [data-k=com]');await p.waitForTimeout(300);await s('m10_com');
+-await p.click('[data-c]');await p.click('#pop [data-k=delta]');const bil=async()=>p.evaluate(()=>({c:/commerces dont la rue/.test(document.getElementById('res').innerText),l:!!document.getElementById('b_com')}));let z=await bil();ok('bilan commerces négatif : lien neutre, sans chiffre',!z.c&&z.l);await s('m11_bilan');await p.click('#b_com');ok('le lien ouvre le tableau complet',/dans une rue plus chargée/.test(await p.locator('#pane').innerText()));await p.click('#dlgx');
+-for(const k of['sc:4','sc:2','va:1c']){await menu('sc',k);z=await bil();await p.evaluate(()=>0);const t=await (async()=>{await p.click('#b_meth');await p.click('[data-t=com]');const t=await p.locator('#pane').innerText();await p.click('#dlgx');return t.match(/(\d+) commerces sur \d+ sont dans une rue plus calme, (\d+)/)})();ok('bilan '+k,z.c===(+t[1]>+t[2])&&z.l!==z.c,t[1]+' plus calmes, '+t[2]+' plus chargées, affiché : '+z.c)}
++await p.click('[data-c]');await p.click('#pop [data-k=delta]');const bil=async()=>p.evaluate(()=>({c:/commerces dont la rue/.test(document.getElementById('res').innerText),l:!!document.getElementById('b_com')}));let z=await bil();ok('commerces : aucun bilan en première page, lien présent',!z.c&&z.l);await s('m11_bilan');await p.click('#b_com');ok('le lien ouvre le tableau complet',/dans une rue plus chargée/.test(await p.locator('#pane').innerText()));await p.click('#dlgx');
++for(const k of['sc:4','sc:2','va:1c']){await menu('sc',k);z=await bil();await p.evaluate(()=>0);const t=await (async()=>{await p.click('#b_meth');await p.click('[data-t=com]');const t=await p.locator('#pane').innerText();await p.click('#dlgx');return t.match(/(\d+) commerces sur \d+ sont dans une rue plus calme, (\d+)/)})();ok('commerces '+k+' : pas de bilan en première page, lien et tableau complets',!z.c&&z.l&&!!t,t&&t[1]+' plus calmes, '+t[2]+' plus chargées')}
+ ok('pas de débordement',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=0);ok('aucune erreur',!err);console.log(n,ko,'échec(s)');await b.close();process.exit(ko?1:0)})().catch(e=>{console.log('ARRÊT',e.message);process.exit(1)})
+diff --git a/sources/tests/partage.js b/sources/tests/partage.js
+new file mode 100644
+index 0000000..d49ab9d
+--- /dev/null
++++ b/sources/tests/partage.js
+@@ -0,0 +1,122 @@
++// Partage et fiche imprimable (v82) : aller-retour du lien, aucune adresse dans le lien ni la fiche, liens abîmés refusés, une seule page A4 pour chaque plan, aucun bilan des commerces en première page. node partage.js page.html [dossier_images]
++const { chromium, devices } = require('playwright'), fs = require('fs'), os = require('os'), path = require('path');
++const [, , F0, O] = process.argv, F = path.join(os.tmpdir(), 'part_' + process.pid + '.html');
++fs.writeFileSync(F, fs.readFileSync(F0, 'utf8').replace('window.__S = S;', 'window.__S = S;Object.assign(window,{D,C,VL,ORDV,lienCode,lienLire,lienOuvrir,lienPoser,upd,show,impFaire,recevoir,closeCard,S_:S});Object.defineProperties(window,{JO:{get:()=>JO},B:{get:()=>B}});'));
++let ko = 0, n = 0;
++const ok = (t, v, d = '') => { n++; if (!v) ko++; if (!v || process.env.TOUT) console.log(v ? 'ok ' : 'KO ', t, d); };
++const pret = async p => { await p.waitForTimeout(150); await p.waitForFunction(() => window.__bundle && !document.body.classList.contains('busy'), null, { timeout: 90000 }); };
++const pages = b => (b.toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g) || []).length;
++(async () => {
++  const b = await chromium.launch(), u = 'file://' + F;
++  const neuf = async (o = { viewport: { width: 1300, height: 850 } }, h = '') => {
++    const p = await (await b.newContext(o)).newPage();
++    p.on('pageerror', e => ok('erreur ' + e.message + (e.stack || '').split('\n')[1], false));
++    p.on('request', r => /^https?:/.test(r.url()) && ok('requête ' + r.url(), false));
++    await p.goto(u + h); await pret(p);
++    return p;
++  };
++  const fiche = async (p, t) => {
++    const d = await p.pdf({ preferCSSPageSize: true, printBackground: true });
++    const x = await p.evaluate(() => { impFaire(); const e = document.querySelector('#imp'), r = { t: e.textContent, z: +e.style.zoom || 1, svg: !!e.querySelector('svg') }; e.hidden = true; return r; });
++    ok(t + ' : une page', pages(d) === 1, pages(d) + ' pages');
++    ok(t + ' : lisible', x.z >= 0.8, 'réduction ' + x.z);
++    ok(t + ' : texte', x.svg && /À quel point s'y fier/.test(x.t) && !/NaN|undefined|null|Infinity|\[object|&#/.test(x.t), (x.t.match(/.{30}(NaN|undefined|null|Infinity|\[object|&#).{20}/) || [''])[0]);
++    if (O) fs.writeFileSync(`${O}/fiche_${t.replace(/\W+/g, '_')}.pdf`, d);
++    return x.t;
++  };
++  const taches = [], P = process.env.PARTIE ? process.env.PARTIE.split('') : null; /* PARTIE=34 : seulement les parties 3 et 4 */
++  /* 1. toutes les situations et tous les plans : fiche d'une page, première page sans bilan des commerces */
++  for (const [k, sits] of [['a', ['aujourdhui']], ['b', ['rouverte', 'definitive']]])
++    taches.push((!P || P.includes('1')) && (async () => {
++      const p = await neuf();
++      for (const sit of sits)
++        for (const pl of ['0', ...(await p.evaluate(() => ORDV))]) {
++          await p.evaluate(h => lienOuvrir(h), `#v=0&ville=${sit}&plan=${pl}&heure=peak`); await pret(p);
++          const t = await p.locator('#res').innerText(), on = await p.locator('#b_com').count();
++          ok(`${sit} ${pl} : pas de bilan des commerces`, !/commerces dont/.test(t) && !/\d+\s*commerces/.test(t));
++          ok(`${sit} ${pl} : lien commerces`, (pl === '0' && sit === 'aujourdhui') || (pl === '0' && sit === 'rouverte') ? on === 0 : on === 1);
++          await fiche(p, `${sit} ${pl}`);
++          if (k === 'a' && pl === '1') { await p.click('#b_com'); ok('tableau complet', /dans une rue plus calme, \d+ dans une rue plus chargée/.test(await p.locator('#pane').innerText())); await p.click('#dlgx'); }
++        }
++    })());
++  /* 2. aller-retour : l'autre page retrouve le même état et le même résultat */
++  taches.push((!P || P.includes('2')) && (async () => {
++    const p = await neuf(), q = await neuf();
++    const R = await p.evaluate(() => { const v = C.map((c, i) => [c, i]).filter(([c]) => c._t && !c.struct && c.nom !== '(sans nom)'); return ['Rue des Cités', 'Rue Heurtault', 'Rue Paul Doumer'].map(n => v.find(([c]) => c.nom === n)[0].id); });
++    const cas = {
++      'une rue fermée': `ville=aujourdhui&plan=1c&heure=offpeak&rues=${R[0]}.ferme..`,
++      'trois rues': `ville=rouverte&plan=1&heure=hpm&l15=1&rues=${R[0]}.oneway.sn.rue~${R[1]}.calm20..rue~${R[2]}.filter..`,
++      'projet et vélo': 'ville=rouverte&plan=4&heure=peak&rep=1&velo=prudent&amorti=off',
++      'heure de la journée': 'ville=aujourdhui&plan=1&heure=17',
++    };
++    for (const [t, c] of Object.entries(cas)) {
++      await p.evaluate(h => lienOuvrir('#v=' + D.versions[0].v + '&' + h), c); await pret(p);
++      const etat = () => ({ code: lienCode(), s: JSON.stringify({ ...S_, lens: 0, sel: 0, sur: 0, rid: 0 }), q: B.ev.vkmTrQuartiers, h: JO?.h });
++      const a = await p.evaluate(etat);
++      ok(t + ' : code relu tel quel', a.code.replace(/^v=\d+&/, '') === new URLSearchParams(c).toString(), a.code);
++      await q.goto('about:blank'); await q.goto(u + '#' + a.code); await pret(q);
++      const z = await q.evaluate(etat);
++      ok(t + ' : même scénario', z.code === a.code && z.s === a.s && z.h === a.h, z.s + '\n' + a.s);
++      ok(t + ' : même résultat', Math.abs(z.q - a.q) < 1e-6 * Math.max(1, a.q), z.q + ' ' + a.q);
++      await fiche(p, t);
++    }
++    /* clic réel : le menu change le plan, l'ancien lien quitte la barre d'adresse */
++    await q.goto('about:blank'); await q.goto(u + '#' + (await p.evaluate(() => 'v=' + D.versions[0].v + '&ville=aujourdhui&plan=1c&heure=peak'))); await pret(q);
++    ok('lien gardé à l\'ouverture', (await q.evaluate(() => location.hash)).includes('plan=1c'));
++    await q.click('[data-m=sc]'); await q.click('[data-k="sc:4"]'); await pret(q);
++    ok('ancien lien retiré', !(await q.evaluate(() => location.hash)));
++    await q.click('#b_part'); const v = await q.inputValue('#p_url'); ok('code du plan choisi', /plan=4/.test(v), v);
++    if (O) await q.screenshot({ path: O + '/partage_ordi.png' });
++    await q.fill('#p_lu', 'https://exemple.fr/#' + (await p.evaluate(() => lienCode()))); await q.click('#p_ouv'); await pret(q);
++    ok('scénario reçu ouvert', !(await q.locator('#part').isVisible()) && (await q.evaluate(() => lienCode())) === (await p.evaluate(() => lienCode())));
++    /* beaucoup de rues modifiées : toujours une page */
++    const l = await p.evaluate(() => C.filter(c => c._t && !c.struct && c.nom !== '(sans nom)').filter((c, i) => i % 40 === 0).slice(0, 18).map(c => c.id + '.calm20..').join('~'));
++    await p.evaluate(l => lienOuvrir('#v=0&ville=aujourdhui&plan=2&heure=peak&rues=' + l), l); await pret(p); await fiche(p, 'dix-huit rues et 35 filtres');
++  })());
++  /* 3. vie privée et liens abîmés */
++  taches.push((!P || P.includes('3')) && (async () => {
++    const p = await neuf(), avant = await p.evaluate(() => lienCode()), f0 = await fiche(p, 'sans trajet');
++    await p.click('#m_traj'); await p.waitForTimeout(200);
++    for (const [i, v] of [['a', '12 rue du landy'], ['b', '30 rue danielle casanova']]) { await p.fill('#ad_' + i, v); await p.waitForTimeout(150); await p.locator(`#adl_${i} [role=option]`).first().click(); await p.waitForTimeout(150); }
++    ok('trajet affiché', /min/.test(await p.locator('#moi').innerText()));
++    ok('adresses absentes du lien', (await p.evaluate(() => lienCode())) === avant);
++    const t = await fiche(p, 'avec un trajet saisi');
++    ok('adresses absentes de la fiche', t === f0 && !/\b(12|30) rue/i.test(t));
++    await p.evaluate(() => document.querySelector('#b_part').click());
++    ok('adresses absentes de la fenêtre', !/casanova|\b12 rue/i.test(await p.evaluate(() => document.querySelector('#part').innerHTML)));
++    await p.click('#p_x');
++    const r = await p.evaluate(() => {
++      const base = '#v=82&ville=aujourdhui&plan=1&heure=peak', id = C[0].id;
++      return {
++        nuls: ['', '#', 'bonjour', '#ville=__proto__&plan=1', '#ville=chantier&plan=0', '#ville=aujourdhui'].map(x => lienLire(x) === null),
++        rues: ['constructor.ferme..', id + '.toString..', id + '.oneway..', id + '.oneway.<b>.', '<img src=x onerror=alert(1)>.ferme..', '~~~...'].map(x => lienLire(base + '&rues=' + encodeURIComponent(x)).S.rules.length),
++        actu: lienLire(base + '&actu=9999999~a_b~1~1~0~1~0~1').actu === undefined, h: lienLire(base.replace('peak', '99')).S.prd, plan: lienLire(base.replace('plan=1', 'plan=zz')).notes.length,
++      };
++    });
++    ok('textes étrangers refusés', r.nuls.every(Boolean), JSON.stringify(r.nuls)); ok('rues fausses ignorées', r.rues.every(x => !x), JSON.stringify(r.rues)); ok('valeurs inconnues ramenées au réglage normal', r.actu && r.h === 'peak' && r.plan === 2, JSON.stringify(r));
++    /* textes de la page */
++    const T = await p.evaluate(() => Object.fromEntries(['gui', 'src', 'reg', 'cmp'].map(t => (show(t), [t, document.querySelector('#pane').innerText]))));
++    ok('guide', T.gui.length > 2500 && !/NaN|undefined|27,6|MSA|Wardrop|BPR/.test(T.gui), (T.gui.match(/.{20}(NaN|undefined|27,6|MSA|Wardrop|BPR).{20}/) || [''])[0]);
++    ok('sources', !/−10 %|\+8 %|27,6/.test(T.src) && /Commerces : rue plus calme/.test(T.src));
++    ok('contrôles', !/30 blocs/.test(T.reg) && /Échoué/.test(T.reg));
++    ok('solidité expliquée', /Quel objectif échoue/.test(T.cmp) && /Pourquoi les filtres échouent/.test(T.cmp) && !/NaN|undefined/.test(T.cmp));
++    if (O) for (const t of ['gui', 'reg', 'cmp']) { await p.evaluate(t => show(t), t); if (t === 'cmp') await p.evaluate(() => [...document.querySelectorAll('#pane h2')].find(h => /Solidité/.test(h.textContent)).scrollIntoView()); await p.screenshot({ path: `${O}/onglet_${t}.png` }); }
++  })());
++  /* 4. téléphone */
++  taches.push((!P || P.includes('4')) && (async () => {
++    const p = await neuf(devices['Pixel 7']);
++    if (O) await p.screenshot({ path: O + '/tel_accueil.png' });
++    await p.click('#b_part'); await p.waitForTimeout(200);
++    const r = await p.evaluate(() => { const q = document.querySelector('#part').getBoundingClientRect(); return [q.left, q.right, q.top, q.bottom, innerWidth, innerHeight, document.documentElement.scrollWidth]; });
++    ok('téléphone : fenêtre entière', r[0] >= 0 && r[1] <= r[4] && r[2] >= 0 && r[3] <= r[5] && r[6] <= r[4], r.join(' '));
++    if (O) await p.screenshot({ path: O + '/tel_partage.png' });
++    await p.click('#p_x'); await fiche(p, 'depuis un téléphone');
++    await p.setViewportSize({ width: 892, height: 360 }); await pret(p);
++    ok('à l\'horizontale : bouton visible', await p.locator('#b_part').isVisible() && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
++    if (O) await p.screenshot({ path: O + '/tel_paysage.png' });
++  })());
++  const res = await Promise.allSettled(taches.filter(Boolean));
++  res.forEach(r => r.status === 'rejected' && ok('ARRÊT ' + r.reason.message.slice(0, 600), false));
++  await b.close(); fs.unlinkSync(F);
++  console.log(n + ' contrôles, ' + (ko ? ko + ' échec(s)' : 'tout est bon')); process.exit(ko ? 1 : 0);
++})();
+diff --git a/sources/tests/types.js b/sources/tests/types.js
+new file mode 100644
+index 0000000..1f27389
+--- /dev/null
++++ b/sources/tests/types.js
+@@ -0,0 +1,90 @@
++// Types de rue et pourcentages (v82) : grands axes, collectrices, petites rues comparés aux tirages publiés ; une hausse sur les grands axes n'est pas un défaut ; un % partout où une rue passe « de X à Y ». node types.js page.html [images]
++const { chromium } = require('playwright'),
++  path = require('path'),
++  D = JSON.parse(require('fs').readFileSync(path.join(__dirname, '../donnees_page.json')));
++const fs = require('fs'),
++  [, , F0, O] = process.argv,
++  F = path.join(require('os').tmpdir(), 'types_' + process.pid + '.html');
++fs.writeFileSync(F, fs.readFileSync(F0, 'utf8').replace('window.__S = S;', 'window.__S = S;Object.assign(window,{D,C,$,TYPES,TYPE_DE,kmType,kmPetites,parType,changed,impFaire,bilan,ruesPane,typesPane,upd,S_:S});Object.defineProperties(window,{B:{get:()=>B}});'));
++(async () => {
++  const b = await chromium.launch(),
++    p = await (await b.newContext({ viewport: { width: 1300, height: 850 } })).newPage();
++  let ko = 0,
++    n = 0;
++  p.on('pageerror', e => (ko++, console.log('ERREUR', e.message)));
++  const ok = (t, v, d = '') => (n++, v || (ko++, console.log('KO ', t, d)));
++  const w = async () => {
++    await p.waitForTimeout(200);
++    await p.waitForFunction(() => window.__bundle && !document.body.classList.contains('busy'), null, { timeout: 200000 });
++  };
++  const clic = async (m, k) => {
++    await p.click(`[data-m=${m}]`);
++    await p.click(`[data-k="${k}"]`);
++    await w();
++  };
++  await p.goto('file://' + path.resolve(F));
++  await w();
++  const lire = () =>
++    p.evaluate(() => {
++      const f = Object.fromEntries(TYPES.map(([t]) => [t, [kmType(B, t, 1), kmType(B, t)]]));
++      impFaire();
++      const fiche = $('imp').innerText || $('imp').textContent;
++      return { f, pet: kmPetites(B), x: changed() ? parType() : null, res: $('res').innerText, fiche, bil: bilan(), rues: changed() ? ruesPane() : '', ty: typesPane(), n: Object.values(TYPE_DE).filter(t => t !== 'auto').length };
++    });
++  for (const sit of Object.keys(D.sit.sit).filter(k => k !== 'chantier')) {
++    await clic('sit', 'sit:' + sit);
++    for (const c of Object.keys(D.sit.sit[sit].ind.pk).filter(c => /^[1-5]/.test(c))) {
++      await p.click('[data-m=sc]');
++      const l = p.locator(/^1/.test(c) ? `[data-k="va:${c}"]` : `[data-k="sc:${c}"]`);
++      if (!(await l.count())) {
++        await p.keyboard.press('Escape');
++        continue;
++      }
++      await l.first().click();
++      await w();
++      const r = await lire(),
++        I = D.sit.sit[sit].ind.pk[c],
++        t = sit + ' ' + c;
++      ok(t + ' petites rues : même calcul', Math.abs(r.f.loc[1] - r.pet) < 1e-6);
++      for (const k of ['axe', 'coll', 'loc']) {
++        ok(`${t} ${k} : tirages publiés`, r.x[k].m === I[k][0] && r.x[k].sd === I[k][1]);
++        const v = 100 * (r.f[k][1] / r.f[k][0] - 1);
++        ok(`${t} ${k} : tirage affiché proche`, Math.abs(v - I[k][0]) <= 3 * I[k][1] + 0.5, `${v.toFixed(1)} contre ${I[k][0]} ± ${I[k][1]}`);
++      }
++      ok(t + ' première page', /Grands axes/.test(r.res) && /Rues collectrices/.test(r.res));
++      ok(t + ' tableau et principe', /Le trafic doit d'abord passer par les grands axes/.test(r.ty) && /Petites rues/.test(r.ty));
++      ok(t + ' grands axes ni gain ni défaut', !/<span>Voitures sur les grands axes/.test(r.bil) && /ni comme un gain ni comme un défaut/.test(r.bil));
++      const de = r.fiche.match(/: de [\d\s\u202f]+ à [\d\s\u202f]+/g) || [],
++        pc = r.fiche.match(/([−+][\d\s\u202f,]+ %|0 %|presque vide avant)(?: \*)? [^%:]+ : de [\d\s\u202f]+ à/g) || [];
++      ok(t + ' fiche : un % par rue', de.length === pc.length, de.length + ' / ' + pc.length);
++      ok(t + ' fiche : trois types', ['Grands axes', 'Rues collectrices', 'Petites rues'].every(x => r.fiche.includes(x)));
++      ok(t + ' texte', !/NaN|undefined|Infinity|∞/.test(r.res + r.fiche + r.bil + r.rues + r.ty));
++      console.log(t, '|', r.ty.match(/Ici,[^<]*/)[0], '|', ['axe', 'coll', 'loc'].map(k => k + ' ' + r.x[k].m).join(', '));
++      if (O && sit === 'aujourdhui' && c === '1c') {
++        await p.screenshot({ path: O + '/types_accueil.png' });
++        await p.click('#b_det');
++        await p.waitForTimeout(200);
++        await p.screenshot({ path: O + '/types_detail1.png' });
++        await p.evaluate(() => [...document.querySelectorAll('#pane h2')].find(h => /Où roulent/.test(h.textContent)).scrollIntoView());
++        await p.screenshot({ path: O + '/types_detail2.png' });
++        await p.keyboard.press('Escape');
++        await p.emulateMedia({ media: 'print' });
++        await p.pdf({ path: O + '/fiche_types.pdf', preferCSSPageSize: true, printBackground: true });
++        await p.emulateMedia({ media: 'screen' });
++      }
++    }
++  }
++  /* un seul tirage : une rue fermée à la main */
++  await p.evaluate(() => {
++    const i = C.findIndex(c => /Rue des Cités/.test(c.nom));
++    S_.rules.push({ key: C[i].id, catIdx: i, nom: C[i].nom, action: 'ferme', direction: 'fwd', scope: 'segment' });
++    upd();
++  });
++  await w();
++  const r = await lire();
++  ok('rue fermée : marges connues', ['axe', 'coll', 'loc'].every(k => Number.isFinite(r.x[k].m) && r.x[k].sd > 0 && r.x[k].n === 1) && /Un seul tirage/.test(r.ty) && !/NaN|undefined/.test(r.ty + r.fiche + r.res), JSON.stringify(r.x));
++  console.log(r.n + ' tronçons classés.', n, 'contrôles,', ko ? ko + ' échec(s)' : 'tout est bon');
++  await b.close();
++  fs.unlinkSync(F);
++  process.exit(ko ? 1 : 0);
++})().catch(e => (console.log('ARRÊT', e.message), process.exit(1)));
+diff --git a/sources/textes.py b/sources/textes.py
+new file mode 100644
+index 0000000..4079566
+--- /dev/null
++++ b/sources/textes.py
+@@ -0,0 +1,120 @@
++"""Met à jour les textes hérités des versions précédentes : fiches de l'onglet Sources et contrôles automatiques (v82).
++usage : textes.py donnees_page.json dossier_calcul
++Aucun seuil n'est modifié ici. Les valeurs viennent des données, pas de ce fichier.
++Si un texte à corriger a changé dans le script de calcul, le programme s'arrête : il faut relire la correction."""
++import csv, json, os, re, sys
++
++F, CA = sys.argv[1:3]
++d = json.load(open(F, encoding='utf8'))
++sim, P = d['sim'], d['sim']['params']
++R = {x['id_source']: x for x in sim['sources_registry']}
++nf = lambda x: f'{x:,.0f}'.replace(',', ' ')
++pc = lambda x: f'{100 * x:.0f} %'
++dec = lambda x: f'{x:.1f}'.replace('.', ',').replace(',0', '')
++
++
++def change(i, champ, avant, apres):
++    t = R[i][champ]
++    if apres in t and avant not in t:
++        return
++    assert avant in t, f'{i} / {champ} : texte à corriger introuvable, à relire : « {avant[:70]} »'
++    R[i][champ] = t.replace(avant, apres)
++
++
++# ---------- fiches de sources ----------
++part = P['insee_local_split']
++R['SRC-03']['usage_modele'] = (
++    "Repère sur les navettes domicile-travail et sur la part de la voiture. "
++    f"La répartition des trajets locaux ({pc(part[0])} sortants, {pc(part[1])} entrants, {pc(part[2])} internes) vient des trajets tous motifs, fiche SRC-27.")
++change('SRC-05', 'usage_modele', "l'onglet Accidents", "l'ajout « Accidents » de la carte")
++change('SRC-09', 'usage_modele', 'Pénalité de feu (12 s).', "Emplacement des feux ; l'attente est calculée à part, fiche SRC-F1.")
++od = sim['od']
++R['SRC-11'].update(
++    domaine='Trajets simulés et réglage du trafic de passage',
++    source_exacte="Trajets de commune à commune (fiche SRC-27), réglés sur les comptages réels (fiche SRC-18 et comptages de la DRIEAT) et sur les volumes de l'étude Systra.")
++change('SRC-11', 'valeurs_injectees', '4 catégories x 200 paires OD (800 relations routées/itération)',
++       f"{len(od['transit_pur'])} trajets types de passage, {len(od['echange_sortant'])} sortants, {len(od['echange_entrant'])} entrants et {len(od['interne'])} dans la ville")
++change('SRC-13', 'limite_et_verification', "Comparable en un clic sur la carte HTML via le menu déroulant 'Équilibre élastique (Wardrop)' (Symétrique / Transit seul / Sans verrou).",
++       "Les trois réglages possibles se comparent dans l'onglet « Réglages et contrôles », partie « Réglage avancé ».")
++change('SRC-16', 'limite_et_verification', "Double exécution Python (SciPy) et JavaScript (navigateur) avec affichage automatique de l'écart relatif maximal (%) en direct sur la carte.",
++       "Seuils choisis pour cette étude. Le calcul Python et celui de la page sont comparés à la fabrication, plus en direct sur la carte.")
++R['SRC-21']['limite_et_verification'] = "Le coefficient qui passe des navettes à tous les motifs est fixé pour retrouver les trajets de la fiche SRC-27. Le contrôle V01 compare ce trafic local à une estimation plus ancienne. Le contrôle V03 porte sur les rues gardées à part du réglage."
++change('SRC-Q1', 'source_exacte', 'Liens dans methode_et_sources.md.', 'Guides : https://www.livingstreets.org.uk/media/smynmwyj/lcc021-low-traffic-neighbourhoods-detail-v9.pdf et https://transports.public.lu/dam-assets/planifier/outils/apaisement/fr/a12.pdf')
++R.pop('SRC-R1', None)   # temps en transports : retirés de la page en v77
++change('SRC-24', 'usage_modele', '(27,6 u.)', f"({dec(P['local_ref_equiv_units'])} unités)")
++# noms des contrôles cités dans les fiches : anciens numéros C.., devenus I.. ou V..
++NOMS = {'C02': 'I02', 'C05': 'I05', 'C06': 'V01', 'C08': 'I08', 'C11': 'I10', 'C13': 'I12', 'C14': 'I13', 'C15': 'I13'}
++for x in R.values():
++    for k, t in x.items():
++        if k == 'id_source' or not isinstance(t, str):
++            continue
++        t = re.sub(r'\bC(02|05|06|08|11|13|14|15)\b', lambda m: NOMS[m.group(0)], t)
++        t = re.sub(r'\b(\d{1,2}) (\d) %', r'\1,\2 %', t)   # virgules perdues dans les fiches SRC-01 à SRC-03
++        x[k] = re.sub(r'(?<=\S)  (?=\S)', ', ', t)
++    x['domaine'] = re.sub(r'^v\d+ : ', '', x['domaine'])
++    x['domaine'] = x['domaine'][0].upper() + x['domaine'][1:]
++if '(5 76 km²)' in R['SRC-01']['valeurs_injectees']:
++    change('SRC-01', 'valeurs_injectees', '15341.1 hab./km² (5 76 km²)', '15 341 hab./km² (5,76 km²)')
++# commerces : plus aucun effet sur les ventes depuis la v73. Le poids par chiffre d'affaires n'est donc plus lu.
++CH = {k: float(v) for k, v in re.findall(r'(\w+): ([\d.]+)', re.search(r'const CH = \{(.*?)\}', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'page/commerces.js'), encoding='utf8').read()).group(1))}
++R.pop('SRC-C2', None)
++R['SRC-C3'].update(
++    domaine='Commerces : rue plus calme ou plus chargée',
++    source_exacte="Trafic simulé par le modèle, avant et après. Les études sur les ventes sont citées dans l'onglet Commerces, mais aucune valeur n'en est tirée.",
++    valeurs_injectees=f"Une rue est classée à partir de {pc(CH['mini'])} d'écart, au-dessus de {nf(CH['seuil'])} voitures par heure, si {nf(CH['accord'] * 5)} tirages sur 5 vont dans le même sens.",
++    usage_modele="Nombre de commerces dont la rue devient plus calme ou plus chargée. Aucun effet sur les ventes n'est chiffré depuis la version 73.",
++    limite_et_verification="Les seuils sont des choix, sans source. L'effet sur les ventes n'est pas connu : les études faites ailleurs se contredisent.")
++sim['sources_registry'] = REG = list(R.values())
++
++# ---------- contrôles automatiques ----------
++A = sim['audit']
++K = {c['id'].split('_')[0]: c for c in A['checks'] if c['id'] not in ('I61_TRAVERSEES', 'I61_BUS')}
++champs = ('id_source', 'statut', 'domaine', 'source_exacte', 'valeurs_injectees', 'usage_modele', 'limite_et_verification')
++vides = [x.get('id_source', '?') for x in REG if not all(str(x.get(k, '')).strip() for k in champs)]
++ids = [x['id_source'] for x in REG]
++n = {s: sum(x['statut'] == s for x in REG) for s in ('OFFICIEL_OBSERVE', 'SCRAPE_GEOSPATIAL', 'HYPOTHESE_MODELE')}
++K['I11'].update(
++    label=f'Chaque source est documentée ({len(REG)} fiches)',
++    ok=len(REG) >= 26 and not vides and len(set(ids)) == len(ids),   # même minimum qu'avant (26), plus l'unicité
++    detail=f"{len(REG)} fiches complètes dans l'onglet Sources : {n['OFFICIEL_OBSERVE']} de données officielles, {n['SCRAPE_GEOSPATIAL']} d'OpenStreetMap et d'API, {n['HYPOTHESE_MODELE']} d'hypothèses du modèle." if not vides else 'Fiches incomplètes : ' + ', '.join(vides))
++# V05 : mêmes jeux d'hypothèses que l'onglet Comparer. Même règle qu'avant : au moins 9 jeux, et 70 % de tenue pour un plan de filtres.
++q = sim.get('sensitivity')
++if q:
++    b = q['by_sc']
++    pl = d['plan']['filtres']
++    nom = {'1': next(v for v in d['variantes']['liste'] if v['id'] == '1')['court'], '1b': '12 rues et boucle Karman', '1c': '13 sens uniques',
++           '2': f'{len(pl)} filtres', '3': f'{len(pl)} filtres et 20 km/h',
++           '4': f"{sum(1 for f in pl if f['e'])} filtres", '5': f"{sum(1 for f in pl if f['e'])} filtres et 20 km/h"}
++    K['V05'].update(
++        ok=q['n_configs'] >= 9 and max(b[c]['glob_pct'] for c in ('2', '3')) >= 70,
++        detail=f"Sur {q['n_configs']} jeux d'hypothèses, les trois objectifs sont atteints ensemble dans : "
++        + ', '.join(f"{dec(b[c]['glob_pct'])} % des cas ({nom[c]})" for c in b) + '. Seuil : 70 %. Détail dans l\'onglet Comparer.')
++POURQUOI = {
++    'V01': "Deux estimations ne concordent pas. Le modèle part des trajets quotidiens tirés de l'Insee et de l'enquête régionale (fiche SRC-27). La fenêtre de 3 600 à 6 200 vient d'un calcul plus ancien : les navettes domicile-travail, multipliées par un coefficient de 1,2 à 1,65 dont la source n'est pas connue. On ne sait pas laquelle est la plus juste. Le modèle compte peut-être trop de trafic local, et donc pas assez de transit. Le seuil n'a pas été élargi.",
++    'V03': "Dans les rues que le modèle n'a pas vues pendant son réglage, il se trompe encore trop. C'est une vraie limite : le chiffre d'une rue précise est un ordre de grandeur.",
++    'V04': "Aucun comptage réel n'est disponible aux entrées de la ville. Le contrôle échoue par manque de données. Des comptages de la Ville ou du Département permettraient de le refaire.",
++    'V05': "Les plans de filtres réduisent le transit, mais allongent trop les trajets en voiture des habitants au regard de l'objectif fixé. Cet allongement est en partie recherché, mais l'objectif n'a pas été assoupli : l'échec reste affiché.",
++    'V06': "Au moins un point utilisé pour le réglage reste très loin du modèle. Les points concernés sont dans l'onglet Comptages, avec leur note.",
++}
++for k, t in POURQUOI.items():
++    K[k].pop('pourquoi', None)
++    if not K[k]['ok']:
++        K[k]['pourquoi'] = t
++f = lambda fam: [c for c in A['checks'] if c['family'] == fam]
++A.update(n_ok=sum(c['ok'] for c in A['checks']), n_total=len(A['checks']),
++         n_int_ok=sum(c['ok'] for c in f('INTEGRITE')), n_int_tot=len(f('INTEGRITE')),
++         n_emp_ok=sum(c['ok'] for c in f('VALIDATION')), n_emp_tot=len(f('VALIDATION')))
++json.dump(d, open(F, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
++
++# mêmes textes dans les fichiers du dossier calcul
++with open(os.path.join(CA, 'registre_sources_transparence.csv'), 'w', encoding='utf-8-sig', newline='') as g:
++    w = csv.DictWriter(g, ('id_source', 'statut', 'statut_label', *champs[2:]), delimiter=';', extrasaction='ignore', lineterminator='\n')
++    w.writeheader()
++    w.writerows(REG)
++with open(os.path.join(CA, 'audit_qualite_donnees.txt'), 'w', encoding='utf8') as g:
++    g.write(f"Contrôles automatiques, version {d['versions'][0]['v']}. Fichier écrit par sources/textes.py, comme l'onglet « Réglages et contrôles ».\n")
++    for fam, t, a, b in (('INTEGRITE', 'Le calcul est-il cohérent ?', 'n_int_ok', 'n_int_tot'), ('VALIDATION', 'Le modèle colle-t-il au terrain ?', 'n_emp_ok', 'n_emp_tot')):
++        g.write(f'\n{t} {A[a]} sur {A[b]}\n')
++        for c in f(fam):
++            g.write(f"[{'Réussi' if c['ok'] else 'Échoué'}] {c['id']} : {c['label']}\n    {c['detail']}\n" + (f"    {c['pourquoi']}\n" if c.get('pourquoi') else ''))
++print(f"textes : {len(REG)} sources, contrôles {A['n_int_ok']}/{A['n_int_tot']} et {A['n_emp_ok']}/{A['n_emp_tot']}")

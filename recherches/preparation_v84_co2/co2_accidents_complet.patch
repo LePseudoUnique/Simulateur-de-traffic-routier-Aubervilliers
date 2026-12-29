@@ -1,0 +1,107 @@
+diff -u -r -x '*.html' -x donnees_page.json a/methode_co2_accidents.md b/methode_co2_accidents.md
+--- a/methode_co2_accidents.md	2026-12-27 20:37:06.849657384 +0000
++++ b/methode_co2_accidents.md	2026-12-27 20:46:11.175247361 +0000
+@@ -7,7 +7,7 @@
+ Un gain n'apparaît en première page que si ces conditions sont remplies :
+ 
+ 1. il est **net** : même règle que les autres chiffres (4 tirages sur 5 dans le même sens, au moins 1 %, écart au moins égal à la marge) ;
+-2. il reste une baisse **sans aucun trajet supposé supprimé ou reporté** (vers le vélo, le bus ou la ligne 15), car ces reports sont des hypothèses du modèle ;
++2. il reste une baisse nette, au sens de la même règle, **sans aucun trajet supposé supprimé ou reporté** (vers le vélo, le bus ou la ligne 15), car ces reports sont des hypothèses du modèle ;
+ 3. pour les accidents, les émissions totales n'augmentent pas nettement. Les accidents ne sont comptés que dans la ville : si les voitures roulent plus au total, une partie du risque peut être déplacée chez les voisins.
+ 
+ Sinon, la première page dit « pas de gain certain », et le détail donne le chiffre et dit pourquoi il n'est pas annoncé. Une hausse nette est signalée dans les contreparties.
+@@ -59,7 +59,7 @@
+ 
+ ## Rue modifiée par l'utilisateur
+ 
+-Un seul tirage, à l'heure affichée. La marge est la médiane de celles des plans publiés.
++Un seul tirage, à l'heure affichée. La marge est la médiane de celles des plans publiés. Un seul tirage ne montre pas si le gain tient dans 4 tirages sur 5 : la première page ne donne donc aucun chiffre. Elle écrit au plus « baisse possible, mais fragile », et le détail donne l'estimation. Exemple : 15 filtres, ligne 15 et projet République, traversée rouverte. La baisse des accidents sans aucun report n'est nette que dans 3 tirages sur 5.
+ 
+ Jusqu'à la v80, le modèle retirait d'office 1,2 % des trajets en voiture par rue modifiée (3,5 % au plus), sans source et quelle que soit la rue. **Ce retrait est supprimé dans la v81.** Le modèle peut encore retirer des trajets quand la durée augmente. Le calcul est donc refait sans aucun trajet supprimé ou reporté, et un gain n'est annoncé que s'il reste une baisse dans ce second calcul.
+ 
+diff -u -r -x '*.html' -x donnees_page.json a/sources/page/climat.js b/sources/page/climat.js
+--- a/sources/page/climat.js	2026-12-27 20:37:07.594645186 +0000
++++ b/sources/page/climat.js	2026-12-27 20:46:11.188443226 +0000
+@@ -1,6 +1,6 @@
+ /* ---------- CO2 et accidents (v81) ----------
+    Plan publié : moyenne de 5 tirages, de 6 h à 22 h (climat_tirages.js). Rue modifiée ou autre réglage : calcul affiché, un seul tirage, à l'heure affichée, marge habituelle des plans publiés.
+-   Un gain n'est annoncé en première page que s'il est net ET s'il reste une baisse sans aucun trajet supposé supprimé ou reporté (vélo, bus, ligne 15). Le reste est dans le détail.
++   Un gain n'est annoncé en première page que s'il est net ET s'il reste une baisse nette sans aucun trajet supposé supprimé ou reporté (vélo, bus, ligne 15). Le reste est dans le détail.
+    Accidents : comptés dans la ville seulement. Si le trafic augmente au total, une partie du risque peut être déplacée chez les voisins : pas d'annonce. */
+ const CK = D.climat || null,
+   CT = CK?.tirages || null;
+@@ -18,8 +18,8 @@
+   const x = CLIM.ecartRisque(L.map(r => r.acc[nom]));
+   return { ...x, s: sens([(100 * x.m) / x.avant, (100 * x.sd) / x.avant, x.acc], 1) };
+ }
+-/* solide : la baisse reste une baisse sans aucun report */
+-const solide = (x, v) => x.s < 0 && !!v && v.m < 0,
++/* solide : la baisse est nette, et elle le reste sans aucun report (même règle, même marge) */
++const solide = (x, v) => x.s < 0 && v?.s < 0,
+   deplace = c => c.complet.co2.s > 0 || c.fixe?.co2.s > 0,
+   regle = o => {
+     o.co2ok = solide(o.complet.co2, o.fixe?.co2);
+@@ -94,9 +94,11 @@
+   },
+   nbA = x => nf(Math.abs(x), Math.abs(x) < 10 ? 1 : 0),
+   quandC = c => (c.jour ? 'par jour, de 6 h à 22 h' : "par heure, à l'heure affichée");
+-/* première page : seulement les gains nets qui ne reposent pas sur une hypothèse */
++/* première page : seulement les gains nets qui ne reposent pas sur une hypothèse. Calcul affiché : un seul tirage ne montre pas si le gain tient dans 4 tirages sur 5, donc aucun chiffre, seulement « fragile » */
+ function phraseClimat(c) {
+   if (!c) return '';
++  if (!c.jour && (c.co2ok || c.accok))
++    return `<span class="hab" id="clim">${c.co2ok && c.accok ? 'CO2 et accidents : baisse possible, mais fragile' : c.co2ok ? 'CO2 : baisse possible, mais fragile' : 'Accidents : baisse possible, mais fragile. CO2 : pas de gain certain'}${c.co2ok && !c.accok ? '. Accidents : pas de gain certain' : ''}. Calculé une seule fois. <button class="lk" data-det="clim">Voir l'estimation</button></span>`;
+   const a = c.complet.acc,
+     x = c.complet.co2,
+     t = [];
+@@ -114,7 +116,7 @@
+   if (a.s > 0) l.push([`accidents +${nbA(a.m)} par an`, `Il y aurait environ ${nbA(a.m)} accidents corporels de plus par an (± ${nbA(a.sd)}).`]);
+   return l;
+ }
+-const motC = (s, ok, att, dep) => (s < 0 ? (att ? 'Baisse à vérifier' : ok ? 'Baisse nette' : dep ? 'Baisse nette dans la ville, mais les voitures roulent plus au total : une partie du risque peut être déplacée hors de la ville' : 'Baisse nette, mais seulement grâce à des trajets supposés supprimés ou reportés') : s > 0 ? 'Hausse nette' : 'Pas net');
++const motC = (s, ok, att, dep, un) => (s < 0 ? (att ? 'Baisse à vérifier' : ok ? (un ? 'Baisse possible, mais fragile : calculée sur un seul tirage' : 'Baisse nette') : dep ? 'Baisse nette dans la ville, mais les voitures roulent plus au total : une partie du risque peut être déplacée hors de la ville' : 'Baisse nette, mais seulement grâce à des trajets supposés supprimés ou reportés') : s > 0 ? 'Hausse nette' : 'Pas net');
+ function climatPane() {
+   const c = climat();
+   if (!c) return '';
+@@ -137,8 +139,8 @@
+        ]
+      : [lg('<b>Effet total</b>', c.complet), ...(c.fixe ? [lg('Sans aucun report', c.fixe)] : [])]),
+  ])}
+- <p><b>CO2 : ${motC(x.s, c.co2ok, c.attente).toLowerCase()}.</b> Tout le réseau calculé, ${quandC(c)}. Repère : les voitures émettent environ ${kgC(x.base)} dans la ville.</p>
+- <p><b>Accidents corporels : ${motC(a.s, c.accok, c.attente, c.fixe && solide(a, c.fixe.acc) && c.dep).toLowerCase()}.</b> Repère : environ ${nf(a.avant)} par an dans la ville.</p>
++ <p><b>CO2 : ${motC(x.s, c.co2ok, c.attente, false, !c.jour).toLowerCase()}.</b> Tout le réseau calculé, ${quandC(c)}. Repère : les voitures émettent environ ${kgC(x.base)} dans la ville.</p>
++ <p><b>Accidents corporels : ${motC(a.s, c.accok, c.attente, c.fixe && solide(a, c.fixe.acc) && c.dep, !c.jour).toLowerCase()}.</b> Repère : environ ${nf(a.avant)} par an dans la ville.</p>
+  ${c.velo ? "<p>« Sans report vers le vélo » : sans les trajets supposés passer au vélo. « Sans aucun report » : sans aucun trajet supposé supprimé ou reporté, vers le vélo, le bus ou le métro.</p>" : ''}
+  ${c.velo ? '' : c.fixe ? "<p>« Sans aucun report » : sans aucun trajet supposé supprimé ou reporté vers un autre mode.</p>" : `<p>${c.attente ? 'Calcul sans aucun report en cours. ' : ''}Aucun gain n'est annoncé en première page sans ce contrôle.</p>`}
+  <h3>Rues où le risque pourrait augmenter</h3>${
+diff -u -r -x '*.html' -x donnees_page.json a/sources/tests/climat.js b/sources/tests/climat.js
+--- a/sources/tests/climat.js	2026-12-27 20:37:07.770902077 +0000
++++ b/sources/tests/climat.js	2026-12-27 20:46:11.189448199 +0000
+@@ -24,8 +24,8 @@
+     for (const c of Object.keys(D.t.sit[sit]).sort((a, b) => (a === 'r') - (b === 'r'))) {
+       if (c === 'r') { await p.click('[data-m=sc]'); await p.click('[data-k="sc:0"]'); await w(); }
+       await p.click(c === 'r' ? '[data-m=pj]' : '[data-m=sc]'); const l = p.locator(c === 'r' ? '[data-k=rep]' : /^1/.test(c) ? `[data-k="va:${c}"]` : `[data-k="sc:${c}"]`); if (!(await l.count())) { await p.keyboard.press('Escape'); continue; } await l.click();
+-      const x = D.t.sit[sit][c], d = k => x.map(r => r.co2[k][0] - r.co2.ref[0]), ba = moy(x.map(r => r.co2.ref[1])), nc = net(d('complet'), ba), nf = net(d('fixe'), ba), att = nc < 0 && moy(d('fixe')) < 0, ra = k => C.ecartRisque(x.map(r => r.acc[k])), A = ra('complet'),
+-        attA = A.m < 0 && -A.m >= A.sd && -100 * A.m / A.avant >= 1 && A.acc >= .8 && ra('fixe').m < 0 && nc <= 0 && nf <= 0, e = await lit();
++      const x = D.t.sit[sit][c], d = k => x.map(r => r.co2[k][0] - r.co2.ref[0]), ba = moy(x.map(r => r.co2.ref[1])), nc = net(d('complet'), ba), nf = net(d('fixe'), ba), att = nc < 0 && nf < 0, ra = k => C.ecartRisque(x.map(r => r.acc[k])), bn = A => A.m < 0 && -A.m >= A.sd && -100 * A.m / A.avant >= 1 && A.acc >= .8,
++        attA = bn(ra('complet')) && bn(ra('fixe')) && nc <= 0 && nf <= 0, e = await lit();
+       ok(`${sit} ${c} : CO2 annoncé seulement si net et sans aucun report`, /de CO2 en moins/.test(e.say) === att, `(attendu ${att})`); ok(`${sit} ${c} : accidents annoncés seulement si net, sans aucun report et sans trafic déplacé`, /accidents corporels évités/.test(e.say) === attA, `(attendu ${attA})`); ok(`${sit} ${c} : la page le dit sinon`, att || attA || /pas de gain certain/.test(e.say)); ok(`${sit} ${c} : textes`, !e.nan);
+       const t = await pane(); ok(`${sit} ${c} : détail`, /Part due au vélo/.test(t) && /Sans aucun report/.test(t) && /Méthode, sources et limites/.test(t)); if (O && c === '1') { fs.mkdirSync(O, { recursive: true }); await p.screenshot({ path: O + `/detail_${sit}.png` }); } await p.keyboard.press('Escape');
+       if (c === 'r') { await p.click('[data-m=pj]'); await p.click('[data-k=rep]'); await w(); await p.keyboard.press('Escape'); }
+@@ -36,6 +36,16 @@
+   ok('rue modifiée : rien annoncé avant le contrôle', !/CO2 en moins/.test(await p.innerText('#say'))); await p.click('#b_det'); await p.waitForFunction(() => /Sans aucun report/.test(document.querySelector('#pane').innerText), null, { timeout: 60000 });
+   const tx = (await p.innerText('#pane')).split('CO2 et accidents')[1].slice(0, 700), li = tx.match(/Sans aucun report\s+([−+])/); await p.keyboard.press('Escape');
+   ok('rue modifiée : annonce conforme au contrôle', li && (li[1] === '−' || !/CO2 en moins/.test(await p.innerText('#say'))), tx.replace(/\s+/g, ' ').slice(0, 330));
++  /* combinaison calculée en direct, 15 filtres + ligne 15 + République : la baisse sans aucun report doit elle aussi dépasser la marge et 1 % */
++  await p.click('[data-m=sc]'); await p.click('[data-k="sc:4"]'); await w(); await p.click('[data-m=pj]'); await p.click('[data-k=l15]'); await w();
++  if (!(await p.locator('[data-k=rep]').isVisible())) await p.click('[data-m=pj]'); await p.click('[data-k=rep]'); await w(); await p.keyboard.press('Escape');
++  await p.evaluate(() => document.querySelector('#b_det').click()); await p.waitForFunction(() => /Sans aucun report/.test(document.querySelector('#pane').innerText), null, { timeout: 60000 });
++  const kg = s => { const m = s.match(/([−+]?)([\d\s,]+?)\s*(t|kg)$/); return (m[1] === '−' ? -1 : 1) * parseFloat(m[2].replace(/\s/g, '').replace(',', '.')) * (m[3] === 't' ? 1000 : 1); },
++    cel = await p.evaluate(() => [...document.querySelectorAll('#pane tr')].find(r => r.innerText.startsWith('Sans aucun report')).cells[1].innerText.trim()), ba = kg((await p.innerText('#pane')).match(/émettent environ ([\d\s,]+ (?:t|kg)) dans/)[1]),
++    [mf, sf] = cel.split('±').map(v => kg(v.trim())); await p.keyboard.press('Escape');
++  const say = await p.innerText('#say'); if (O) await p.screenshot({ path: O + '/combinaison.png' });
++  ok('combinaison : pas de CO2 annoncé si la baisse sans report est dans la marge', !(mf >= 0 || -mf < sf || -100 * mf / ba < 1) || !/CO2 en moins/.test(say), cel + ' | ' + say.replace(/\s+/g, ' ').slice(0, 330));
++  ok('combinaison : aucun chiffre de gain en première page avec un seul tirage', !/CO2 en moins|corporels évités/.test(say) && /baisse possible, mais fragile|pas de gain certain/.test(say));
+   if (O) await p.screenshot({ path: O + '/accueil.png' });
+   console.log(ko ? `${ko} problème(s)` : 'tout est bon', 'sur', n); await b.close(); process.exit(ko ? 1 : 0);
+ })().catch(e => { console.log('ARRÊT', e.message.slice(0, 600)); process.exit(1); });

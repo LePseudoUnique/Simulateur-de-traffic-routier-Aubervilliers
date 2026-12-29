@@ -1,0 +1,42 @@
+/* ce que la recherche a trouvé, et son écart avec le changement demandé seul */
+const impose = () => (S.rules.length + gardees().length ? (S.rules.length + gardees().length > 1 ? 'Vos choix seuls' : 'Votre choix seul') : S.dose.fi || S.dose.v20 ? 'Vos réglages sans sens unique' : 'Sans sens unique'),
+  pmS = x => `${pct(x[0])} ± ${nf(x[1], 1)}`;
+const defauts = p => [
+  sens(p.ms.q, 1) < 0 ? '' : sens(p.ms.q, 1) > 0 ? 'le transit augmente quand même par rapport à la ville de départ' : 'le transit ne baisse pas nettement par rapport à la ville de départ',
+  p.ms.int[0] > NS.bilan_max_interne_pen_pct ? `les trajets en ville s'allongent de ${pcA(p.ms.int[0])} %` : '',
+].filter(Boolean);
+/* titre et phrase : liste améliorée, liste gardée, ou aucune proposition utile */
+function issue(p) {
+  if (!p.bon) return ['Aucune bonne réponse trouvée', ''];
+  const l = defauts(p),
+    d = l.length ? `Défaut restant : ${l.join(', et ')}.` : '';
+  return [sens(p.ms.q, 1) > 0 ? 'Aucune bonne réponse, la hausse est seulement limitée' : p.garde ? "L'outil n'a pas trouvé nettement mieux que votre liste" : l.length ? 'Réponse partielle' : 'Réponse trouvée', d];
+}
+const diffTxt = d => [d.plus.length && plur(d.plus.length, 'rue ajoutée', 'rues ajoutées'), d.moins.length && plur(d.moins.length, 'rue retirée', 'rues retirées'), d.autre.length && plur(d.autre.length, 'rue changée de sens', 'rues changées de sens')].filter(Boolean).join(', ');
+function reponseTxt() {
+  const p = S.plan,
+    [t, d] = issue(p),
+    c = diffTxt(p.diff);
+  return p.bon
+    ? `<span><b>${t}.</b> ${c ? `Dans votre liste : ${c}. ` : ''}${d} ${impose()} : transit de quartier ${pmS(p.seul.q)}, trajets ${pmS(p.seul.int)}. ${p.garde || !p.avant ? '' : `Avec votre liste d'avant : ${pmS(p.avant.q)}, trajets ${pmS(p.avant.int)}. `}Avec la liste : ${pmS(p.ms.q)}, trajets ${pmS(p.ms.int)}.</span><button data-al="voir">Voir la liste</button>`
+    : `<span><b>${t}.</b> Aucun ensemble de sens uniques essayé n'apporte un gain net dans ce cas.${c ? ` Dans votre liste : ${c}.` : ''} La carte montre ${impose().replace(/^V/, 'v').replace(/^S/, 's')} : transit de quartier ${pmS(p.seul.q)}, trajets ${pmS(p.seul.int)}. Essayez l'autre sens, un seul tronçon, ou des filtres.</span>`;
+}
+const cap = e => {
+  const a = D.sim.nodes[E0[e][1]],
+    b = D.sim.nodes[E0[e][0]],
+    y = b[0] - a[0],
+    x = (b[1] - a[1]) * 0.657;
+  return Math.abs(y) > Math.abs(x) ? (y > 0 ? 'vers le nord' : 'vers le sud') : x > 0 ? "vers l'est" : "vers l'ouest";
+};
+function planPane() {
+  const p = recal() ? S.plan : null;
+  return (
+    (p
+      ? `<h2>${issue(p)[0]}</h2>${issue(p)[1] ? `<p>${issue(p)[1]}</p>` : ''}` +
+        tb(th('Par rapport à la ville de départ', impose(), ...(p.avant && !p.garde ? ["Votre liste d'avant"] : []), ...(p.bon ? ['Avec la liste'] : [])), [
+          ...[['q', 'Transit dans les rues de quartier'], ['int', 'Durée des trajets dans la ville']].map(([k, t]) => tr(t, pmS(p.seul[k]), ...(p.avant && !p.garde ? [pmS(p.avant[k])] : []), ...(p.bon ? [pmS(p.ms[k])] : []))),
+        ]) +
+        `<p>${relI('ko', 14)} Simple estimation du modèle, à l'heure de pointe moyenne. Les rues sont choisies sur ${p.app} tirages de trajets, puis contrôlées sur ${p.n} autres. ± : écart type entre tirages. Recherche faite en ${p.s} secondes. La liste ne change que si le gain est net, transit et durée des trajets comptés ensemble.</p>`
+      : '') + etapesPane()
+  );
+}

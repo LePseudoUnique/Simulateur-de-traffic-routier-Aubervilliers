@@ -1,0 +1,9 @@
+const fs=require('fs'),{Worker,isMainThread,parentPort,workerData:w}=require('worker_threads'),S0=__dirname+'/../v72/';
+const cas=[['réglage actuel',()=>1],['quai et Charles Tillon seuls : 850 véh/h',(e,n)=>/Adrien Agn|Charles Tillon/.test(n)?850/e[15]:1],['toutes les rues tertiaires : x2',(e,n,c)=>/tertiary/.test(c)?2:1],['toutes les rues tertiaires : x3',(e,n,c)=>/tertiary/.test(c)?3:1]];
+const V=['Adrien Agn','Charles Tillon','Félix Faure','Landy','Jean Jaur','République','Pont de Stains'];
+if(isMainThread){const L=[];cas.forEach((_,k)=>[0,1,2,3,4].forEach(t=>L.push({k,t})));const R=cas.map(()=>[]);let n=L.length,live=4;const go=()=>{if(!L.length){if(!--live)fin();return}const j=L.shift();new Worker(__filename,{workerData:j}).on('message',m=>{R[j.k][j.t]=m;go()}).on('error',e=>{throw e})};
+ const fin=()=>{R.forEach((r,k)=>console.log(cas[k][0],'|',V.map((v,i)=>v+' '+Math.round(r.reduce((s,x)=>s+x[i],0)/5)).join(' ; ')));fs.writeFileSync('quai.json',JSON.stringify({V,cas:cas.map(c=>c[0]),R}))};for(let i=0;i<4;i++)go()}
+else{const d=JSON.parse(fs.readFileSync(S0+'sources/donnees_v71.json')),S=d.sim,o=JSON.parse(fs.readFileSync(S0+'tirages/od_'+w.t+'.json'));if(w.t){S.od=o.od;S.params.transit_equiv_units=+(+o.units).toFixed(4)}S.params.bpr_iters=50;S.params.offpeak_iters=1;
+ S.edges.forEach(e=>{if(e[13]<0)return;const f=cas[w.k][1](e,S.names[e[14]],d.cat[e[13]].cat);e[15]*=f;e[16]*=f});
+ const M=new Function(fs.readFileSync(__dirname+'/m.js','utf8')+';return createTrafficEngine')()(S,d.cat.length),z=M.simulate(0,'peak',[],false,false,false,S.params.wardrop_mode).ev;
+ parentPort.postMessage(V.map(v=>{let a=0,b=0;d.cat.forEach((c,i)=>{if(c.nom.includes(v)&&z.segFlow[i]>=0){const l=S.edges.find(e=>e[13]===i&&(e[11]&8));if(l){a+=z.segFlow[i]*z.scaleMult*l[4];b+=l[4]}}});return b?a/b/0.085:0}))}

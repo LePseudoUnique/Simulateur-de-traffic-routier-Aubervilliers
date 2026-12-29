@@ -1,0 +1,6 @@
+reglage;valeur;source
+part_pointe;0.07;"Part d'une journée qui passe pendant l'heure de pointe moyenne (matin et soir confondus). Avenue Jean Jaurès : 1 335 voitures par heure selon Systra pour 19 237 par jour comptées par la DRIEAT, soit 6,9 %. Comptages permanents de Paris à moins de 3 km : l'heure la plus chargée fait 6,2 % de la journée (médiane de 55 séries)."
+part_pointe_modele;0.085;"Valeur utilisée par le modèle pour se régler sur les comptages (K_PEAK_TO_DAILY dans le script de calcul). Aucune source trouvée. Sert seulement à montrer l'effet de ce choix sur les notes."
+seuil_bonne;5;"GEH inférieur à 5 : TAG Unit M3.1, tableau 2 (ministère britannique des transports) ; repris par l'étude Systra ; valeur par défaut de SUMO (option --geh-ok)."
+seuil_mauvaise;10;"GEH supérieur à 10 : seuil repris du DMRB britannique et utilisé par l'étude Systra."
+part_attendue;0.85;"Au moins 85 % des points sous 5 : TAG Unit M3.1, tableau 2."

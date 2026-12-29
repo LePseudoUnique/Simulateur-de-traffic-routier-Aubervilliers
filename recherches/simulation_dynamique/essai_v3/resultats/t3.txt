@@ -1,0 +1,56 @@
+2 places                                           parti/reçu 0.59 dedans 5046 dehors 12133 rues bloquées 246
+2 places + courts                                  parti/reçu 0.63 dedans 4950 dehors 10517 rues bloquées 238
+    20 Rue Émile Dubois 3565 1806>1052 q 61 capf 170 long 79 v 1 r 1
+    40 Boulevard Anatole France 1658 836>1243 q 479 capf 0 long 185 v 1 r 3
+    40 Rue Léopold Réchossière 2941 1513>479 q 74 capf 238 long 179 v 1 r 1
+    40 Allée Gabriel Rabot 3566 1807>1808 q 65 capf 0 long 75 v 1 r 1
+    45 Boulevard Anatole France 2439 1243>1233 q 449 capf 1273 long 118 v 1 r 3
+    50 Avenue du Président Roosevelt 819 434>1121 q 443 capf 0 long 59 v 1 r 3
+    50 Boulevard Anatole France 2418 1233>435 q 424 capf 638 long 44 v 1 r 3
+    55 Rue Émile Dubois 2080 1054>1807 q 57 capf 0 long 77 v 1 r 1
+    60 Avenue Victor Hugo 890 463>1322 q 362 capf 0 long 75 v 1 r 3
+    60 Avenue Jean Jaurès / Avenue Paul Vaillant Couturier 1487 754>1055 q 1230 capf 2560 long 51 v 2 r 3
+    60 Avenue Jean Jaurès 2072 1051>1215 q 1260 capf 2560 long 158 v 2 r 3
+    60 Avenue Jean Jaurès 2081 1055>1063 q 1235 capf 0 long 197 v 2 r 3
+2 places + courts + axes 2 voies                   parti/reçu 0.60 dedans 5197 dehors 11431 rues bloquées 246
+    20 Rue Émile Dubois 3565 1806>1052 q 61 capf 170 long 79 v 1 r 1
+    25 Boulevard Anatole France 2418 1233>435 q 424 capf 638 long 44 v 1 r 3
+    25 Boulevard Anatole France 2439 1243>1233 q 449 capf 1273 long 118 v 1 r 3
+    25 Avenue Victor Hugo 2576 1322>463 q 756 capf 1280 long 75 v 1 r 3
+    25 Avenue Victor Hugo 2579 1323>1459 q 731 capf 0 long 53 v 1 r 3
+    25 Avenue Victor Hugo 2829 1459>1322 q 730 capf 0 long 56 v 1 r 3
+    40 Rue Léopold Réchossière 2941 1513>479 q 74 capf 238 long 179 v 1 r 1
+    40 Allée Gabriel Rabot 3566 1807>1808 q 65 capf 0 long 75 v 1 r 1
+    45 Avenue Victor Hugo 2830 1459>1323 q 368 capf 0 long 53 v 1 r 3
+    50 Avenue Victor Hugo 2578 1323>435 q 341 capf 1276 long 87 v 2 r 3
+    55 Avenue Victor Hugo 1480 751>1324 q 439 capf 1280 long 89 v 1 r 3
+    55 Rue Émile Dubois 2080 1054>1807 q 57 capf 0 long 77 v 1 r 1
+    55 Avenue Victor Hugo 2582 1324>463 q 439 capf 0 long 26 v 1 r 3
+    55 Rue de la Motte 3424 1728>1513 q 58 capf 0 long 90 v 1 r 1
+    60 Avenue Victor Hugo 890 463>1322 q 362 capf 0 long 75 v 1 r 3
+    60 Avenue Jean Jaurès / Avenue Paul Vaillant Couturier 1487 754>1055 q 1230 capf 2560 long 51 v 2 r 3
+  demande x0.7                                     parti/reçu 0.98 dedans 437 dehors 3 rues bloquées 1
+  demande x0.8                                     parti/reçu 0.87 dedans 1795 dehors 2591 rues bloquées 73
+  demande x0.9                                     parti/reçu 0.74 dedans 3863 dehors 6014 rues bloquées 181
+  demande x1.1                                     parti/reçu 0.51 dedans 5731 dehors 16860 rues bloquées 273
+  hasard 2                                         parti/reçu 0.65 dedans 5004 dehors 9498 rues bloquées 241
+  hasard 3                                         parti/reçu 0.75 dedans 3814 dehors 6521 rues bloquées 156
+  hasard 4                                         parti/reçu 0.90 dedans 1332 dehors 2854 rues bloquées 38
+  matin                                            parti/reçu 0.51 dedans 5902 dehors 16954 rues bloquées 290
+    20 Rue Émile Dubois 3565 1806>1052 q 70 capf 170 long 79 v 1 r 1
+    25 Avenue Victor Hugo 2577 1322>1459 q 392 capf 0 long 56 v 1 r 3
+    25 Avenue Victor Hugo 2578 1323>435 q 380 capf 1276 long 87 v 2 r 3
+    25 Avenue Victor Hugo 2830 1459>1323 q 379 capf 0 long 53 v 1 r 3
+    30 Avenue Victor Hugo 890 463>1322 q 388 capf 0 long 75 v 1 r 3
+    30 Avenue Victor Hugo 2582 1324>463 q 468 capf 0 long 26 v 1 r 3
+    35 Avenue Victor Hugo 1301 671>751 q 482 capf 0 long 43 v 1 r 3
+    35 Avenue Victor Hugo 1480 751>1324 q 468 capf 1280 long 89 v 1 r 3
+  soir                                             parti/reçu 0.63 dedans 4744 dehors 11100 rues bloquées 225
+    20 Rue Émile Dubois 3565 1806>1052 q 57 capf 170 long 79 v 1 r 1
+    25 Avenue Jean Jaurès 2081 1055>1063 q 1255 capf 0 long 197 v 2 r 3
+    35 Avenue Jean Jaurès 2072 1051>1215 q 1280 capf 2560 long 158 v 2 r 3
+    45 Rue Léopold Réchossière 2941 1513>479 q 67 capf 238 long 179 v 1 r 1
+    45 Allée Gabriel Rabot 3566 1807>1808 q 73 capf 0 long 75 v 1 r 1
+    60 Rue Émile Dubois 2080 1054>1807 q 66 capf 0 long 77 v 1 r 1
+    65 Avenue Jean Jaurès / Avenue Paul Vaillant Couturier 1487 754>1055 q 1274 capf 2560 long 51 v 2 r 3
+    65 Avenue Jean Jaurès 2085 1056>1054 q 1153 capf 2546 long 121 v 2 r 3

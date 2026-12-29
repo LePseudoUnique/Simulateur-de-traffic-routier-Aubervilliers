@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const cwd=process.cwd();
+const url='file://'+cwd+'/maquette2.html';
+const wait=p=>p.waitForFunction(()=>window.__bundle&&!document.body.classList.contains('busy'),null,{timeout:50000});
+const open=async(n,w,h)=>{const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>console.log(n,'ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log(n,'CON',m.text()));await p.goto(url);await wait(p);return p};
+const S=(p,n)=>p.screenshot({path:n+'.png'});
+await Promise.all([(async()=>{const p=await open('a',1440,900);await p.click('[data-m=pj]');await p.click('[data-k=l15]');await p.click('[data-k=rep]');await p.waitForTimeout(300);await wait(p);await S(p,'a_menu');await p.keyboard.press('Escape');await p.click('[data-l=amen]');await p.waitForTimeout(300);await S(p,'a_amen');
+ await p.click('#b_det');await p.waitForTimeout(200);await S(p,'a_res');for(const t of['cmp','cnt','src','gui','reg']){await p.click(`[data-t=${t}]`);await p.waitForTimeout(150);await S(p,'a_'+t)}await p.close()})(),
+(async()=>{const p=await open('b',1440,900);for(const l of['trafic','acc','fiab','enjeu','portes','mailles']){await p.click(`[data-l=${l}]`);await p.waitForTimeout(300);await S(p,'b_'+l)}
+ await p.click('[data-l=delta]');await p.click('[data-m=ru]');await p.fill('#find','landy');await p.waitForTimeout(100);await S(p,'b_find');await p.click('.hit');await p.waitForTimeout(500);await S(p,'b_card');await p.click('[data-a=filter]');await wait(p);await p.waitForTimeout(500);await S(p,'b_one');console.log(await p.evaluate(()=>JSON.stringify(__S.rules)));
+ await p.keyboard.press('Control+z');await wait(p);console.log('undo',await p.evaluate(()=>__S.rules.length));await p.close()})(),
+(async()=>{const p=await open('m',390,844);await S(p,'m_1');await p.mouse.click(200,420);await p.waitForTimeout(400);await S(p,'m_card');await p.click('#card .x').catch(e=>console.log('nocard'));await p.click('[data-m=sc]');await p.waitForTimeout(200);await S(p,'m_menu');await p.click('[data-k="sc:0"]');await wait(p);await p.waitForTimeout(200);await S(p,'m_s0');await p.click('#b_det');await S(p,'m_det');await p.click('[data-t=cmp]');await S(p,'m_cmp');await p.close()})()]);await b.close()})()

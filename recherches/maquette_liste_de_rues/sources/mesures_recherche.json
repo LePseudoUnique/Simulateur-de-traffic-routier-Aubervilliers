@@ -1,0 +1,548 @@
+[
+ {
+  "nom": "sans rue imposée",
+  "s_recherche": 58,
+  "s_total": 86,
+  "plans": 73,
+  "rues": [
+   "Rue Auvry",
+   "Rue Lécuyer",
+   "Rue Hémet",
+   "Rue des Quatre Chemins",
+   "Cours du Fort",
+   "Rue Anna Coleman Ladd",
+   "Rue Colette",
+   "Allée Jane Evrard / Rue Rosa Bonheur",
+   "Rue Alfred Jarry",
+   "Rue des Écoles",
+   "Rue Gaétan Lamy"
+  ],
+  "choix": [
+   -18,
+   1.1
+  ],
+  "suivi": [
+   [
+    "départ",
+    0,
+    0,
+    0
+   ],
+   [
+    "départ",
+    12,
+    -17.1,
+    1.9
+   ],
+   [
+    "départ",
+    12,
+    -9.4,
+    0.5
+   ],
+   [
+    11,
+    -18,
+    1.1
+   ],
+   [
+    12,
+    -17.8,
+    0.9
+   ]
+  ],
+  "seul": {
+   "q": [
+    0,
+    0
+   ],
+   "t": [
+    0,
+    0
+   ]
+  },
+  "reponse": {
+   "q": [
+    -15.1,
+    9.5
+   ],
+   "t": [
+    0.9,
+    0.9
+   ]
+  },
+  "publie": {
+   "q": [
+    -19.1,
+    9.1
+   ],
+   "t": [
+    1.5,
+    1
+   ]
+  },
+  "origine": {
+   "i": 1,
+   "q": [
+    -19.1,
+    9.1
+   ],
+   "t": [
+    1.5,
+    1
+   ]
+  },
+  "gain_vs_origine": [
+   4,
+   5.6,
+   "1/6"
+  ],
+  "gain_vs_seul": [
+   -15.1,
+   9.5,
+   "5/6"
+  ],
+  "gain_vs_publie": [
+   4,
+   5.6,
+   "1/6"
+  ]
+ },
+ {
+  "nom": "petite rue : Rue des Cités vers ns",
+  "s_recherche": 68,
+  "s_total": 95,
+  "plans": 80,
+  "rues": [
+   "Allée Jane Evrard / Rue Rosa Bonheur",
+   "Cours du Fort",
+   "Rue Alfred Jarry",
+   "Rue Anna Coleman Ladd",
+   "Rue Auvry",
+   "Rue Colette",
+   "Rue Hémet",
+   "Rue Lécuyer",
+   "Rue de la Courneuve",
+   "Rue des Écoles",
+   "Rue du Buisson",
+   "Rue Bordier"
+  ],
+  "choix": [
+   -23.5,
+   1.5
+  ],
+  "suivi": [
+   [
+    "départ",
+    0,
+    -1,
+    1.8
+   ],
+   [
+    "départ",
+    12,
+    -17.8,
+    7.5
+   ],
+   [
+    "départ",
+    12,
+    -9.5,
+    2
+   ],
+   [
+    12,
+    -23.5,
+    1.5
+   ],
+   [
+    11,
+    -23.5,
+    1.5
+   ]
+  ],
+  "seul": {
+   "q": [
+    1.2,
+    7.9
+   ],
+   "t": [
+    2.2,
+    0.8
+   ]
+  },
+  "reponse": {
+   "q": [
+    -18.2,
+    11.4
+   ],
+   "t": [
+    1.4,
+    1.1
+   ]
+  },
+  "publie": {
+   "q": [
+    -20.4,
+    11.8
+   ],
+   "t": [
+    7.2,
+    2.2
+   ]
+  },
+  "origine": {
+   "i": 2,
+   "q": [
+    -16.9,
+    9.8
+   ],
+   "t": [
+    1.7,
+    1.3
+   ]
+  },
+  "gain_vs_origine": [
+   -1.3,
+   13.3,
+   "4/6"
+  ],
+  "gain_vs_seul": [
+   -19.5,
+   10.1,
+   "6/6"
+  ],
+  "gain_vs_publie": [
+   2.2,
+   15.9,
+   "3/6"
+  ]
+ },
+ {
+  "nom": "collectrice avec bus : Rue Charles Tillon vers sn",
+  "s_recherche": 83,
+  "s_total": 122,
+  "plans": 78,
+  "rues": [
+   "Allée Jane Evrard / Rue Rosa Bonheur",
+   "Cours du Fort",
+   "Rue Alexandre Dumas",
+   "Rue Alfred Jarry",
+   "Rue Anna Coleman Ladd",
+   "Rue Auvry",
+   "Rue Colette",
+   "Rue Lécuyer",
+   "Rue de la Courneuve",
+   "Rue du Buisson",
+   "Rue Bordier"
+  ],
+  "choix": [
+   -25.1,
+   1.6
+  ],
+  "suivi": [
+   [
+    "départ",
+    0,
+    -7.6,
+    1.1
+   ],
+   [
+    "départ",
+    12,
+    -22.3,
+    3.6
+   ],
+   [
+    "départ",
+    12,
+    -17,
+    2
+   ],
+   [
+    12,
+    -26.5,
+    3
+   ],
+   [
+    11,
+    -25.1,
+    1.6
+   ]
+  ],
+  "seul": {
+   "q": [
+    -5.8,
+    9.1
+   ],
+   "t": [
+    1.1,
+    0.9
+   ]
+  },
+  "reponse": {
+   "q": [
+    -18.4,
+    4.8
+   ],
+   "t": [
+    1.4,
+    1.4
+   ]
+  },
+  "publie": {
+   "q": [
+    -19.1,
+    8.8
+   ],
+   "t": [
+    3.9,
+    1.5
+   ]
+  },
+  "origine": {
+   "i": 2,
+   "q": [
+    -18.6,
+    6.2
+   ],
+   "t": [
+    1.8,
+    1.3
+   ]
+  },
+  "gain_vs_origine": [
+   0.2,
+   4.4,
+   "2/6"
+  ],
+  "gain_vs_seul": [
+   -12.6,
+   4.9,
+   "6/6"
+  ],
+  "gain_vs_publie": [
+   0.6,
+   11.4,
+   "2/6"
+  ]
+ },
+ {
+  "nom": "rue de bus : Rue Danielle Casanova vers we",
+  "s_recherche": 65,
+  "s_total": 92,
+  "plans": 77,
+  "rues": [
+   "Allée Jane Evrard / Rue Rosa Bonheur",
+   "Cours du Fort",
+   "Rue Alfred Jarry",
+   "Rue Anna Coleman Ladd",
+   "Rue Auvry",
+   "Rue Colette",
+   "Rue Lécuyer",
+   "Rue de la Courneuve",
+   "Rue des Écoles",
+   "Rue du Buisson",
+   "Rue Hémet"
+  ],
+  "choix": [
+   0.5,
+   7.9
+  ],
+  "suivi": [
+   [
+    "départ",
+    0,
+    16.5,
+    7.3
+   ],
+   [
+    "départ",
+    12,
+    -4.4,
+    11.4
+   ],
+   [
+    "départ",
+    12,
+    -0.1,
+    10
+   ],
+   [
+    11,
+    3.5,
+    8
+   ],
+   [
+    11,
+    0.5,
+    7.9
+   ]
+  ],
+  "seul": {
+   "q": [
+    6.7,
+    13
+   ],
+   "t": [
+    7,
+    2
+   ]
+  },
+  "reponse": {
+   "q": [
+    -3.7,
+    14.4
+   ],
+   "t": [
+    7.3,
+    2.2
+   ]
+  },
+  "publie": {
+   "q": [
+    -11.7,
+    13.9
+   ],
+   "t": [
+    11,
+    3.1
+   ]
+  },
+  "origine": {
+   "i": 2,
+   "q": [
+    -6,
+    14.6
+   ],
+   "t": [
+    9.8,
+    2.7
+   ]
+  },
+  "gain_vs_origine": [
+   2.4,
+   1.3,
+   "0/6"
+  ],
+  "gain_vs_seul": [
+   -10.4,
+   4.4,
+   "6/6"
+  ],
+  "gain_vs_publie": [
+   8,
+   4.5,
+   "0/6"
+  ]
+ },
+ {
+  "nom": "grand axe : Avenue Jean Jaurès vers ns",
+  "s_recherche": 75,
+  "s_total": 103,
+  "plans": 85,
+  "rues": [
+   "Allée Jane Evrard / Rue Rosa Bonheur",
+   "Cours du Fort",
+   "Rue Auvry",
+   "Rue Hémet",
+   "Rue Lécuyer",
+   "Rue de la Courneuve",
+   "Rue Lautréamont",
+   "Rue Élisée Reclus",
+   "Rue de la Motte",
+   "Rue de Valmy",
+   "Rue de Presles"
+  ],
+  "choix": [
+   58.6,
+   11.1
+  ],
+  "suivi": [
+   [
+    "départ",
+    0,
+    95.8,
+    7.3
+   ],
+   [
+    "départ",
+    12,
+    82.8,
+    9.9
+   ],
+   [
+    "départ",
+    12,
+    81.9,
+    8.5
+   ],
+   [
+    12,
+    66.9,
+    10.9
+   ],
+   [
+    11,
+    58.6,
+    11.1
+   ]
+  ],
+  "seul": {
+   "q": [
+    69.3,
+    16.2
+   ],
+   "t": [
+    6.2,
+    1.1
+   ]
+  },
+  "reponse": {
+   "q": [
+    44.9,
+    19.4
+   ],
+   "t": [
+    10.4,
+    1.9
+   ]
+  },
+  "publie": {
+   "q": [
+    54.2,
+    21.5
+   ],
+   "t": [
+    8.4,
+    1.5
+   ]
+  },
+  "origine": {
+   "i": 2,
+   "q": [
+    57.3,
+    20.4
+   ],
+   "t": [
+    7.5,
+    1.6
+   ]
+  },
+  "gain_vs_origine": [
+   -12.4,
+   11.4,
+   "6/6"
+  ],
+  "gain_vs_seul": [
+   -24.4,
+   6.6,
+   "6/6"
+  ],
+  "gain_vs_publie": [
+   -9.3,
+   13,
+   "4/6"
+  ]
+ }
+]

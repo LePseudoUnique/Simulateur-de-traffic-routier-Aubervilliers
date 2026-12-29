@@ -1,0 +1,101 @@
+--- etude_circulation_aubervilliers_56.py	2026-12-25 11:52:50.095076273 +0000
++++ etude_circulation_aubervilliers_56_fix.py	2026-12-25 11:56:39.850351002 +0000
+@@ -4681,6 +4681,8 @@
+     usage_transit_edges = Counter()
+     usage_names = Counter()
+     cat_edge_counts = {c_name: Counter() for c_name in cats}
++    fix_counts = {c_name: Counter() for c_name in cats}
++    fix_trips = {c_name: 0.0 for c_name in cats}
+     cat_msa_trips = {c_name: 0.0 for c_name in cats}
+     cat_n_ok = {c_name: 0 for c_name in cats}
+     outside_transit_steps = 0.0
+@@ -4701,6 +4703,8 @@
+         cur_usage_transit = Counter()
+         cur_usage_names = Counter()
+         cur_cat_edges = {c_name: Counter() for c_name in cats}
++        cur_fix = {c_name: Counter() for c_name in cats}
++        fix_sum = {c_name: 0.0 for c_name in cats}
+         cur_outside_steps = 0
+         cur_veh_reseau_eq = 0.0
+         cur_veh_commune_eq = 0.0
+@@ -4756,7 +4760,7 @@
+                     * (1.0 - shiftable_f * rep_cap * r_aff)
+                     * (1.0 - evap_f_cat)
+                 )
+-                by_orig.setdefault(o, []).append((dest, rem_f))
++                by_orig.setdefault(o, []).append((dest, rem_f, wb_p * d_mult))
+ 
+             n_ok = 0
+             rem_trips_sum = 0.0
+@@ -4779,12 +4783,13 @@
+                     paths = _heapq_turn_aware_paths(o, nid, nodes_list, edges, eu, ev, n_nodes, w_vec_cur, nx_safe_bans, nx_rest_nodes)
+                 else:
+                     _, paths = nx.single_source_dijkstra(graph_for_label, o, weight=w_attr)
+-                for dest, rem_f in dest_items:
++                for dest, rem_f, fix_f in dest_items:
+                     path = paths.get(dest)
+                     if not path:
+                         continue
+                     n_ok += 1
+                     rem_trips_sum += rem_f
++                    fix_sum[c_name] += fix_f
+                     w_trip = unit_w * rem_f
+                     cur_veh_reseau_eq += w_trip
+                     if c_name == "transit_pur":
+@@ -4814,6 +4819,7 @@
+                                     path_urb_edges.append((u, v, k))
+                         cur_usage_edges[(u, v, k)] += w_trip
+                         cur_cat_edges[c_name][(u, v, k)] += rem_f
++                        cur_fix[c_name][(u, v, k)] += fix_f
+                         if c_name == "transit_pur":
+                             cur_usage_transit[(u, v, k)] += w_trip
+                             if inside_nodes is not None and (not u_in or not v_in):
+@@ -4847,6 +4853,9 @@
+         for nm in set(usage_names) | set(cur_usage_names):
+             usage_names[nm] = (1.0 - msa_w) * usage_names.get(nm, 0.0) + msa_w * cur_usage_names.get(nm, 0.0)
+         for c_name in cats:
++            fix_trips[c_name] = (1.0 - msa_w) * fix_trips[c_name] + msa_w * fix_sum[c_name]
++            for e in set(fix_counts[c_name]) | set(cur_fix[c_name]):
++                fix_counts[c_name][e] = (1.0 - msa_w) * fix_counts[c_name].get(e, 0.0) + msa_w * cur_fix[c_name].get(e, 0.0)
+             ce = cat_edge_counts[c_name]
+             cce = cur_cat_edges[c_name]
+             for e in set(ce) | set(cce):
+@@ -4881,6 +4890,9 @@
+         else:
+             out[c_name] = np.nan
+ 
++    for c_name in cats:
++        out[c_name + "_fix"] = sum(cn * float((G_eval if G_eval.has_edge(*e) else G)[e[0]][e[1]][e[2]]["travel_time"]) for e, cn in fix_counts[c_name].items()) / max(1e-9, fix_trips[c_name])
++        out[c_name + "_rem"] = cat_msa_trips[c_name] / max(1e-9, fix_trips[c_name])
+     out["transit"] = out["transit_pur"]
+     out["transit_n_ok"] = out["transit_pur_n_ok"]
+     loc_u_sum = (
+@@ -12797,7 +12809,7 @@
+                     "d_tr_com": 100.0 * (cur_ev["transit_commune"] / ref_ev["transit_commune"] - 1.0) if ref_ev["transit_commune"] > 1.0 else 0.0,
+                     "d_sort": 100.0 * (cur_ev["echange_sortant"] / ref_ev["echange_sortant"] - 1.0),
+                     "d_ent": 100.0 * (cur_ev["echange_entrant"] / ref_ev["echange_entrant"] - 1.0),
+-                    "d_int": 100.0 * (cur_ev["interne"] / ref_ev["interne"] - 1.0),
++                    "d_int": 100.0 * (cur_ev["interne"] / ref_ev["interne"] - 1.0), "f_int": 100.0 * (cur_ev["interne_fix"] / ref_ev["interne_fix"] - 1.0), "r_int": 100.0 * cur_ev["interne_rem"], "f_sort": 100.0 * (cur_ev["echange_sortant_fix"] / ref_ev["echange_sortant_fix"] - 1.0), "r_sort": 100.0 * cur_ev["echange_sortant_rem"],
+                     "d_loc": 100.0 * (cur_ev["local"] / ref_ev["local"] - 1.0),
+                     "d_vcom": 100.0 * (cur_ev["veh_commune_h"] / max(1.0, ref_ev["veh_commune_h"]) - 1.0),
+                     "d_vres": 100.0 * (cur_ev["veh_reseau_h"] / max(1.0, ref_ev["veh_reseau_h"]) - 1.0),
+@@ -12867,7 +12879,7 @@
+                         "d_tr_com": 100.0 * (cur_ev["transit_commune"] / ref_ev["transit_commune"] - 1.0) if ref_ev["transit_commune"] > 1.0 else 0.0,
+                         "d_sort": 100.0 * (cur_ev["echange_sortant"] / ref_ev["echange_sortant"] - 1.0),
+                         "d_ent": 100.0 * (cur_ev["echange_entrant"] / ref_ev["echange_entrant"] - 1.0),
+-                        "d_int": 100.0 * (cur_ev["interne"] / ref_ev["interne"] - 1.0),
++                        "d_int": 100.0 * (cur_ev["interne"] / ref_ev["interne"] - 1.0), "f_int": 100.0 * (cur_ev["interne_fix"] / ref_ev["interne_fix"] - 1.0), "r_int": 100.0 * cur_ev["interne_rem"], "f_sort": 100.0 * (cur_ev["echange_sortant_fix"] / ref_ev["echange_sortant_fix"] - 1.0), "r_sort": 100.0 * cur_ev["echange_sortant_rem"],
+                         "d_loc": 100.0 * (cur_ev["local"] / ref_ev["local"] - 1.0),
+                         "d_vcom": 100.0 * (cur_ev["veh_commune_h"] / max(1.0, ref_ev["veh_commune_h"]) - 1.0),
+                         "d_vres": 100.0 * (cur_ev["veh_reseau_h"] / max(1.0, ref_ev["veh_reseau_h"]) - 1.0),
+@@ -12884,6 +12896,10 @@
+             sd_v = float(np.std(arr, ddof=1)) if len(arr) >= 2 else 0.0
+             return round(m_v, 2), round(sd_v, 2)
+ 
++        for (p_n, i_s), rc in seed_records.items():
++            if p_n == "heure_de_pointe":
++                print("FIXE", i_s, {k: _ms_stat(rc, k) for k in ("d_int", "f_int", "r_int", "d_sort", "f_sort", "r_sort", "d_vcom")}, [round(x["f_int"],2) for x in rc], flush=True)
++        os._exit(0)
+         row_idx_ptr = 0
+         for idx_sc in range(len(results)):
+             for prd_name in ("hors_pointe", "heure_de_pointe"):

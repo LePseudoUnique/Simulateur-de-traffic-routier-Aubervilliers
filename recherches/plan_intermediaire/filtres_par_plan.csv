@@ -1,0 +1,82 @@
+﻿etape;leger;equilibre;renforce;complet;type;rue;bus;limite_communale_a_verifier;latitude;longitude
+1;oui;oui;oui;oui;filtre;Rue du Commandant l'Herminier;;non;48.91944;2.38703
+1;oui;oui;oui;oui;filtre;voie sans nom;;oui;48.91951;2.38669
+1;oui;oui;oui;oui;filtre;Rue Suzanne Masson / Petit Chemin du Pont Blanc;249;oui;48.92255;2.39028
+1;oui;oui;oui;oui;filtre;Rue Adrien Huzard;;non;48.92069;2.39101
+2;oui;oui;oui;oui;filtre;Chemin du Haut Saint-Denis;;non;48.92177;2.36926
+3;oui;oui;oui;oui;filtre;Rue de la Gare / Rue Madeleine Vionnet;239 45;oui;48.90169;2.3725
+4;oui;oui;oui;oui;filtre;Passage de l'Avenir;;non;48.91363;2.37508
+5;oui;oui;oui;oui;filtre;Rue de Valmy;;oui;48.92181;2.37947
+5;oui;oui;oui;oui;filtre;Rue des Francs Tireurs;;oui;48.92063;2.38073
+6;oui;oui;oui;oui;filtre;Chemin du Haut Saint-Denis;;non;48.92277;2.36815
+6;oui;oui;oui;oui;double sens;Rue Albert Walter;;non;48.9235;2.36842
+7;non;oui;oui;oui;filtre;Rue Trevet;;non;48.9057;2.39314
+7;non;oui;oui;oui;filtre;Rue Lopez et Jules Martin;;non;48.9147;2.39941
+7;non;oui;oui;oui;filtre;Rue Lécuyer;;non;48.90509;2.39194
+7;non;oui;oui;oui;filtre;Rue Léopold Réchossière;;non;48.91171;2.39931
+7;non;oui;oui;oui;filtre;Rue de Presles;;non;48.9078;2.39544
+7;non;oui;oui;oui;filtre;Rue Léopold Réchossière;;non;48.91432;2.39185
+7;non;oui;oui;oui;filtre;Rue des Ouvrières Pivereuses;;non;48.91093;2.39854
+8;non;oui;oui;oui;filtre;Rue Schaeffer;;non;48.91803;2.38041
+8;non;oui;oui;oui;filtre;Rue des Noyers;;non;48.91696;2.38078
+9;non;oui;oui;oui;filtre;Rue Racine;;oui;48.92238;2.40055
+9;non;oui;oui;oui;filtre;Rue Alfred Jarry;;non;48.9221;2.3988
+9;non;oui;oui;oui;filtre;Rue Hélène Cochennec;;non;48.91922;2.39697
+9;non;oui;oui;oui;filtre;Rue Hélène Cochennec;;non;48.91721;2.4046
+9;non;oui;oui;oui;filtre;Boulevard Édouard Vaillant;;non;48.91815;2.4054
+9;non;oui;oui;oui;filtre;Rue des Prévoyants;;oui;48.91968;2.40436
+9;non;oui;oui;oui;filtre;Passage Sainte-Foix;;non;48.92194;2.39555
+9;non;oui;oui;oui;double sens;Rue Hélène Cochennec;;non;48.91915;2.39722
+10;non;non;oui;oui;filtre;Rue Jules Aubry;;non;48.91437;2.39296
+10;non;non;oui;oui;filtre;Rue du Long Sentier;;non;48.91491;2.39299
+10;non;non;oui;oui;double sens;Rue du Long Sentier / Rue Jules Guesde;;non;48.91572;2.39542
+11;non;non;oui;oui;filtre;Rue Fernand Grenier;;oui;48.91955;2.36531
+11;non;non;oui;oui;filtre;Rue Émile Augier / Rue Henri Murger;;oui;48.91786;2.36662
+11;non;non;oui;oui;filtre;Rue Bengali;;non;48.91713;2.36876
+11;non;non;oui;oui;filtre;Rue Albinet;;non;48.91713;2.36841
+12;non;non;oui;oui;filtre;Rue Waldeck Rochet / Rue Fantani Touré;;non;48.9093;2.36724
+12;non;non;oui;oui;filtre;Rue Germaine Tillion;;non;48.91112;2.36678
+12;non;non;oui;oui;filtre;Rue de Saint-Gobain;;non;48.9125;2.37046
+12;non;non;oui;oui;filtre;Rue Waldeck Rochet;;non;48.91402;2.36806
+13;non;non;oui;oui;filtre;Rue Paul Lafargue;;non;48.9159;2.36758
+14;non;non;oui;oui;filtre;Rue des Noyers;173;non;48.91761;2.3784
+15;non;non;non;oui;filtre;Rue des Cités;;non;48.90607;2.38741
+15;non;non;non;oui;filtre;Rue Sadi Carnot;;non;48.90821;2.38003
+15;non;non;non;oui;filtre;Rue Bernard et Mazoyer;35;non;48.91219;2.38232
+15;non;non;non;oui;filtre;Rue Chouveroux;;non;48.90723;2.38144
+15;non;non;non;oui;filtre;Rue André Karman;;non;48.90677;2.38444
+15;non;non;non;oui;filtre;Rue des Écoles;;non;48.90586;2.38513
+15;non;non;non;oui;filtre;Rue des Postes;;non;48.90509;2.39041
+15;non;non;non;oui;filtre;Rue Henri Barbusse;;non;48.90557;2.38955
+15;non;non;non;oui;filtre;Rue Bordier;;non;48.9038;2.38453
+15;non;non;non;oui;filtre;Rue des Cités;;non;48.90274;2.38595
+15;non;non;non;oui;filtre;Rue des Quatre Chemins;;non;48.90385;2.39052
+15;non;non;non;oui;filtre;Voie DI/19 / Rue Henri Barbusse;;non;48.90164;2.38828
+15;non;non;non;oui;filtre;Rue Édouard Poisson;150 170 35;non;48.91099;2.38153
+15;non;non;non;oui;double sens;Rue de la Commune de Paris;;non;48.91171;2.38082
+15;non;non;non;oui;double sens;Rue des Écoles;;non;48.90551;2.3866
+16;non;non;non;oui;filtre;Rue Edgar Quinet;;non;48.91645;2.37824
+16;non;non;non;oui;filtre;Rue Schaeffer;;non;48.91586;2.37915
+17;non;non;non;oui;filtre;Rue des Gardinoux;139 45;non;48.90636;2.37414
+18;non;non;non;oui;filtre;Rue des Bergeries;;non;48.92081;2.37423
+18;non;non;non;oui;filtre;Rue du Port;;non;48.91581;2.37432
+18;non;non;non;oui;filtre;voie sans nom;;non;48.91569;2.37275
+19;non;non;non;oui;filtre;Rue du Goulet;;non;48.91484;2.37865
+20;non;non;non;oui;filtre;Rue du Goulet;;non;48.91378;2.37837
+20;non;non;non;oui;filtre;Rue du Goulet;;non;48.91352;2.37828
+20;non;non;non;oui;filtre;Rue du Tournant;;non;48.91258;2.37564
+20;non;non;non;oui;filtre;Rue Villebois-Mareuil;;non;48.91214;2.37641
+20;non;non;non;oui;filtre;Rue Pasteur;;non;48.91375;2.37993
+20;non;non;non;oui;double sens;Rue David;;non;48.91364;2.37735
+21;non;non;non;oui;filtre;Rue Cesaria Evora;;non;48.91588;2.36898
+22;non;non;non;oui;filtre;Rue Paul Bert;;non;48.90911;2.38931
+22;non;non;non;oui;filtre;Rue Guyard Delalain;;non;48.91042;2.38958
+22;non;non;non;oui;filtre;Rue des Noyers;;non;48.91584;2.38281
+22;non;non;non;oui;filtre;Rue du Commandant l'Herminier;;non;48.91906;2.38712
+22;non;non;non;oui;filtre;Rue Léopold Réchossière;249;non;48.91452;2.38987
+22;non;non;non;oui;filtre;Rue Hémet;;non;48.91589;2.39025
+22;non;non;non;oui;filtre;Rue Gaston Carré;;non;48.91087;2.3897
+22;non;non;non;oui;filtre;Avenue des Ponceaux;;non;48.91871;2.38588
+23;non;non;non;oui;filtre;Rue des Fillettes;239;oui;48.90511;2.36588
+23;non;non;non;oui;filtre;Rue Léon Blum;139;non;48.90636;2.36662
+23;non;non;non;oui;double sens;Rue des Fillettes;239;oui;48.90588;2.36594

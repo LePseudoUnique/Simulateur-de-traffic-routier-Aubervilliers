@@ -1,0 +1,1 @@
+[{"n":"20 filtres, 10 it","sc":[2],"f20":1},{"n":"20 filtres, 50 it","sc":[2],"f20":1,"p":{"bpr_iters":50}},{"n":"20 filtres, cap x2, 50 it","sc":[2],"f20":1,"cap":2,"p":{"bpr_iters":50}},{"n":"20 filtres, cap x3, 50 it","sc":[2],"f20":1,"cap":3,"p":{"bpr_iters":50}}]

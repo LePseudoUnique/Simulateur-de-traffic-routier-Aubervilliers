@@ -1,0 +1,10 @@
+{
+  "debut": "05:30",
+  "fin": "22:30",
+  "mode": "auto",
+  "intervalle_globale_s": 90,
+  "intervalle_ligne_s": 70,
+  "plafond_requetes_par_jour": 900,
+  "horizon_min": 12,
+  "vacances": [["2026-12-19", "2027-01-03"], ["2027-02-06", "2027-02-21"]]
+}

@@ -1,0 +1,13 @@
+12 vagues ['Cours du Fort', 'Rue Camille Claudel', 'Avenue de la Division Leclerc', 'Rue Charles Tillon', 'Avenue Marcel Gargam', 'Rue Charles Tillon', 'Rue Alfred Jarry', 'Rue Lautréamont', 'Boulevard Édouard Vaillant', 'Rue Alexandre Dumas', 'Rue Hélène Cochennec', 'Chemin du Haut Saint-Denis']
+12 vagues it10 q 431 +24.2% interne +7.3 local +0.8 com 8125.4 {'residential': 358, 'tertiary': 74}
+12 vagues it30 q 379 +17.5% interne +2.5 local +0.5 com 8062.4 {'residential': 309, 'tertiary': 69, 'unclassified': 0}
+sans tertiaire ['Cours du Fort', 'Rue Camille Claudel', 'Avenue de la Division Leclerc', 'Rue Alexandre Dumas', '', 'Rue Élisée Reclus', 'Chemin du Haut Saint-Denis', 'Rue Alfred Jarry', 'Rue Claude Bernard', 'Rue des Noyers', 'Rue Régine Gosset', 'Rue Sadi Carnot']
+sans tertiaire it10 q 324 -6.6% interne +0.6 local -0.2 com 8096.3 {'residential': 178, 'tertiary': 145, 'unclassified': 1}
+sans tertiaire it30 q 328 +1.7% interne +0.9 local +0.1 com 8152.0 {'residential': 167, 'tertiary': 159, 'unclassified': 2}
+sans tertiaire 12 vagues ['Cours du Fort', 'Rue Camille Claudel', 'Avenue de la Division Leclerc', 'Rue Alexandre Dumas', '', 'Chemin du Haut Saint-Denis', 'Rue Alfred Jarry', 'Rue des Noyers', 'Rue Sadi Carnot', 'Rue Claude Bernard', 'Rue Régine Gosset']
+sans tertiaire 12 vagues it10 q 323 -7.0% interne +0.8 local +0.1 com 8111.2 {'residential': 176, 'tertiary': 146, 'unclassified': 1}
+sans tertiaire 12 vagues it30 q 324 +0.5% interne +0.4 local +0.1 com 8142.5 {'residential': 168, 'tertiary': 154, 'unclassified': 2}
+24 filtres 8 vagues ['Cours du Fort', 'Rue Camille Claudel', 'Avenue de la Division Leclerc', 'Rue Charles Tillon', 'Rue Charles Tillon', 'Rue Alexandre Dumas', 'Rue Alfred Jarry', 'Rue du Buisson', 'Rue Claude Bernard', 'Rue Lautréamont', 'Rue André Karman', 'Rue André Karman', 'Rue Henri Barbusse', 'Boulevard Édouard Vaillant', 'Chemin du Haut Saint-Denis', 'Rue de Presles', 'Rue Hélène Cochennec', 'Rue des Noyers', 'Rue Sadi Carnot', 'Rue Régine Gosset', 'Rue Sadi Carnot']
+24 filtres 8 vagues it10 q 347 -0.0% interne +13.8 local +1.8 com 8138.6 {'tertiary': 16, 'residential': 331, 'unclassified': 0}
+24 filtres 8 vagues it30 q 318 -1.3% interne +5.8 local +1.0 com 8056.8 {'tertiary': 12, 'residential': 306, 'unclassified': 0}
+END

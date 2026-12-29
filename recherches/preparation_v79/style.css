@@ -1,0 +1,43 @@
+/* note de fiabilité (v79) */
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.note::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.note.n1::before {
+  border-radius: 0;
+  background: var(--mid);
+}
+.note.n2::before {
+  border-radius: 0;
+  transform: rotate(45deg);
+  background: var(--ko);
+}
+.lfia {
+  padding-left: 18px;
+}
+.lfia li {
+  margin: 6px 0;
+}
+.fia p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+.lien {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

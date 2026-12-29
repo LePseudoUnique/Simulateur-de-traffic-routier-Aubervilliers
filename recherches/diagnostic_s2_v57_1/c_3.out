@@ -1,0 +1,9 @@
+transit x0.4 S2 q 104 -4.9% interne -2.1 local -0.6 com 6532.6 {'residential': 65, 'tertiary': 39, 'unclassified': 0}
+transit x0.4 f56 q 102 -6.7% interne -1.6 local -0.9 com 6491.8 {'residential': 70, 'tertiary': 32}
+transit x0.6 S2 q 163 -8.0% interne -0.6 local +0.1 com 7029.3 {'residential': 119, 'tertiary': 44, 'unclassified': 0}
+transit x0.6 f56 q 168 -5.0% interne -1.8 local -1.0 com 7007.6 {'residential': 102, 'tertiary': 67, 'unclassified': 0}
+transit x0.8 S2 q 262 +10.3% interne +0.3 local +0.3 com 7572.1 {'residential': 204, 'tertiary': 57, 'unclassified': 1}
+transit x0.8 f56 q 247 +4.1% interne -2.4 local -1.1 com 7508.3 {'residential': 136, 'tertiary': 110, 'unclassified': 0}
+transit x1.25 S2 q 506 +12.8% interne +2.5 local +0.0 com 8675.4 {'residential': 413, 'tertiary': 90, 'unclassified': 3}
+transit x1.25 f56 q 447 -0.3% interne -2.9 local -1.1 com 8658.1 {'residential': 253, 'tertiary': 193, 'unclassified': 0}
+END

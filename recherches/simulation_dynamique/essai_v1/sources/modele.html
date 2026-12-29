@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bouchons minute par minute, essai Sadi Carnot</title>
+<style>
+:root{color-scheme:light;--fond:#f6f6f4;--surf:#fff;--t1:#191919;--t2:#5f5f5f;--trait:#dcdcd8;--rue:#cfcfca;--s1:#257de0;--s2:#f47230;--file:#dc3c3d;--bande:rgba(244,114,48,.18)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fond:#111;--surf:#191919;--t1:#efefef;--t2:#a5a5a5;--trait:#333;--rue:#4a4a4a;--s1:#338ced;--s2:#e76624;--file:#eb6263;--bande:rgba(231,102,36,.25)}}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--t1);font:16px/1.5 system-ui,sans-serif}main{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;text-wrap:balance}h2{font-size:18px;margin:0 0 4px}p{margin:0 0 10px;max-width:70ch}.sec{color:var(--t2);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0 12px}label{font-size:14px;color:var(--t2);display:block}.bar>div{min-width:0;max-width:100%}select,button{font:inherit;color:var(--t1);background:var(--surf);border:1px solid var(--trait);border-radius:8px;padding:8px 12px;min-height:44px;max-width:100%}button[aria-pressed=true]{border-color:var(--s1);box-shadow:inset 0 0 0 1px var(--s1)}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}.carte,.bloc{background:var(--surf);border:1px solid var(--trait);border-radius:12px;padding:14px}.bloc{margin-top:16px}
+.cartes{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cartes svg{width:100%;height:auto;display:block}@media(max-width:760px){.cartes{grid-template-columns:1fr}}
+.temps{display:flex;gap:12px;align-items:center;margin:12px 0}.temps input{flex:1;min-width:0;height:44px;accent-color:var(--s1)}#h{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--t2)}.lg i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+svg text{fill:var(--t2);font-size:12px}#graph{width:100%;height:240px;display:block;touch-action:pan-y}#bulle{min-height:1.5em;font-size:14px;font-variant-numeric:tabular-nums}
+.tab{overflow-x:auto}table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--trait)}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--t2)}ul{margin:0;padding-left:20px;max-width:75ch}li{margin-bottom:6px}
+</style></head><body><main>
+<h1>Rue Sadi Carnot : comment la file se forme, minute par minute</h1>
+<p>Essai autour du carrefour Sadi Carnot, Félix Faure et Victor Hugo, de 16 h à 20 h. À gauche, le nouveau calcul prévu pour le simulateur. À droite, SUMO, qui simule chaque voiture. Les deux partent des mêmes débits et des mêmes feux supposés.</p>
+<div class="bar"><div><label for="cas">Situation</label><select id="cas"></select></div><button id="play" aria-pressed="false">Lancer</button></div>
+<div class="temps"><span id="h"></span><input id="t" type="range" min="0" max="47" value="24" aria-label="Heure"></div>
+<div class="cartes"><div class="carte"><h2>Notre calcul</h2><svg id="m0" viewBox="-330 -330 820 720" role="img" aria-label="Carte des files selon notre calcul"></svg></div><div class="carte"><h2>SUMO</h2><svg id="m1" viewBox="-330 -330 820 720" role="img" aria-label="Carte des files selon SUMO"></svg></div></div>
+<div class="lg" style="margin-top:10px"><span><i style="background:var(--file)"></i>Rue occupée par la file (longueur moyenne sur 5 minutes)</span><span><i style="background:var(--rue)"></i>Rue sans file</span><span>● Carrefour à feux</span></div>
+<div class="bloc"><h2>File sur les 257 derniers mètres de la rue Sadi Carnot</h2><div class="lg"><span><i style="background:var(--s1)"></i>Notre calcul</span><span><i style="background:var(--s2)"></i>SUMO, moyenne et écart entre passages</span></div><svg id="graph" role="img" aria-label="Longueur de la file rue Sadi Carnot, de 16 h à 20 h"></svg><div id="bulle"></div></div>
+<div class="bloc"><h2>Ce que changent les hypothèses, rue Sadi Carnot</h2><p class="sec">Moyenne entre 17 h 45 et 18 h 45, pour une voiture qui entre dans ce dernier tronçon.</p><div class="tab"><table id="tab"></table></div></div>
+<div class="bloc"><h2>À lire avant d'utiliser ces chiffres</h2><ul>
+<li><b>Les durées des feux sont supposées.</b> Elles sont demandées à la mairie. Départ : cycle de 80 s, avec 21 s de vert pour Victor Hugo, 34 s pour Félix Faure et 10 s pour Sadi Carnot.</li>
+<li><b>Aucun comptage n'existe rue Sadi Carnot.</b> Le débit, 163 véhicules par heure, vient du simulateur v71.</li>
+<li><b>L'accord entre les deux outils contrôle la méthode, pas la réalité.</b> Ils utilisent les mêmes données de départ.</li>
+<li><b>Désaccord connu :</b> boulevard Félix Faure vers Victor Hugo, SUMO laisse passer moins de voitures. Le matin, il y voit une longue file que notre calcul ne voit pas.</li>
+<li>Les voitures ne changent pas d'itinéraire quand la file s'allonge. Piétons, bus arrêtés et livraisons ne sont pas simulés.</li></ul>
+<p class="sec" style="margin-top:10px">Outil réalisé par Léo Hardi-Bost. Sources : réseau © contributeurs OpenStreetMap (ODbL) ; itinéraires du simulateur v71 ; débits du matin et du soir de l'étude Systra pour la Ville, lus sur carte à 20 % près ; Eclipse SUMO 1.29. Détails dans methode_et_sources.md.</p></div>
+</main><script>
+const P=/*DONNEES*/;const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',el=(p,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;p.appendChild(e);return e};
+const heure=k=>{const m=960+k*5;return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};let cas='soir',t=24,timer=null;
+for(const k in P.cas){const o=document.createElement('option');o.value=k;o.textContent=P.cas[k].titre;$('cas').appendChild(o)}
+/* tracés décalés à droite, pour séparer les deux sens */
+function decale(g,d){return g.map((p,i)=>{const a=g[Math.max(0,i-1)],b=g[Math.min(g.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[p[0]+(b[1]-a[1])/l*d,-(p[1]-(b[0]-a[0])/l*d)]})}
+const L=P.aretes.map(a=>decale(a.g,6)),chemin=g=>'M'+g.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L');
+function fin(g,part){let tot=0;for(let i=1;i<g.length;i++)tot+=Math.hypot(g[i][0]-g[i-1][0],g[i][1]-g[i-1][1]);let r=tot*Math.min(1,part),o=[g.at(-1)];for(let i=g.length-1;i>0&&r>0;i--){const d=Math.hypot(g[i][0]-g[i-1][0],g[i][1]-g[i-1][1]);if(d<=r){o.push(g[i-1]);r-=d}else{const f=r/d;o.push([g[i][0]+(g[i-1][0]-g[i][0])*f,g[i][1]+(g[i-1][1]-g[i][1])*f]);r=0}}return o}
+const F=[0,1].map(j=>{const s=$('m'+j);L.forEach(g=>el(s,'path',{d:chemin(g),fill:'none',stroke:'var(--rue)','stroke-width':5,'stroke-linejoin':'round'}));const f=L.map((g,i)=>{const e=el(s,'path',{fill:'none',stroke:'var(--file)','stroke-width':9,'stroke-linejoin':'round'});el(e,'title',{});return e});
+ [[-15,-28],[-144,138],[-215,232]].forEach(c=>el(s,'circle',{cx:c[0],cy:c[1],r:7,fill:'var(--t1)',stroke:'var(--surf)','stroke-width':2}));
+ [[250,20,'Rue Sadi Carnot'],[165,190,'Bd Félix Faure'],[80,-190,'Av. Victor Hugo'],[-300,100,'Pont de Stains'],[-190,-240,'Bd Félix Faure'],[-325,-90,'Quai Lefranc'],[-170,300,'Av. Victor Hugo']].forEach(x=>el(s,'text',{x:x[0],y:x[1],style:'font-size:20px;paint-order:stroke;stroke:var(--surf);stroke-width:5px'},x[2]));return f});
+function carte(){const C=P.cas[cas];[['nf','nd'],['sf','sd']].forEach((k,j)=>P.aretes.forEach((a,i)=>{const r=C.rues[a.i],f=r[k[0]][t]||0,e=F[j][i];e.setAttribute('d',f>=8?chemin(fin(L[i],f/a.l)):'');e.firstChild.textContent=a.n+' : file de '+f+' m sur '+a.l+' m, traversée en '+(r[k[1]][t]??'?')+' s'}));$('h').textContent=heure(t);$('t').value=t;$('t').setAttribute('aria-valuetext',heure(t))}
+function graphe(){const s=$('graph'),w=s.clientWidth||600,h=240,r=P.cas[cas].rues[3084],x=k=>44+k/47*(w-60),y=v=>206-v/260*186;s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.textContent='';
+ [0,100,200].forEach(v=>{el(s,'line',{x1:44,x2:w-16,y1:y(v),y2:y(v),stroke:'var(--trait)'});el(s,'text',{x:38,y:y(v)+4,'text-anchor':'end'},v+' m')});for(let k=0;k<48;k+=w<520?24:12)el(s,'text',{x:x(k),y:226,'text-anchor':'middle'},heure(k).replace(' 00',''));
+ el(s,'path',{d:'M'+r.smax.map((v,k)=>x(k)+','+y(v)).join('L')+'L'+r.smin.map((v,k)=>x(k)+','+y(v)).reverse().join('L')+'Z',fill:'var(--bande)'});
+ [['sf','--s2'],['nf','--s1']].forEach(([k,c])=>el(s,'path',{d:'M'+r[k].map((v,i)=>x(i)+','+y(v)).join('L'),fill:'none',stroke:`var(${c})`,'stroke-width':2}));
+ el(s,'line',{x1:x(t),x2:x(t),y1:16,y2:206,stroke:'var(--t2)','stroke-dasharray':'3 3'});[['sf','--s2'],['nf','--s1']].forEach(([k,c])=>el(s,'circle',{cx:x(t),cy:y(r[k][t]),r:5,fill:`var(${c})`,stroke:'var(--surf)','stroke-width':2}));
+ const d=v=>v==null?'non mesurée':v>=60?(v/60).toFixed(1).replace(".",",")+' min':v+' s';$('bulle').textContent=`${heure(t)} : file de ${r.nf[t]} m, traversée ${d(r.nd[t])} selon notre calcul ; ${r.sf[t]} m, ${d(r.sd[t])} selon SUMO.`}
+function tout(){carte();graphe()}
+$('cas').onchange=e=>{cas=e.target.value;tout()};$('t').oninput=e=>{t=+e.target.value;tout()};
+const stop=()=>{clearInterval(timer);timer=null;$('play').textContent='Lancer';$('play').setAttribute('aria-pressed',false)};
+$('play').onclick=()=>{if(timer)return stop();if(t>=47)t=0;$('play').textContent='Pause';$('play').setAttribute('aria-pressed',true);timer=setInterval(()=>{if(t>=47)return stop();t++;tout()},350)};
+const pt=e=>{const b=$('graph').getBoundingClientRect();t=Math.max(0,Math.min(47,Math.round((e.clientX-b.left-44)/(b.width-60)*47)));tout()};$('graph').onpointermove=pt;$('graph').onpointerdown=pt;
+const m=s=>s>=60?(s/60).toFixed(1).replace('.',',')+' min':s+' s';
+$('tab').innerHTML='<thead><tr><th>Situation</th><th>Feux rouges subis</th><th>Durée, notre calcul</th><th>Durée, SUMO</th><th>File, notre calcul</th><th>File, SUMO</th></tr></thead><tbody>'+Object.values(P.cas).map(c=>`<tr><td>${c.titre}</td><td>${String(c.sadi.rouges).replace('.',',')}</td><td>${m(c.sadi.duree)}</td><td>${m(c.sadi.sduree)}</td><td>${c.sadi.file} m</td><td>${c.sadi.sfile} m</td></tr>`).join('')+'</tbody>';
+addEventListener('resize',graphe);tout();
+</script></body></html>

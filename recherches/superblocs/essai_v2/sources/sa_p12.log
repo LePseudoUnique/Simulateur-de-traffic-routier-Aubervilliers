@@ -1,0 +1,11 @@
+départ -13.0 -18.4/1.6/-0.4
+2 min 83 cur -9.9 best -13.0 -18.4/1.6/-0.4 12 rues 0 boucles
+4 min 181 cur -6.9 best -13.0 -18.4/1.6/-0.4 12 rues 0 boucles
+6 min 280 cur -9.6 best -13.0 -18.4/1.6/-0.4 12 rues 0 boucles
+8 min 365 cur -12.7 best -13.0 -18.4/1.6/-0.4 12 rues 0 boucles
+10 min 460 cur -13.6 best -13.9 -18.2/1.1/-0.1 14 rues 2 boucles
+12 min 548 cur -15.5 best -15.5 -19.0/0.8/-0.3 12 rues 2 boucles
+14 min 647 cur -16.0 best -16.0 -21.8/1.6/0.0 10 rues 3 boucles
+16 min 751 cur -16.9 best -16.9 -22.4/1.6/0.0 10 rues 3 boucles
+18 min 850 cur -19.9 best -19.9 -27.5/2.0/-0.1 11 rues 4 boucles
+FIN 958 -19.88062739977108 [ -27.455590506779288, 1.9562407767520522, -0.05395472417447922 ] {"r":{"Rue Lécuyer":0,"Rue Auvry":3,"Rue Hémet":2,"Rue Anna Coleman Ladd":3,"Rue Gaétan Lamy":2,"Rue Élisée Reclus":0,"Rue des Quatre Chemins":0,"Rue Trevet":1,"Rue du Docteur Jules Troncin":0,"Rue des Bergeries":1,"Rue Anne Marie Fettier":0},"d":{"1575":0,"1581":0,"1586":0,"1917":0}}
