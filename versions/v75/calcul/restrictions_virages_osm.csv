@@ -1,0 +1,13 @@
+﻿relation_id;restriction;from_way;via_node;to_way;rue_entrante;rue_sortante;lat;lon;nb_couples_interdits
+8026879;no_right_turn;561797768;5416608523;50430733;;;48.9261;2.396652;1
+11750443;no_u_turn;377006363;3803767171;377006363;Avenue Jean Jaurès;Avenue Jean Jaurès;48.906542;2.395225;1
+12614784;no_u_turn;281927681;267369887;281927678;Rue de la Cokerie;Rue de la Cokerie;48.921217;2.363631;1
+12615272;no_u_turn;669905826;2676877721;262041337;Avenue Jean Jaurès;Avenue Jean Jaurès;48.913534;2.402785;1
+14125347;no_left_turn;566462211;5455300771;1058959063;;Avenue du Président Roosevelt;48.915198;2.380975;1
+14134360;no_u_turn;332135211;2829333541;673035981;Rue Anne Marie Fettier;Rue Anne Marie Fettier;48.902419;2.371588;1
+14134672;no_left_turn;1059766510;2676877688;1059766511;Avenue Jean Jaurès;Avenue de la Division Leclerc;48.914805;2.404265;1
+19235868;no_left_turn;281927675;2858922933;281927676;Avenue du Stade de France;Avenue du Stade de France;48.91932;2.361752;1
+19235869;no_u_turn;335874875;316815965;28816584;Rue Francis de Pressensé;Rue Francis de Pressensé;48.919404;2.361096;1
+19235870;no_u_turn;28816670;2858922926;281927673;Avenue du Stade de France;Avenue du Stade de France;48.920207;2.361654;1
+19235871;no_u_turn;1394022608;2858922934;281927674;Avenue du Stade de France;Avenue du Stade de France;48.920818;2.361601;1
+19235872;no_u_turn;1394022610;267369831;281927679;Avenue du Stade de France;Avenue du Stade de France;48.921169;2.361585;1

@@ -1,0 +1,8 @@
+# Applique calcul/etat_des_rues.csv puis recalcule les résultats des trois situations (environ 30 min sur 4 cœurs).
+# À lancer après chaque changement d'une ligne du tableau, puis construire73.sh. usage : bash situations.sh [essai]   (essai = 1 tirage, 10 passages, pour vérifier vite)
+set -e; H="$(cd "$(dirname "$0")"; pwd)"; R="$(cd "$H/.."; pwd)"; P="$H/plan2"; T="$(mktemp -d)"
+python3 "$H/etat73.py" "$H/donnees_v64.json" "$R/calcul/etat_des_rues.csv" "$T/a.json" "$R/calcul/bus_lignes_61.json"
+N=$(python3 -c "import json;print(json.load(open('$P/etapes.json'))['leger'])"); python3 "$P/plan2.py" "$T/a.json" "$H/quartiers_par_troncon.json" "$P/ordre.json" $N "$P/rend.json" "$T/e.json"
+IT=50; if [ "$1" = essai ]; then IT=10; export NT=1; fi
+node "$H/situations73.js" "$T/a.json" "$H/moteur_v73.js" "$R/tirages" "$H/quartiers_par_troncon.json" "$H/carreaux_200m_aubervilliers_93001.csv" "$H/base/commerces_aubervilliers.json" "$P/rend.json" "$P/situations.json" $IT
+mv "$T/a.json" "$H/donnees_etats.json"; rm -r "$T"

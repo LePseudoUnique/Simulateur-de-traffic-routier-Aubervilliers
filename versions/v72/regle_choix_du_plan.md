@@ -1,0 +1,125 @@
+# Plan intermédiaire : règle fixée avant tout résultat (25 décembre 2026)
+
+1. **On choisit des quartiers, pas des filtres isolés.** Le plan v61 a des filtres dans 23 quartiers. Un quartier est pris en entier (filtres et doubles sens) ou pas du tout. Retirer un seul filtre rouvrirait une traversée ; ici, tout quartier retenu reste sans traversée.
+2. **Gain** : baisse en % du transit dans les rues de quartier (indicateur publié, heure de pointe), moyenne des tirages de choix. **Coût** : allongement en % des trajets en voiture dans la ville, sur les mêmes trajets.
+3. **Ordre** : à chaque étape, on ajoute le quartier qui a le meilleur rapport gain / coût supplémentaires. Un coût inférieur à 0,1 point compte pour 0,1. On continue jusqu'aux 23 quartiers : cela donne la courbe.
+4. **Plans proposés** : le dernier point de la courbe sous +5 %, +10 % et +20 % d'allongement, sur les tirages de choix. Deux plans identiques n'en font qu'un.
+5. **Tirages séparés** : 5 tirages servent à choisir, les 5 tirages publiés servent à mesurer. Les chiffres présentés viennent des seconds, même s'ils sont moins bons.
+6. **Données** : trafic de la v62. Les essais sur la v61 servent seulement à vérifier le programme.
+7. **Hors voiture** : présenté à part. Les filtres laissent passer vélos, piétons et bus ; le modèle ne simule pas leurs temps de trajet.
+
+## Note v67
+
+Les 9 quartiers du plan à 26 filtres ont été choisis avec les trajets de la v62. La v67 mesure ce même plan avec les trajets corrigés, sans refaire le choix.
+
+## Note v68
+
+Le choix est refait avec les trajets corrigés, avec la même méthode : ordre fixé sur les tirages 5 à 9, mesure sur les tirages publiés 0 à 4.
+
+- **Plan affiché à l'ouverture** : le point de la courbe où le transit baisse le plus sur les tirages de choix. Critère demandé : apaiser le trafic avant tout. C'est l'étape 18 : 18 quartiers, 57 filtres, 5 doubles sens.
+- **Plan léger** : le dernier point sous +5 % de durée. C'est l'étape 7 : 7 quartiers, 20 filtres, 2 doubles sens.
+- **Quartiers laissés de côté** dans le plan à 57 filtres : 21, 14, 53, 5 et 3. Les ajouter réduit la baisse du transit. Le quartier 3 (Paul Bert, Réchossière) fait passer la durée de +45 % à +165 % sur les tirages de choix.
+
+| Étape | Quartier ajouté | Transit (choix) | Durée (choix) |
+|---|---|---|---|
+| 0 | aucun | +3,4 % | -1,7 % |
+| 1 | 6 | -2,1 % | -2,0 % |
+| 2 | 9 | -6,8 % | -2,0 % |
+| 3 | 8 | -8,9 % | -2,0 % |
+| 4 | 43 | -11,2 % | -2,0 % |
+| 5 | 10 | -13,5 % | -1,6 % |
+| 6 | 1 | -19,8 % | +0,6 % |
+| 7 | 15 | -20,6 % | +0,6 % |
+| 8 | 7 | -39,6 % | +18,1 % |
+| 9 | 20 | -40,7 % | +18,3 % |
+| 10 | 41 | -41,5 % | +18,4 % |
+| 11 | 4 | -42,2 % | +20,8 % |
+| 12 | 19 | -42,4 % | +20,6 % |
+| 13 | 45 | -42,7 % | +20,7 % |
+| 14 | 11 | -42,8 % | +22,2 % |
+| 15 | 17 | -43,2 % | +22,3 % |
+| 16 | 46 | -43,6 % | +22,3 % |
+| 17 | 2 | -44,7 % | +43,1 % |
+| 18 | 40 | -45,1 % | +43,6 % |
+| 19 | 21 | -44,7 % | +43,7 % |
+| 20 | 14 | -43,9 % | +44,1 % |
+| 21 | 53 | -43,6 % | +44,3 % |
+| 22 | 5 | -41,6 % | +45,4 % |
+| 23 | 3 | -38,2 % | +165,1 % |
+
+Ces valeurs servent à choisir. Elles sont plus favorables que la mesure sur les tirages publiés (57 filtres : -33 %, 20 filtres : -15 %). Les écarts entre étapes voisines sont souvent plus petits que la dispersion entre tirages.
+
+## Note v69
+
+Le choix est refait avec les files d'attente aux feux. La méthode ne change pas : ordre fixé sur les tirages 5 à 9, mesure sur les tirages publiés 0 à 4.
+
+- **Plan affiché à l'ouverture** : étape 18, 18 quartiers, 58 filtres, 6 doubles sens. C'est le point où le transit baisse le plus.
+- **Plan léger** : étape 9, 9 quartiers, 20 filtres, 2 doubles sens. C'est le dernier point sous +5 % de durée.
+- **Quartiers laissés de côté** dans le plan à 58 filtres : 45, 5, 53, 14, 3. Les ajouter réduit la baisse du transit.
+
+| Étape | Quartier ajouté | Transit (choix) | Durée (choix) |
+|---|---|---|---|
+| 0 | aucun | +1,8 % | -2,5 % |
+| 1 | 6 | -3,8 % | -2,3 % |
+| 2 | 20 | -8,5 % | -2,2 % |
+| 3 | 17 | -10,1 % | -2,1 % |
+| 4 | 9 | -12,7 % | -2,4 % |
+| 5 | 8 | -15,5 % | -2,3 % |
+| 6 | 43 | -16,5 % | -2,3 % |
+| 7 | 46 | -17,1 % | -2,2 % |
+| 8 | 1 | -28,5 % | +0,4 % |
+| 9 | 15 | -29,4 % | +0,3 % |
+| 10 | 7 | -39,2 % | +17,6 % |
+| 11 | 41 | -40,6 % | +17,8 % |
+| 12 | 40 | -40,7 % | +17,8 % |
+| 13 | 4 | -42,0 % | +20,4 % |
+| 14 | 10 | -42,7 % | +20,8 % |
+| 15 | 11 | -43,2 % | +21,7 % |
+| 16 | 21 | -43,2 % | +21,8 % |
+| 17 | 19 | -43,6 % | +21,7 % |
+| 18 | 2 | -46,5 % | +42,1 % |
+| 19 | 45 | -45,7 % | +42,1 % |
+| 20 | 5 | -44,8 % | +42,7 % |
+| 21 | 53 | -45,2 % | +43,2 % |
+| 22 | 14 | -42,7 % | +43,7 % |
+| 23 | 3 | -37,6 % | +198,4 % |
+
+Ces valeurs servent à choisir. Elles sont plus favorables que la mesure sur les tirages publiés (58 filtres : -35 %, 20 filtres : -23 %).
+
+## Note v70 : le plan de sens uniques
+
+Les deux plans de filtres ne changent pas. Le plan de sens uniques est entièrement nouveau.
+
+**Rues possibles** : rues locales de la ville, sans bus, hors grands axes et impasses. Une rue déjà à sens unique peut être inversée. Toute la ville doit rester accessible en voiture.
+
+**Note d'un plan** : transit de quartier (en %), plus 4 points par % de durée au-delà de +1 %, plus 0,25 point par rue. On cherche la note la plus basse.
+
+1. **Recherche** par essais au hasard dirigés (recuit simulé), sur les tirages 5 à 8 : 27 rues.
+2. **Retrait** de la rue la moins utile, une par une, sur les tirages 5 à 16. Neuf rues ne servaient à rien.
+3. **Retouche** : la rue Paul Bert revient, car elle améliore le résultat. Plan retenu : 19 rues.
+4. **Mesure** sur les tirages publiés 0 à 4, qui n'ont pas servi au choix.
+
+| Rues | Transit (choix) | Durée (choix) |
+|---|---|---|
+| 27 | -33,8 % | +0,4 % |
+| 18 | -34,0 % | +1,0 % |
+| **19, avec la rue Paul Bert** | -35,2 % | +1,0 % |
+| 12 | -29,4 % | +0,6 % |
+| 9 | -26,8 % | +1,1 % |
+| 6 | -20,9 % | +0,8 % |
+
+Sur les tirages publiés, le plan retenu donne -29 % ± 10. Sans inverser de rue existante, la baisse n'était que de -15 % ± 8. La retouche a été arrêtée après un premier passage, car les derniers gains étaient inférieurs à 1 point : un plan légèrement meilleur peut exister.
+
+## Note v71 : correction du plan de sens uniques
+
+Le plan de la v70 posait des sens opposés sur le quai Adrien Agnés, un axe très circulé, et inversait la rue Paul Bert, en partie piétonne depuis mars 2026. Les deux sont retirés. Il reste 17 rues.
+
+Une nouvelle recherche a été faite avec la même méthode, en interdisant les rues trop circulées (`calcul/rues_hors_plan.csv`). Comparaison sur les tirages 0 à 4 de la v70, qui n'ont pas servi au choix, rue Paul Bert fermée :
+
+| Plan | Transit | Durée |
+|---|---|---|
+| **17 rues, plan v70 corrigé** | -21,9 % ± 9,2 | +1,0 % ± 0,7 |
+| 22 rues, nouvelle recherche | -21,9 % ± 6,5 | +1,8 % ± 1,8 |
+| 24 rues, avec retouche | -25,1 % ± 9,7 | +1,6 % ± 2,1 |
+
+Les plans à 22 et 24 rues dépassent l'objectif de +1,5 % de durée, sans gain sûr sur le transit. Le plan à 17 rues est gardé, car il est plus simple. Avec les tirages refaits de la v71, il donne -25,0 % ± 5,7 et +0,7 % ± 1,0.
