@@ -1,0 +1,6 @@
+reglage;valeur;source
+part_pointe;0.07;"Part d'une journée qui passe pendant l'heure de pointe moyenne (matin et soir confondus). Sert au réglage du modèle ET à la note (v80). Avenue Jean Jaurès : 1 335 voitures par heure selon Systra pour 19 237 par jour comptées par la DRIEAT, soit 6,9 %. Avenue de la République : 790 pour 11 900 comptées par le Département, soit 6,6 %. Comptages permanents de Paris à moins de 3 km, mêmes heures (8 h-9 h et 17 h-18 h) : 5,3 % (médiane de 55 séries). Détail : methode_heure_de_pointe.md."
+part_pointe_basse;0.06;"Valeur basse, entre Paris (5,3 %) et les deux avenues d'Aubervilliers (6,6 % et 6,9 %). Sert seulement à montrer l'effet de ce choix sur les notes."
+seuil_bonne;5;"GEH inférieur à 5 : TAG Unit M3.1, tableau 2 (ministère britannique des transports) ; repris par l'étude Systra ; valeur par défaut de SUMO (option --geh-ok)."
+seuil_mauvaise;10;"GEH supérieur à 10 : seuil repris du DMRB britannique et utilisé par l'étude Systra."
+part_attendue;0.85;"Au moins 85 % des points sous 5 : TAG Unit M3.1, tableau 2."

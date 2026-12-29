@@ -1,0 +1,11 @@
+// node plans.js donnees_page.json moteur.js etats.js tirages 0-16 sortie.json travailleurs [local] [fond.json] [plans.json : {id:[brins]}] : transit de quartier et durée, ville d'aujourd'hui, pointe
+const fs=require('fs'),path=require('path'),{Worker,isMainThread,parentPort}=require('worker_threads'),[,,D,M,ET,T,PL,OUT,W,LOC,FO,XP]=process.argv,L=f=>JSON.parse(fs.readFileSync(f));
+if(isMainThread){const[a,b]=PL.split('-').map(Number),F=[],R=[];for(let t=a;t<=b;t++)F.push(t);const n=F.length;const aller=w=>{const t=F.shift();t==null?w.terminate():w.postMessage(t)};
+ for(let i=0;i<Math.min(+W,n);i++){const w=new Worker(__filename,{argv:process.argv.slice(2)});w.on('message',m=>{R.push(m);if(R.length===n){R.sort((x,y)=>x.t-y.t);fs.writeFileSync(OUT,JSON.stringify(R));const st=v=>{const m=v.reduce((x,y)=>x+y)/v.length;return m.toFixed(1)+' ± '+Math.sqrt(v.reduce((s,x)=>s+(x-m)**2,0)/(v.length-1)).toFixed(1)};
+  for(const[nom,f]of[['tirages 0-4',r=>r.t<5],['tirages 5-16',r=>r.t>4]]){const l=R.filter(f);if(!l.length)continue;console.log(nom,'transit de base',st(l.map(r=>r.q0)));for(const c in l[0].c)console.log('  ',c,'transit',st(l.map(r=>r.c[c].q)),'| durée',st(l.map(r=>r.c[c].int)),'| voitures',st(l.map(r=>r.c[c].v)))}}aller(w)});aller(w)}}
+else{const d=L(D),mo=new Function(fs.readFileSync(M,'utf8')+';return createTrafficEngine')(),E=require(path.resolve(ET)),X=XP?L(XP):null;
+ parentPort.on('message',t=>{const o=L(T+'/od_'+t+'.json'),S={...d.sim,od:o.od,params:{...d.sim.params,transit_equiv_units:+(+o.units).toFixed(4)}};if(LOC&&LOC!=='-')S.params.local_ref_equiv_units=+LOC;
+  if(FO&&FO!=='-'){const f=L(FO);S.edges=S.edges.map((e,i)=>{e=e.slice();if(f[i]){e[17]=f[i][0];e[18]=f[i][1]}return e})}
+  const m=mo(E.sim(S,S.situations.aujourdhui,null),d.cat.length),r={t,c:{}},pc=(a,b)=>100*(a/b-1);
+  for(const v of X?Object.keys(X).map(id=>({id,brins:X[id]})):[{id:'1',brins:null},...d.variantes.liste.filter(x=>x.brins)]){m.poserPlan(1,v.brins,v.interdits);const x=m.simulate(1,'peak',[],false,false,false,S.params.wardrop_mode,'central'),e=x.ev,z=x.refS0;r.q0=z.vkmTrQuartiers;r.t0=z.times[3];r.c[v.id]={q:pc(e.vkmTrQuartiers,z.vkmTrQuartiers),int:pc(e.times[3],z.times[3]),v:pc(e.vehCommuneH,z.vehCommuneH)}}
+  parentPort.postMessage(r)})}

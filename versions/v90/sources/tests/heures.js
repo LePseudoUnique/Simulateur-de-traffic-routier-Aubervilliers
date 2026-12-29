@@ -1,0 +1,5 @@
+// Une heure de niveau 1 doit redonner l'heure de pointe publiée, et le niveau « journée » le réglage « En journée ». node heures.js [situation]
+const fs=require('fs'),H=__dirname+'/../',ET=require(H+'etats.js'),d=JSON.parse(fs.readFileSync(H+'donnees_page.json')),F=new Function(fs.readFileSync(H+'moteur.js','utf8')+';return createTrafficEngine')(),P=d.sim.params,J=P.offpeak_demand_factor/P.peak_demand_factor;let ko=0;
+const v=d.variantes.liste.find(x=>x.id===d.variantes.defaut),sit=process.argv[2]||'aujourdhui',R=()=>ET.sim(d.sim,d.sim.situations[sit],null),S=(r,p)=>{const M=F(r,d.cat.length,{page:true});M.poserPlan(1,v.brins,v.interdits);return M.simulate(1,p,[],false,false,false,P.wardrop_mode,d.sim.niveaux_velo.actif)},q=(e,b)=>Array.from(e.segFlow,x=>x*b.ev.scaleMult);
+for(const[k,p]of[[1,'peak'],[J,'offpeak']]){const a=S(R(),p),b=S(ET.heure(R(),k),'peak');for(const c of['ev','refS0']){const A=q(a[c],a),B=q(b[c],b),m=Math.max(...A.map((x,i)=>Math.abs(x-B[i]))),t=Math.abs(a[c].times[3]-b[c].times[3]);if(m>1e-6||t>1e-6)ko++;console.log(sit,p,c,'écart maxi',m,'véh/h, durée',t,'s')}}
+process.exit(ko?1:0)

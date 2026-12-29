@@ -1,0 +1,2 @@
+// node val.js plan.json tirages [full]
+const L=require('./lib'),fs=require('fs');(async()=>{const P=L.pool(4),T=process.argv[3].split(',').map(Number),f=process.argv[4];for(const F of process.argv[2].split(',')){const j=JSON.parse(fs.readFileSync(F)),b=j.best?j.best.b:j.b;const x=await P.ev(b,T,f||undefined),n=T.length;console.log(F,x.m.map((m,k)=>m.toFixed(1)+' ±'+Math.sqrt(x.r.reduce((s,r)=>s+(r[k]-m)**2,0)/(n-1)).toFixed(1)).join(' / '))}P.fin()})()
