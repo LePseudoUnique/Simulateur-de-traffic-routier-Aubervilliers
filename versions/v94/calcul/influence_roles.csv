@@ -1,0 +1,45 @@
+id_source;role;explication
+SRC-01;repere;Le total d'habitants sert à vérifier l'ordre de grandeur du trafic local. Aucun trajet n'en est tiré directement.
+SRC-02;repere;Le nombre total de voitures est un repère. Sa répartition par quartier est testée avec la fiche « Voitures des ménages et emplois par quartier ».
+SRC-03;repere;Repère sur les navettes. Les trajets viennent de la fiche « Trajets en voiture entre communes ».
+SRC-04;mesure;Seule la part de livraisons entre dans le calcul. Les autres chiffres sont des repères.
+SRC-05;aucune;Sert à la carte des accidents et à l'estimation des accidents évités. Ne change pas le trafic.
+SRC-06;option;Ne compte que si le projet de l'avenue de la République est activé. Il fixe alors les voies et les sens.
+SRC-07;mesure;La vitesse du périphérique compte toujours. La ligne 15 ne compte que si elle est activée.
+SRC-08;base;Indispensable : ce sont les rues, leurs sens et leurs vitesses. Sans elles, aucun calcul n'est possible. Son influence ne peut donc pas être chiffrée en la retirant.
+SRC-09;plans;Fixe les rues de bus, que les plans évitent de mettre en sens unique, et l'emplacement des feux. Influence non mesurée.
+SRC-10;mesure;Écoles, crèches et parcs attirent une partie des trajets. Ils fixent aussi les zones à 20 km/h, effet non mesuré ici.
+SRC-11;mesure;C'est le réglage du transit sur les chiffres de trafic connus.
+SRC-12;mesure;Capacité des rues et effet des bouchons.
+SRC-F1;mesure;Seul le retard tiré des horaires de bus est testé, pas les feux. Il ne change pas les rues choisies, mais la durée des trajets.
+SRC-13;mesure;Seule la part de conducteurs guidés par GPS est testée. La méthode de calcul elle-même ne l'est pas.
+SRC-14;aucune;Formule d'affichage : elle traduit le trafic en kilomètres et en voitures présentes.
+SRC-15;mesure;Joue seulement quand un plan est activé. Le trafic d'aujourd'hui n'en dépend pas.
+SRC-16;aucune;Fixe les seuils des trois objectifs. Change le verdict, pas le trafic.
+SRC-17;option;Ne compte que si le projet de l'avenue de la République est activé. Influence de ces réglages non mesurée.
+SRC-18;mesure;Deux des six comptages réels. L'essai retire les six ensemble, car le réglage les utilise ensemble.
+SRC-19;mesure;Joue seulement quand un plan est activé. Le trafic d'aujourd'hui n'en dépend pas.
+SRC-20;mesure;Joue seulement quand un plan est activé. Le trafic d'aujourd'hui n'en dépend pas.
+SRC-21;mesure;Fixe le nombre de trajets des habitants et des visiteurs. L'essai change ce nombre de 15 %.
+SRC-22;mesure;Envoie plus de trajets locaux sur les grands axes.
+SRC-23;mesure;Fait passer des trajets dans toutes les petites rues, pour qu'aucune ne reste vide.
+SRC-24;mesure;Sans effet depuis la v62 : la fiche « Trajets en voiture entre communes » la remplace. En la retirant, on retrouve exactement les mêmes trajets.
+SRC-25;mesure;Place les départs à l'intérieur de chaque quartier, là où il y a le plus d'habitants.
+SRC-26;mesure;Empêche les voitures de tourner là où c'est interdit. Peu de carrefours sont concernés.
+SRC-27;mesure;D'où viennent et où vont les voitures.
+SRC-28;mesure;Remplit les autoroutes, le périphérique et les grands axes voisins. Sans lui, les voitures quittent la ville pour ces voies restées vides.
+SRC-29;mesure;Répartit les trajets entre les 28 quartiers, selon les voitures des ménages et les emplois.
+SRC-C1;aucune;Sert à la vue Commerces. Ne change pas le trafic.
+SRC-C3;aucune;Lit le trafic calculé. Ne le change pas.
+SRC-Q1;plans;Fixe l'emplacement des filtres. Le trafic sans plan n'en dépend pas. Influence non mesurée.
+SRC-AD1;aucune;Sert à trouver une adresse et un trajet. Ne change pas le trafic.
+SRC-JR1;option;Ne compte que dans « La journée en accéléré » et quand une heure est choisie. Les résultats à l'heure de pointe n'en dépendent pas.
+SRC-GEH;aucune;Sert à noter le modèle. Ne change pas le trafic.
+SRC-PTE;mesure;Convertit les comptages par jour en voitures par heure, et fixe le nombre de trajets à l'heure de pointe.
+SRC-CL1;aucune;Sert à l'estimation du CO2. Ne change pas le trafic.
+SRC-CL2;aucune;Sert à l'estimation du CO2. Ne change pas le trafic.
+SRC-CL3;aucune;Sert à l'estimation du CO2. Ne change pas le trafic.
+SRC-CL4;aucune;Sert à l'estimation des accidents évités. Ne change pas le trafic.
+SRC-V93A;aucune;Vérifie que le calcul est stable. Ne change pas le trafic.
+SRC-V93B;aucune;Sert à l'onglet « Solidité ». N'entre pas dans le calcul affiché.
+SRC-V93C;option;Ne compte que si une autre part de transit est choisie dans « Réglages et contrôles ». Effet détaillé dans « Solidité ».
