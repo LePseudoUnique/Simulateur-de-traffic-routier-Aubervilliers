@@ -1,0 +1,334 @@
+================================================================================
+MÉTHODOLOGIE TRANSPARENTE DE L'ÉTUDE DE CIRCULATION — AUBERVILLIERS
+Fichier généré automatiquement à chaque exécution du script Python.
+Note de la v93 : l'évaporation de Cairns décrite plus bas (17,5 %) ne s'est déclenchée
+dans aucun résultat publié de la v46 à la v92. La page v93 ne l'utilise plus. Voir audit_v92.md.
+================================================================================
+
+1. RÉSEAU ROUTIER & PÉRIMÈTRE
+   - Source géométrique : OpenStreetMap (OSM) via OSMnx, filtre voirie circulable.
+   - Périmètre communal : polygone administratif d'Aubervilliers + périmètre élargi
+     de 0.035 deg (~3885 m) couvrant l'A1 et les axes de contournement voisins
+     afin de représenter les reports de transit hors d'Aubervilliers.
+   - Réseau interne fortement connexe : 460 nœuds, 963 arêtes,
+     découpé à l'Est du Canal Saint-Denis en 21 mailles apaisées proportionnées (Lambert-93, ~15-34 ha) délimitées par les axes structurants et collecteurs.
+   - Axes structurants (protégés des coupures/abaissements) : motorway, primary, secondary, trunk.
+   - Vitesses libres par défaut (km/h) : {"motorway": 80, "trunk": 50, "primary": 40, "secondary": 35, "tertiary": 30, "unclassified": 30, "residential": 30, "living_street": 20}.
+   - Temps de parcours à vide d'un tronçon : t_0 = longueur (m) / (vitesse_kmh / 3.6) + delai_carrefour.
+   - Pénalités de carrefours urbains (facteur=1.0) : feu tricolore OSM = 12 s, croisement d'axes structurants = 8 s, stop/cédez-le-passage/débouché sur axe structurant = 7 s, priorité à droite locale = 3.5 s, rue latérale sur axe prioritaire = 0.5 s.
+   - Priorisation hiérarchique lors de la redirection : poids=0.22, pénalités par type={"motorway": 0.0, "trunk": 0.03, "primary": 0.08, "secondary": 0.15, "tertiary": 0.4, "unclassified": 0.7, "residential": 1.05, "living_street": 1.4}.
+
+2. MODÉLISATION DES 4 CATÉGORIES DE DÉPLACEMENTS (ORIGINE-DESTINATION)
+   - Graine aléatoire (reproductibilité) : SEED = 42.
+   - Échantillon simulé : 200 paires OD par catégorie (800 trajets calculés
+     par itération) afin d'assurer la stabilité statistique des temps moyens.
+   - Socle local tous-motifs verrouillé sur INSEE RP2023 + EGT (v51-v53) : 39.9 unités fixes (~6888 véh/h en pointe, sans curseur arbitraire ni effet vase communicant).
+   - Transit régional extérieur : 12.17 unités (flux INSEE / Roissy ajustés sur 6 comptages réels par sens (RD 20, RN 2, RD 27) et 30 volumes de l'étude Systra).
+   - v52 spatialisation du socle local (SRC-22) : bonus structurant x1.00 — les trajets locaux sont re-échantillonnés (sans remplacement, pool x4) avec un poids croissant dans la part de voirie structurante de leur itinéraire S0 ; total local en unités strictement inchangé (contrôle V01). A/B mesuré sur 5 graines : plateau saturé dès bonus 0.5, flux de coupe de l'axe RD 20 insensible au bonus (~2 000-2 135 véh/j vs 11 900 observés) — la spatialisation corrige la répartition spatiale du socle local, pas l'écart structurel de l'axe.
+   - v52 diagnostic de l'axe RD 20 (diagnostic_axe_republique.csv) : décomposition local/transit du flux simulé
+     de l'axe ; flux S0 pointe simulé = ~10,736 véh/j (dont 8,657 locaux) vs comptage 2022 = 11,900 véh/j (-9.8 %) ;
+     sensibilité mesurée de l'axe = 170.8 véh/j par unité de transit ; facteur manquant = 1.11 — un écart résiduel doit être résolu par des comptages CD93 réels (V03/V06), pas par un calage forcé.
+   - Répartition résultante des 4 flux (socle local tous-motifs INSEE/EGT + transit calibré) :
+       * Transit pur (extérieur -> extérieur opposé)        :  23.4 % (12.17 u.)
+       * Échange sortant (habitants Aubervilliers -> ext.)  :  32.3 % (16.81 u., 42.2 % du local)
+       * Échange entrant (extérieur -> pôles Aubervilliers) :  32.3 % (16.81 u., 42.2 % du local)
+       * Interne / proximité (Aubervilliers -> Aubervilliers):  12.0 % (6.23 u., 15.6 % du local)
+   - v55 ancrage géographique fin (SRC-24/25/26) : MOBPRO RP2023 = insee_mobpro_rp2023, IRIS/carreaux 200 m = 28 IRIS / 124 carreaux, interdictions de tourner OSM = 12 couples actifs sur 12 carrefours.
+   - Règles de tirage spatial pondéré :
+       * Origines résidentielles (sortant, interne) : nœuds internes pondérés selon la
+         présence de voirie résidentielle (+2.0) et tertiaire/locale (+1.0).
+       * Destinations attractives (entrant, interne) : nœuds internes pondérés selon les
+         axes commerçants/structurants (+1.5) et la proximité (<250 m) d'équipements
+         OSM (écoles, crèches, parcs, équipements sportifs/universitaires, jusqu'à +3.0).
+       * Portes extérieures (transit, entrant, sortant) : nœuds de la couronne extérieure
+         connectés au réseau, pondérés par la capacité horaire de la voie d'accès
+         (70 % traversées opposées Nord<->Sud / Ouest<->Est, 30 % traversées diagonales entre frontières adjacentes >= 1 km).
+       * Trajets internes : distance à vol d'oiseau comprise entre 300 m et 1 800 m,
+         routés sur le réseau complet (boulevards de contour inclus).
+       * Transit pur : paires sélectionnées parmi celles dont le chemin S0 (sous charge de fond) traverse >= 4 tronçons de la commune.
+
+2 bis. PROTECTION DE LA DESSERTE RIVERAINE (v30)
+   - Pour chaque tronçon, on mesure la part des trajets de transit et la part des trajets d'habitants (60 % internes,
+     20 % sortants, 20 % entrants) qui l'empruntent, à nombre de trajets égal (et non pondérés par la demande).
+   - Score d'une mesure = flux de transit x (part transit / (part transit + 1.0 x part habitants))^2.
+   - Une rue utilisée par plus de 16 % des trajets d'habitants est signalée comme rue d'habitants (repère de la v30, sans effet sur le choix des plans).
+   - Un temps de trajet voiture ne peut jamais baisser en retirant des liaisons : le bénéfice habitant vient de la
+     baisse du trafic de transit dans les quartiers (indicateur transit_quartiers_km_cumules_h, en km cumulés parcourus en 1 h) et du report modal.
+   - temps_transit_commune_s : temps de transit passé sur les tronçons intérieurs à la commune (et non porte-à-porte).
+
+3. SCÉNARIOS TESTÉS
+   - S0 (État actuel) : réseau OSM actuel + 0 règle(s) manuelle(s) active(s).
+   - S1 (Sens uniques, v73) : 12 rues locales sans bus, passées en sens unique ou inversées. Plan choisi par essais successifs
+     (regle_choix_du_plan.md), sans isoler aucun carrefour.
+     Rues retenues : Allée Jane Evrard / Rue Rosa Bonheur, Cours du Fort, Rue Alfred Jarry, Rue Anna Coleman Ladd, Rue Auvry, Rue Colette, Rue Gaétan Lamy, Rue Henri Barbusse, Rue Hémet, Rue Lécuyer, Rue des Quatre Chemins, Rue des Écoles.
+   - S2 (Filtres modaux, v61) : 35 filtres du plan v61, limités aux 7 quartiers sur 23 choisis en v73 sur le trafic simulé.
+     Axes laissés ouverts : motorway, trunk, primary, secondary, tertiary (OpenStreetMap) et rue Ferragus. Dans ces 7 quartiers, aucun
+     trajet par les autres rues ne relie deux axes différents ; toutes les adresses restent accessibles.
+   - S3 (Filtres + 20 km/h) : filtres S2 + limitation à 20 km/h sur 256 tronçons
+     résidentiels et living streets (axes structurants et tertiaires de liaison préservés).
+
+4. CONGESTION : ÉQUILIBRE MSA TRIANGULAIRE ACTIF HORS POINTE ET EN POINTE (modèle physique v34)
+   - v69 : aux feux, l'attente suit la formule du Highway Capacity Manual, et une file plus longue que la rue bloque en partie le carrefour précédent.
+     Le retard restant est relevé sur les horaires de bus (retards_rues_73.json) et ajouté aux durées en proportion du trafic.
+   - Hors pointe : 50 itérations MSA triangulaire (poids 2/(k+2)), demande x2.1, charge régionale de fond modérée.
+   - Heure de pointe : 50 itérations MSA triangulaire (poids 2/(k+2), ramenant le tir initial à vide k=0 à 1,8 %), demande x2.4.
+   - Capacités horaires par voie et par sens (véh/h/voie) :
+     {"motorway": 2400, "trunk": 1800, "primary": 1150, "secondary": 850, "tertiary": 500, "unclassified": 380, "residential": 260, "living_street": 140}.
+   - Rues étroites (residential / unclassified / living_street) sans voie de dépassement : capacité double sens = {"residential": 300.0, "unclassified": 300.0, "living_street": 150.0, "tertiary": 600.0}, sens unique = {"residential": 600.0, "unclassified": 600.0, "living_street": 300.0, "tertiary": 600.0} véh/h/sens.
+   - Charge horaire par tronçon : q = flux_pondéré * demand_mult * 72.0 + charge de fond (échelle nominale par défaut).
+   - Taux de saturation : rho = min(1.65, q / capacité).
+   - Voirie locale : t = t0_roulage * (1 + 1.9 * rho^4.0 + 19.0 * max(0, rho - 0.7)^2).
+   - Axes structurants : t = t0_roulage * (1 + 0.85 * rho^3.5 + 6.5 * max(0, rho - 0.9)^3).
+   - Friction face-à-face (rue étroite à double sens) : dt = t0_roulage * 1.35 * rho_opp * (1 + 0.95 * rho) ;
+     en sens unique rho_opp = 0, capacité directionnelle accrue et délai de carrefour x0.68.
+   - Cisaillement latéral (axes structurants hors autoroutes) : dt = 19.0 * (Q_lat/165.0)^1.3 * (0.5 + 0.85 * rho),
+     plafonné à 45.0 s ; Q_lat = flux des rues non structurantes entrant ou sortant au carrefour aval.
+   - Conflit de priorité (voirie locale) : dt = 7.5 * (Q_conflit/210.0)^1.3 * (0.5 + 0.85 * rho),
+     plafonné à 30.0 s ; Q_conflit = flux entrant au carrefour aval hors tronçon considéré (paramétrage propre à la v28).
+   - Charge régionale de fond (taux d'occupation de la capacité) : {"peak": {"motorway": 0.92, "trunk": 0.92, "primary": 0.56, "secondary": 0.44}, "off": {"motorway": 0.72, "trunk": 0.72, "primary": 0.24, "secondary": 0.18}} ; appliquée à motorway/trunk partout
+     et à primary/secondary hors commune. Elle charge la capacité mais ne compte pas dans les temps de trajet des déplacements simulés.
+   - Tous les déplacements (y compris internes) sont routés sur le réseau complet : les boulevards de contour restent utilisables.
+
+5.1. RÉFÉRENCE DOCUMENTAIRE DU PROJET RD20 (Département de la Seine-Saint-Denis, bilan phase 1, 2025)
+   - Pages 6-7 : avenue fréquentée à pied, continuité cyclable départementale, stationnement illicite,
+     plus de 600 passages de bus/jour et 10 000 à 15 000 véhicules motorisés/jour sur l'avenue.
+   - Pages 10-11 : circulation générale à sens unique Mairie -> Quatre-Chemins ; voie bus dédiée à contre-sens
+     Quatre-Chemins -> Mairie ; piste cyclable bidirectionnelle ; bande de stationnement/livraison.
+     La coupe page 11 est explicitement une hypothèse de travail non stabilisée.
+   - Page 13 : phase 1 annoncée à l'horizon 2027 ; phase 2 sur les trottoirs et la végétation.
+   - Pages 29-41 : inquiétudes sur les reports dans les petites rues ; demandes sur sécurité, vitesse,
+     traversées, visibilité, livraisons, végétalisation et confort urbain.
+   - Comptage directionnel d'octobre 2022 (CR réunion publique 25/03/2025, p. 7) : 4 850 véh/j vers la Mairie
+     (sens supprimé) + 7 050 véh/j vers les Quatre-Chemins (sens conservé) = 11 900 véh/j. Le sens conservé
+     porte DÉJÀ aujourd'hui ses 7 050 véh/j : le ratio 59/41 fonde le choix du sens conservé (flux majoritaire),
+     il ne crée pas de charge additionnelle ; l'enjeu porte sur la destination des 4 850 véh/j du sens supprimé
+     (report/évaporation), précisément ce que le simulateur teste (facteur de capacité x1.03 : SRC-17).
+   - Dans le simulateur, la piste cyclable est représentée par des coefficients de report modal,
+     et non par un graphe vélo détaillé. Vitesses, feux, capacités, volumes bus horaires et reports
+     modaux restent des paramètres/hypothèses, non des valeurs mesurées par le bilan.
+   - Variante RD20 désactivée par défaut ; activation via --republique-sens-unique.
+     Ne pas confondre la variante simulée avec un aménagement déjà réalisé.
+
+5. REPORT MODAL (v48 : LOGIT EDP INCRÉMENTAL PAR SOUS-FLOTTES {AUTO, TC, VÉLO + EDPM}), RD 20 & WARDROP
+   - Référence cohérente par régime : tous les scénarios (ainsi que le projet RD 20 et la Ligne 15) sont comparés
+     à l'état actuel S0 (sans RD 20 ni Ligne 15) au même régime horaire.
+   - v48 : la bascule vers les modes actifs/EDP (vélo + trottinette électrique personnelle) repose sur un LOGIT
+     INCRÉMENTAL (pivot-point vs S0, K0=1,25) évalué séparément sur les deux sous-flottes réelles (SRC-20) :
+     Delta_u(d, K_eff) = (1-0.45) x max(0, P_velo(K_eff)-P_velo(K0)) x f_velo(3->6 km)
+                       + 0.45 x 0.71 x max(0, P_trott(K_eff)-P_trott(K0)) x f_trott(4->8 km),
+     plafonné par l'asymptote structurelle ASC ({"transit_pur": 0.0, "echange_sortant": 0.16, "echange_entrant": 0.16, "interne": 0.3} ; 0 % sur le transit régional extérieur).
+     Coûts généralisés : t_car_ref = d/16 km/h x 60 + 3 min (hors congestion endogène) ;
+     vitesses propres vélo = 13.5 km/h et trottinette = 18.0 km/h (bridée 25 km/h) + 2.5 min d'accès.
+     Confort K_eff(sc, r_aff) = K_confort[sc] (1.25, 1.16, 1.08, 1.02) x (1 - (1 - 0.93) x r_aff) lorsque la piste 2 sens
+     RD 20 est active : spatialisé sur le seul corridor République (zéro fuite hors bassin, actif dès S0 + RD 20).
+     ANCRAGE D'AMPLITUDE (lambda, SRC-20) : calibré par dichotomie au point nominal (theta_ref=0.8, w_trott_ref=0.45)
+     sur les cibles v46 (BIKE_PULL_TARGETS_V46 x facteur vélo moyen des paires du run, lambda[0]=lambda[1]) : en S0 pur,
+     Delta_u = 0 donne naturellement 0,0 %, et toute variation CLI de --part-trottinette ou --theta-edp produit son vrai effet physique.
+     Combinaison multiplicative stricte : (1 - reportable x push_TC) x (1 - reportable x edp_pull) x (1 - corridors) x (1 - évaporation).
+   - Trottinette électrique (EDPM, SRC-20) : l'enquête nationale 6t/ADEME 2023 (usage PERSONNEL) donne 32 % du
+     dernier trajet sinon fait en voiture (20 % TC, 15 % marche, 14 % vélo) et une distance moyenne ~4,6-7 km ;
+     les ventes FPMM/SML (678 k EDPM 2023 ; 615 k vs 565 k VAE 2024) ancrent le poids de flotte W_TROTT = 0.45.
+     BIAIS TRAITÉ : l'échantillon 6t est composé de propriétaires -> le 32 % est une borne haute ; le coefficient
+     PHI_CAR = 0.32/0.45 = 0.71 escompte la captation AUTO de la trottinette relativement au référentiel vélo
+     périurbain (~45 % de trajets nouveaux venant de l'auto, hypothèse). La queue 6-8 km vaut au plus 0.32 du
+     plein effet vélo et 0 au-delà de 8 km : l'optimisme n'est pas codé dans le modèle.
+   - Dissuasion TC endogène (branche séparée) : élasticité 0.55 (seuil +1 %) et sur-saturation (0.1),
+     plafonnée à 32 % (MODAL_SHIFT_MAX) ; v47 : le push n'est PLUS multiplié par le facteur de distance vélo
+     (correction : les trajets dissuadés vont vers le TC ou disparaissent, ce ne sont pas des bascules vélo) ;
+     les branches se combinent en forme produit (1 - reportable x (push_TC + edp_pull)) x (1 - captations corridor) x (1 - évaporation).
+   - Évaporation de Cairns (v46, retrait de demande — pas un report modal) : 17.5 % du trafic affecté par la perte de capacité
+     (fourchette littérature 10-25 %, Cairns/Atkins/Goodwin 2002), déclenchée dès +15 % d'allongement du
+     transit, montée en charge linéaire jusqu'à +50 %, assiette = part du transit passant par les mailles filtrées en S0.
+   - Captations corridor pilotées par le gain de temps (v46) : cap_eff = cap_max x (1 - exp(-4.0 x Delta-t relatif)) ;
+     Delta-t M15 = 30 % x affinité (temps officiels SGP), Delta-t bus RD 20 = 59 % (couloir vs mixte S0 pointe, calculé) ;
+     calage k sur la fourchette Cerema/Gart « gain bus 20-30 % -> captation voiture 20-50 % » (SRC-19).
+     Soumises à un amortissement analytique de Wardrop (mode actif : symetrique, symétrique par défaut sur les 4 flux).
+   - CLI v47 : --theta-edp (dispersion logit), --part-trottinette (poids flotte EDPM), --k-captation, --l15-gt-gain,
+     --evaporation-cairns. Robustesse active d'office (v50) : 5 réplicat(s) OD indépendant(s) (défaut 5, --rapide pour 1).
+   - Verdicts du bilan (v44 rév. 1) : test unilatéral de l'IC (µ ± 1,65·SE multi-graines) contre le SEUIL,
+     pas contre zéro : OK = seuil respecté avec confiance (habitants préservés même à effet ~0 %) ; NON =
+     seuil manqué avec confiance ; INSIG. = IC chevauchant le seuil (non concluant ; augmenter --graines).
+   - Critères stricts du bilan : transit intra >= +2% ou véh. ville <= -2%, quartiers <= -15%, interne <= +1.5% (sans dilution).
+   - Projet départemental RD 20 — Avenue de la République (scénario n°2 CD93 / Ville d'Aubervilliers) :
+     1 file auto apaisée (35 km/h) Mairie -> 4-Chemins, voie réservée aux BUS à contre-sens 4-Chemins -> Mairie
+     (48 UVP/h en pointe, vitesse inter-arrêts 30 km/h vs 25.5 km/h en mixte S0, priorité feux x0.58),
+     piste cyclable bidirectionnelle rive sud-ouest, captation corridor {"transit_pur": 0.09, "echange_sortant": 0.18, "echange_entrant": 0.22, "interne": 0.26} et variante Parvis Mairie / rue Ferragus.
+   - Option Grand Paris Express — Métro Ligne 15 (Pleyel - Stade de France/Landy - Mairie - Fort d'Aubervilliers) :
+     captation à la source des flux Est-Ouest selon l'affinité vectorielle et spatiale de chaque paire OD,
+     plafonnée à {"transit_pur": 0.38, "echange_sortant": 0.36, "echange_entrant": 0.36, "interne": 0.14} et allègement de -10 % du bruit de fond Est-Ouest.
+
+5.2. DONNÉES PUBLIQUES DE RÉFÉRENCE (v41 — INSEE RP2023 / FLORES / SIDE / BPE & CD93)
+   - Population & logements (INSEE Dossier complet 93001 (RP2023 géo 01/01/2026, FLORES 2024, SIDE/BPE 2025)) : 88,365 habitants (15341.1 hab./km²), 35,923 ménages, 35,359 résidences principales (90.3 % appartements).
+   - Motorisation & stationnement (LOG T12 / LOG T13) : 14,766 ménages motorisés (41.8 %), ~17,253 voitures résidentes pour 12,944 places privées (~4,309 VP sans place dédiée).
+   - Actifs, emplois & déplacements domicile-travail (EMP T5 / ACT T4 / ACT G2) : 36,350 actifs résidents (27,368 sortants / 8,982 internes), 36,861 emplois (~27,879 entrants), parts modales : 60.7 % TC, 21.6 % voiture/fourgonnette, 5.0 % vélo.
+   - Tissu économique & équipements (DEN T4 / EQUIP T3) : 8,688 établissements (part incompressible VUL/PL modélisée = 18 %) ; repère BPE : 39 écoles, 10 collèges, 6 lycées.
+   - Projet RD 20 (Département de la Seine-Saint-Denis (CD93) — Concertation / Bilan RD 20 (2025)) : 10,000 à 15,000 véh/j et > 600 passages de bus/jour.
+   - Métrique urbaine communale : exclut A86 et effleurements < 200 m.
+
+   - v58 : FOURCHETTE DE REPORT VÉLO. Niveau des résultats principaux : central. Cibles internes S1/S2/S3 :
+     prudent 3,9/6/6 %, central 6,4/10/10 %, optimiste 9/14/19 % (valeurs des versions 46 à 57). Repère du niveau
+     prudent : -6,4 % de km voiture chez les habitants des quartiers apaisés de Lambeth (Londres). S1 et échanges suivent
+     les proportions de S2 ; S3 = S2 en prudent et central, faute d'étude chiffrant l'effet du seul 20 km/h.
+     Les trois niveaux sont évalués sur les mêmes tirages : fourchette_report_modal.csv et sélecteur de la page.
+   - v58 : TEMPS À TRAJETS IDENTIQUES. Les temps moyens portent sur les mêmes trajets qu'en S0, à poids constants.
+     Avant, la moyenne ne portait que sur les voitures restantes et baissait quand les trajets longs passaient au vélo.
+6. LIMITES & TRANSPARENCE DES HYPOTHÈSES
+   - Les paires OD restent synthétiques (basées sur la morphologie OSM et les équipements,
+     sans enquête ménages déplacements EGT nominative ni traces GPS privées).
+   - L'affectation utilise le plus court chemin pondéré par type de voie à chaque itération MSA
+     (sans choix d'itinéraire probabiliste multi-chemins type Logit).
+   - Le contournement externe du transit est limité à la couronne OSM téléchargée autour
+     d'Aubervilliers (les grands reports régionaux A86/Périphérique lointains sont captés via le report modal).
+
+7. MATRICE EXHAUSTIVE DE TRAÇABILITÉ (OFFICIEL OBSERVÉ vs SCRAPÉ OSM/API vs HYPOTHÈSE / MODÈLE)
+   [SRC-01] (OFFICIEL OBSERVÉ) Démographie & ménages
+       Source  : INSEE — Dossier complet Commune d'Aubervilliers (93001), RP2023 géographie au 01/01/2026, tableaux POP T1 (p. 1), POP T2 (p. 2) et FAM T1 (p. 4)
+       Valeurs : 88 365 habitants ; densité 15341.1 hab./km² (5 76 km²) ; 35 923 ménages (40 0 % d'une personne  54 1 % familles)
+       Rôle    : Dimensionnement du socle démographique communal et contrôle d'ordre de grandeur C06 des flux locaux.
+       Limite  : Statistique agrégée à la commune (sans découpage carroyé IRIS dans le fichier communal).
+   [SRC-02] (OFFICIEL OBSERVÉ) Logements, parc auto résident & stationnement
+       Source  : INSEE — Dossier complet 93001, RP2023 exploitations principales, tableaux LOG T1 & LOG T3 (p. 8), LOG T12 & LOG T13 (p. 11)
+       Valeurs : 35 359 résidences principales (90 3 % appartements) ; 14 766 ménages motorisés (41 8 % : 12 603 à 1 VP  2 163 à 2 VP+) => ~17 253 VP résidentes ; 12 944 RP avec parking dédié (36 6 %) => ~4 309 VP dépendant de la voirie
+       Rôle    : Ancrage du parc résident et justification physique de la contrainte d'étroitesse / stationnement latéral sur rues locales.
+       Limite  : Le poste '2 voitures ou plus' est converti avec un facteur moyen prudent de 2,15 véh./ménage (borne basse stricte : 16 929 VP).
+   [SRC-03] (OFFICIEL OBSERVÉ) Emplois, navettes & parts modales domicile-travail
+       Source  : INSEE — Dossier complet 93001, RP2023 tableaux EMP T5 & EMP T6 (p. 15), ACT T4 & graphique vectoriel ACT G2 (p. 18)
+       Valeurs : 36 861 emplois locaux ; 36 350 actifs résidents occupés dont 8 982 internes (24 7 %) et 27 368 sortants (75 3 %)  soit ~27 879 actifs entrants ; parts modales ACT G2 : 60 7 % TC  21 6 % voiture/fourgonnette  7 9 % marche  5 0 % vélo/VAE  2 4 % 2RM  2 3 % sans déplacement
+       Rôle    : Calibre la clé de répartition exacte du socle local fixe (42,6 % sortants / 43,4 % entrants / 14,0 % internes) et les régimes HPM/HPS.
+       Limite  : ACT G2 mesure la part modale des actifs résidents d'Aubervilliers ; la part auto des actifs entrants venant de grande couronne peut être supérieure.
+   [SRC-04] (OFFICIEL OBSERVÉ) Tissu économique (gros/logistique/BTP) & équipements BPE
+       Source  : INSEE — FLORES fin 2024 tableaux RES T1-T3 (p. 20-21), SIDE 2024 tableau DEN T4 (p. 23), Scolarisation FOR T1 (p. 11) & BPE 2025 tableaux EQUIP T1-T3 (p. 23)
+       Valeurs : 3 835 établissements employeurs (38 343 salariés dont 54,5 % en sphère productive = 20 911 postes) ; 8 688 établissements marchands actifs dont 4 377 (50,4 %) en commerce de gros/détail & transports et 844 (9,7 %) en construction ; BPE 2025 : 39 écoles, 10 collèges, 6 lycées (16 678 élèves résidents de 2-17 ans), 17 pharmacies, 12 super/hypermarchés, 140 supérettes
+       Rôle    : Fonde le plancher incompressible d'utilitaires/livraisons/PL (18 %) non reportable sur vélo ou métro et sert d'étalon BPE aux POIs.
+       Limite  : La part horaire exacte de VUL/PL (18 %) reste un paramètre déduit de cette structure sectorielle faute de comptage classifié par silhouette.
+   [SRC-05] (OFFICIEL OBSERVÉ) Accidents corporels de la circulation (BAAC)
+       Source  : ONISR / Ministère de l'Intérieur — Base nationale BAAC des accidents corporels (data.gouv.fr, dataset 53698f4ca3a729239d2036df, millésimes 2017-2025)
+       Valeurs : Géolocalisation officielle, gravité (tué=10, blessé hospitalisé=3, blessé léger=1) et mode de déplacement (piéton, vélo, EDPm, 2RM, 4RM)
+       Rôle    : Affichage dans l'onglet Accidents et calcul de la composante sécurité (0 à 45 pts/100) du Score d'enjeu par rue (hors accidents A86/Périphérique isolés).
+       Limite  : Seuls les accidents corporels constatés par les forces de l'ordre sont recensés (les accrochages matériels ne figurent pas dans le BAAC).
+   [SRC-06] (OFFICIEL OBSERVÉ) Projet départemental RD 20 (Avenue de la République)
+       Source  : Département de la Seine-Saint-Denis (CD93) & Ville d'Aubervilliers — Bilan de la concertation préalable RD 20 (2025, p. 6-8, 10-13 et 29-41) ; étude Systra pour la Ville (2022-2024), scénario 2, pour le centre piéton
+       Valeurs : Repères observés CD93 : 10 000 à 15 000 véh/j et > 600 passages de bus/jour ; programme retenu (horizon phase 1 : 2027) : 1 file auto Mairie -> Quatre-Chemins, couloir BUS dédié à contre-sens Quatre-Chemins -> Mairie, piste cyclable bidirectionnelle rive sud-ouest. Le centre piéton devant la mairie, avec détour par la rue Ferragus, vient du scénario 2 de l'étude Systra : le bilan du Département n'en parle pas
+       Rôle    : Définit la géométrie et le régime de circulation de l'option interactive RD 20 (désactivée par défaut en S0 pour ne pas confondre projet 2027 et état actuel).
+       Limite  : Le bilan CD93 précise (p. 11) que la coupe transversale est une hypothèse de travail non définitivement stabilisée. Le centre piéton n'est pas une décision annoncée.
+   [SRC-07] (OFFICIEL OBSERVÉ) Métro Grand Paris Express Ligne 15 Est & Périphérique 50 km/h
+       Source  : Société des Grands Projets (SGP — tracé, correspondances et calendrier Ligne 15 Est horizon ~2031) ; Ville de Paris / Préfecture de Police (arrêté 50 km/h Bd Périphérique, oct. 2024)
+       Valeurs : 4 gares du secteur (St-Denis Pleyel, Stade de France, Mairie d'Aubervilliers M12/M15, Fort d'Aubervilliers M7/M15) ; plafond réglementaire 50 km/h sur trunk Boulevard Périphérique
+       Rôle    : Localise les pôles de rabattement Est-Ouest de l'option M15 et empêche le modèle de surestimer la vitesse à vide du Périphérique.
+       Limite  : Attention aux horizons temporels : RD 20 phase 1 = horizon ~2027 ; Métro Ligne 15 Est = horizon ~2031.
+   [SRC-08] (SCRAPÉ OSM / OVERPASS) Graphe routier, sens uniques, voies & vitesses
+       Source  : OpenStreetMap (contributeurs OSM, licence ouverte ODbL) extrait via OSMnx (polygone communal + frange détaillée ~380 m + couronne structurante ~3,9 km)
+       Valeurs : Filtre strict excluant access~private|no|customers|delivery et motor_vehicle~private|no ; attributs géométriques length, oneway, lanes, maxspeed (repli HWY_SPEEDS={"motorway": 80, "trunk": 50, "primary": 40, "secondary": 35, "tertiary": 30, "unclassified": 30, "residential": 30, "living_street": 20} si tag maxspeed absent)
+       Rôle    : Topologie exacte de routage automobile, longueurs métriques, sens interdits existants et hiérarchie fonctionnelle des voies.
+       Limite  : Lorsqu'un tronçon OSM n'a pas de tag maxspeed ou lanes renseigné par les contributeurs, le barème par défaut est appliqué (indiqué dans la Fiche rue).
+   [SRC-09] (SCRAPÉ OSM / OVERPASS) Itinéraires de bus RATP (route=bus) & feux tricolores
+       Source  : OpenStreetMap (relations route=bus, relevé du 25/12/2026) et Île-de-France Mobilités (tracés des lignes régulières de bus, 07/09/2026), licence ODbL ; nœuds highway=traffic_signals
+       Valeurs : Liste des lignes de bus par tronçon OSM (osmid) ; rattachement spatial des feux tricolores situés sur lignes d'arrêt à <= 28 m des nœuds de carrefour
+       Rôle    : S1 : aucune rue parcourue par une ligne de bus n'est mise en sens unique. S2/S3 : un filtre sur une rue de bus est évité, et sinon laisse passer le bus. Pénalité de feu (12 s).
+       Limite  : La liste était vide de la v55 à la v60. Depuis la v61, le calcul s'arrête si elle est vide (bus_lignes_61.json). Les déviations de chantier ne sont pas suivies.
+   [SRC-10] (SCRAPÉ OSM / OVERPASS) Équipements sensibles, Superblocks Est-Canal & Portes frontières
+       Source  : OpenStreetMap (amenity / leisure) + projection métrique officielle RGF93 / Lambert-93 (IGN EPSG:2154) via GeoPandas & Shapely
+       Valeurs : Écoles, crèches, collèges, universités, parcs, aires de jeux ; partition intégrale à l'Est du Canal Saint-Denis en mailles de ~15-34 ha ; détection des portes frontières avec tampon anti-couture ±28 m et fusion aller/retour <= 165-230 m
+       Rôle    : Détermine les zones prioritaires 20 km/h en S3 (< 100 m), l'attraction locale OD (< 250 m), le périmètre des mailles et les flux aux frontières sans double comptage.
+       Limite  : Contrôlé automatiquement par les tests d'intégrité C02 (superficie des mailles), C08 (isolement A86) et C11 (équilibre aller/retour des portes).
+   [SRC-11] (HYPOTHÈSE / MODÈLE) Matrice OD synthétique, socle INSEE verrouillé & auto-calibration du transit
+       Source  : Couplage du socle communal fixe INSEE RP2023 (SRC-01 à SRC-04) et d'un tirage gravitaire régional auto-calibré par différence sur le comptage officiel CD93 RD 20 (11 900 véh/j, SRC-18)
+       Valeurs : 4 catégories x 200 paires OD (800 relations routées/itération) ; socle local fixe tous-motifs = 39.9 unités (16.81 sortants / 16.81 entrants / 6.23 internes, soit ~6888 véh/h en pointe) ; transit extérieur = 12.2 unités (flux INSEE / Roissy ajustés sur 6 comptages réels par sens (RD 20, RN 2, RD 27) et 30 volumes de l'étude Systra) ; facteur x2.4 en pointe / x2.1 hors pointe ; échelle = 72.00 (nominale)
+       Rôle    : Verrouille les déplacements des habitants et actifs locaux sur l'INSEE RP2023 (sans curseur arbitraire ni effet vase communicant) et ajuste le transit traversant extérieur sur les comptages routiers observés.
+       Limite  : Bruit d'échantillonnage OD filtré d'office sur 5 graine(s) (défaut v50 = 5) ; affinable automatiquement via comptages_frontieres.csv.
+   [SRC-12] (HYPOTHÈSE / MODÈLE) Capacités horaires, hyper-congestion BPR & conflits urbains
+       Source  : Littérature ingénierie du trafic : Bureau of Public Roads (BPR, Traffic Assignment Manual, 1964) ; guides Cerema (Capacité des carrefours urbains & Voiries apaisées)
+       Valeurs : Voirie locale : t = t0*(1 + 1.9*rho^4.0 + 19.0*max(0, rho-0.7)^2), cap. 2-sens=300 vs 1-sens=600 véh/h, friction croisement face-à-face k=1.35 ; Axes structurants : t = t0*(1 + 0.85*rho^3.5 + 6.5*max(0, rho-0.9)^3) + cisaillement carrefour <= 45 s ; charge régionale de fond A1/Périphérique = 92 % en pointe
+       Rôle    : Reproduit la saturation rapide des petites rues étroites à double sens (stationnement bilatéral) et le gain de fluidité aux carrefours lorsqu'on canalise les mailles.
+       Limite  : Modèle mésoscopique statique par période horaire (la remontée d'une file sur le carrefour amont est approchée depuis la v69, voir SRC-F1 ; le détail des feux n'est pas simulé).
+   [SRC-F1] (HYPOTHÈSE / MODÈLE) Files d'attente aux feux et temps perdu (v69)
+       Source  : Île-de-France Mobilités, horaires théoriques des bus (GTFS du 25/12/2026), 22 lignes et sens ; formule de retard aux feux du Highway Capacity Manual 2000 (TRB)
+       Valeurs : Feux : cycle de 80 s, vert réparti selon le trafic, 6 s au moins ; 6,5 m par voiture en file ; période de 1 h ; journée = 2.1 contre 2.4 en pointe ; 4341 tronçons réglés
+       Rôle    : Donne la durée réelle des trajets, bouchons compris. Le retard relevé sur les bus s'ajoute aux durées en proportion du trafic ; il ne change pas le choix de la route.
+       Limite  : Horaires prévus et non mesurés, arrondis à la minute ; 5 s de montée en plus par arrêt retirées (hypothèse). Une rue sans bus reçoit le retard moyen des rues mesurées.
+   [SRC-13] (HYPOTHÈSE / MODÈLE) Équilibre MSA triangulaire, Dijkstra & Verrou de Wardrop
+       Source  : Dijkstra (Numerische Mathematik, 1959) ; Powell & Sheffi (Method of Successive Averages, Transportation Science, 1982) ; Wardrop (1er principe d'équilibre à demande élastique, 1952) ; Braess (1968)
+       Valeurs : 50 itérations MSA en pointe / 50 hors pointe avec pas triangulaire w_k = 2/(k+2) ; pénalité hiérarchique GPS transit = 0.22 ; mode d'amortissement élastique de Wardrop = 'symetrique'
+       Rôle    : Fait converger les choix d'itinéraires et amortit symétriquement le report modal de dissuasion pour interdire qu'une sur-évaporation rende artificiellement la route plus rapide qu'en S0.
+       Limite  : Comparable en un clic sur la carte HTML via le menu déroulant 'Équilibre élastique (Wardrop)' (Symétrique / Transit seul / Sans verrou).
+   [SRC-14] (HYPOTHÈSE / MODÈLE) Activité kilométrique (km cumulés/h) & véhicules simultanés
+       Source  : Théorème fondamental des files d'attente — Loi de Little : L = lambda * W (J.D.C. Little, Operations Research, vol. 9, 1961)
+       Valeurs : km_cumules_voirie_urbaine_h = somme(debit_troncon_h * longueur_km) hors A86 ; vehicules_simultanes_urbain_est = somme(debit_troncon_h * temps_parcours_h) = km_cumules_h / vitesse_moyenne_kmh (seuil urbain >= 200 m)
+       Rôle    : Traduit les flux abstraits en indicateurs physiques tangibles : distance totale parcourue en 1 h dans les rues d'Aubervilliers et nombre moyen de voitures présentes au même instant.
+       Limite  : Vérifié mathématiquement à chaque exécution par l'invariant C05_LOI_DE_LITTLE dans audit_qualite_donnees.txt.
+   [SRC-15] (HYPOTHÈSE / MODÈLE) Report modal (vélo DSC/filtres, bus RD 20, Métro 15) & évaporation de Cairns
+       Source  : Littérature européenne plans de circulation & Superilles : Cairns, Atkins & Goodwin (Disappearing traffic, Transport Policy, 2002) ; Agència d'Ecologia Urbana de Barcelona ; études Cerema ; v46 : voir SRC-19 pour le calage détaillé (captations pilotées par Delta-t, vélo segmenté par distance)
+       Valeurs : Bascule EDP par logit incrémental par sous-flottes (v48, SRC-20) : theta = 0.8 (réf. 0.8), vitesse auto réf. 16 km/h, sous-flottes vélo 13.5 km/h (55 %) + trottinette 18.0 km/h (45 %, PHI_CAR=0.71), asymptotes ASC {"transit_pur": 0.0, "echange_sortant": 0.16, "echange_entrant": 0.16, "interne": 0.3}, confort RD 20 spatialisé par r_aff ; élasticité temps (dissuasion TC) = 0.55 (dès +1 %, plafond = 32 %) ; captation corridor RD 20 = cap_max {"transit_pur": 0.09, "echange_sortant": 0.18, "echange_entrant": 0.22, "interne": 0.26} x capture_factor(Delta-t bus calculé) ; captation M15 = cap_max {"transit_pur": 0.38, "echange_sortant": 0.36, "echange_entrant": 0.36, "interne": 0.14} x capture_factor(0.30 x affinité) ; évaporation de Cairns = 17.5 % du trafic affecté (dès +15 % d'allongement) ; appliqués uniquement à la fraction reportable (1 - 0.18 hors VUL/PL)
+       Rôle    : Estime les trajets basculant de la voiture particulière vers le vélo sécurisé, les bus en site propre RD 20 ou la future rocade Métro 15, et le trafic qui disparaît (motifs réprimés, horaires décalés) après une perte de capacité.
+       Limite  : Les plafonds de captation sont des asymptotes modulées par le gain de temps (SRC-19) ; le contrôle C14 compare la captation M15 moyenne pondérée à l'ordre de grandeur officiel GPE (DRIEAT GPX 2030) et le contrôle C13 borne l'évaporation à la fourchette Cairns 10-25 % du trafic affecté.
+   [SRC-16] (HYPOTHÈSE / MODÈLE) Seuils normatifs du Bilan strict & parité Python <-> JS
+       Source  : Cahier des charges analytique interne de l'étude (non-dilution de la desserte riveraine et reproductibilité multi-graines Monte-Carlo)
+       Valeurs : Transit dissuadé >= +2.0 % intra-ville (ou <= -2.0 % véh. ville ou +3.0 pts contournement) ; transit rues de quartier <= -15.0 % ; trajets internes habitants <= +1.5 % ET synthèse locale <= +1.0 % ; évalué sur 5 graine(s) OD
+       Rôle    : Délivre un verdict transparent OK / NON / INSIG. (v44 rév. 1 : test unilatéral de l'IC µ ± 1,65·SE contre le seuil de chaque critère, pas contre zéro — un scénario qui préserve les habitants à effet ~0 % est un OK, pas un INSIG.) sans noyer une dégradation des trajets internes habitants dans une moyenne globale.
+       Limite  : Double exécution Python (SciPy) et JavaScript (navigateur) avec affichage automatique de l'écart relatif maximal (%) en direct sur la carte.
+   [SRC-17] (HYPOTHÈSE / MODÈLE) RD 20 : paramètres d'exploitation du corridor (option activable)
+       Source  : Hypothèses d'ingénierie de la présente étude (les études de trafic officielles CD93/Ville, mises en ligne sur la page du projet selon le bilan CD93 p. 29, ne sont pas intégrées au présent dossier et n'y exposent pas ces paramètres microscopiques) ; ancrage qualitatif : CR réunion publique 25/03/2025 (p. 3, 5, 7-8) & bilan CD93 (p. 7, 10-11)
+       Valeurs : apaisement de l'axe = 35 km/h ; capacité de la voie conservée x1.03 ; délai feux x0.78 (sens conservé, suppression des tourne-à-gauche adverses) et x0.78 (décongestion carrefour Victor Hugo) ; voie BUS à contre-sens : 48 UVP/h en pointe (~24 bus/h) / 28 hors pointe (~14 bus/h) sur une amplitude d'exploitation ~19 h (service urbain standard ~5h30-0h30, hors Noctilien), vitesses inter-arrêts 30.0 km/h (couloir) vs 25.5 km/h (mixte S0), priorité feux -42 % d'attente, arrêts commerciaux 70 s sur ~1,5 km
+       Rôle    : Déterminent le bilan de l'option RD 20 (temps auto sens conservé, temps bus 4C->Mairie, capacité résiduelle) — hypothèses non recalées sur les études officielles, qui ne sont pas intégrées au dossier.
+       Limite  : À recaler sur les études de faisabilité CD93 mises en ligne (bilan p. 29 ; CR p. 9 et p. 12 en avaient annoncé la publication). Le comptage directionnel 2022 (SRC-18) ancre les volumes directionnels, pas ces paramètres d'exploitation ; le sens conservé porte déjà aujourd'hui ses ~7 050 véh/j, l'enjeu porte sur la réaffectation des ~4 850 véh/j du sens supprimé — à confronter au facteur x1.03 retenu ici.
+   [SRC-18] (OFFICIEL OBSERVÉ) RD 20 : comptage directionnel d'octobre 2022
+       Source  : Département de la Seine-Saint-Denis — CR de la réunion publique de lancement du 25/03/2025, p. 7 (comptage directionnel d'octobre 2022 sur une semaine, à hauteur de la station-service, trafic moyen par jour ouvré)
+       Valeurs : vers la Mairie (sens supprimé) = 4 850 véh/j ; vers les Quatre-Chemins (sens conservé) = 7 050 véh/j ; total = 11 900 véh/j  dont 59 % sur le sens conservé
+       Rôle    : Ancre directionnelle de l'option RD 20 (v44 rév. 1) : le sens conservé Mairie -> 4-Chemins porte DÉJÀ aujourd'hui ses 7 050 véh/j — le ratio 59/41 fonde le choix du sens conservé (conserver le flux majoritaire, couper le minoritaire), il ne signifie pas que la voie conservée doive absorber 59 % du trafic total. L'enjeu de fiabilité porte sur la destination des 4 850 véh/j du sens supprimé (report vers les rues adjacentes, évaporation, report modal), précisément ce que le simulateur teste.
+       Limite  : Comptage de 2022 (3 ans avant la concertation) ; le bilan CD93 (p. 7) décrit un trafic « stable dans le temps » compris entre 10 000 et 15 000 véh/j (SRC-06). Ne fournit ni débit de pointe horaire ni mouvements aux carrefours (ex. 219/382 tourne-à-droite vers la Porte de la Villette, comptage du 13/03/2025 matin, CR p. 7).
+   [SRC-19] (HYPOTHÈSE / MODÈLE) Report modal v46 : élasticités, captations pilotées par Delta-t, évaporation de Cairns, vélo par distance
+       Source  : Études publiques d'ancrage : Cairns, Atkins & Goodwin (2002, Disappearing traffic : 20-25 % du trafic affecté disparaît après réduction de capacité, synthèse 70 études) ; synthèse Cerema/Gart voies réservées & BHNS (gain de temps bus 20-30 % -> captation voiture 20-50 % sur le corridor) ; DRIEAT/CGDD « Études de trafic du Grand Paris Express - GPX 2030 » (report modal ~200 000 voyages/j = ~10 % de la fréquentation GPE, +3,4 pts de part TC, trafic routier régional inchangé) ; Héran 2017 (portée moyenne vélo ~2,2 km vs 6,9 km en voiture) ; INSEE RP2023 ACT G2 (21,6 % auto / 60,7 % TC domicile-travail des résidents). Les constantes de mise en oeuvre restent des hypothèses d'ingénierie de la présente étude (ces publications ne donnent pas les paramètres microscopiques par paire).
+       Valeurs : k de captation = 4.0 (cap_eff = cap_max x (1 - exp(-k x Delta-t relatif))) ; gain M15 gare-à-gare = 30 % de temps généralisé (temps officiels SGP : Fort<->Stade de France ~9 min vs ~25-30 min auto pointe) ; Delta-t bus RD 20 calculé à l'exécution (couloir vs mixte S0 pointe) ; évaporation = 17.5 % du trafic affecté, déclencheur +15 % d'allongement, bornes littérature 10-25 % ; borne d'alerte C14 : captation M15 moyenne 12 %. CLI : --k-captation, --l15-gt-gain, --evaporation-cairns. (v47 : la bascule vélo/EDP quitte ce bloc pour le logit de coûts généralisés documenté en SRC-20.)
+       Rôle    : Rend le report modal réactif à l'offre réellement calculée : la captation M15/RD 20 croît avec le gain de temps offert (les plafonds géométriques ne sont plus des valeurs de base mais des asymptotes) ; l'évaporation de Cairns retire de la demande (au lieu d'un faux report modal) le trafic qui disparaît après une perte de capacité.
+       Limite  : Contrôles C13 (évaporation <= 25 % + 2 pts du trafic affecté) et C14 (captation M15 moyenne <= 12 % vs ancre GPE) à chaque exécution. Le Delta-t corridor est évalué en pointe (moment critique) et appliqué aux deux régimes ; le gain M15 est une constante de corridor, non un calcul porte-à-porte. (v47 : la branche EDP est passée au logit binaire de coûts généralisés — voir SRC-20.)
+   [SRC-20] (HYPOTHÈSE / MODÈLE) v48 : logit EDP incrémental par sous-flottes (vélo + trottinette électrique) & confort RD 20 spatialisé
+       Source  : Données publiques : enquête nationale trottinettes électriques 2023 (6t / ADEME / France Mobilités — usage PERSONNEL : 32 % du dernier trajet sinon fait en voiture, 20 % TC, 15 % marche, 14 % vélo ; distance moyenne d'usage personnel ~4,6-7 km) ; baromètre de la micromobilité FPMM/Smart Mobility Lab/Mobilians (ventes 2023 : 678 000 EDPM ; 2024 : 615 000 EDPM vs 565 000 VAE ; > 3,6 M EDPM vendus 2020-2024) ; réglementation EDPM (bridage 25 km/h, ecologie.gouv.fr / DGCCRF) ; Héran 2017 (portée moyenne vélo ~2,2 km) ; économétrie des choix discrets (logit incrémental / pivot-point sur sous-populations, Ben-Akiva & Lerman 1985). L'échelle structurelle lambda est ancrée par dichotomie au point nominal (theta_ref=0,80 ; w_trott_ref=0,45) sur les tirages v46 (C15). v58 : fourchette 6 / 10 / 14 % en S2 interne ; repère prudent = étude Lambeth LTN (-6,4 % de km voiture, forte incertitude) ; 10 % et 14 % restent des hypothèses au-dessus de cette mesure, appuyées sur le contexte local.
+       Valeurs : Mélange incrémental vs S0 (K0=1.25) : Delta_u = (1-W_trott) x max(0, P_velo(K_eff)-P_velo(K0)) x f_velo(3->6 km) + W_trott x 0.71 x max(0, P_trott(K_eff)-P_trott(K0)) x f_trott(4->8 km) ; theta actif = 0.8 (réf. calage 0.8) ; W_trott actif = 0.45 (réf. calage 0.45) ; t_car_ref = d/16 km/h x 60 + 3 min ; vitesses propres vélo 13.5 km/h & trottinette 18.0 km/h (+ 2.5 min accès) ; K_eff(sc, r_aff) = K_confort[sc] (1.25, 1.16, 1.08, 1.02) x (1 - (1 - 0.93) x r_aff) si piste RD 20 active (lambda[0]=lambda[1], S0 pur -> Delta_u=0 naturel) ; asymptotes ASC = {"transit_pur": 0.0, "echange_sortant": 0.16, "echange_entrant": 0.16, "interne": 0.3}. CLI : --theta-edp, --part-trottinette.
+       Rôle    : Détermine par paire OD la bascule additionnelle voiture -> vélo/trottinette induite par l'apaisement (S1..S3) et la piste cyclable RD 20 (spatialisée sur son seul bassin r_aff, active dès S0+RD20 sans fuite sur le reste de la ville), tout en laissant s'exprimer l'effet physique réel d'une variation de flotte (--part-trottinette) ou de sensibilité au temps (--theta-edp).
+       Limite  : Le 32 % de l'enquête 6t concerne des PROPRIÉTAIRES d'EDPM et non la flotte générale — d'où l'escompte PHI_CAR = 0.32/0.45 = 0.71. Combinaison multiplicative stricte (1 - s*push_TC)*(1 - s*edp_pull) garantissant des bornes physiques dans [0, 1]. Contrôle C15 : continuité <= 5 % au point de calage nominal, S0 pur à 0 %, transit régional à 0 %, bornes theta/W_trott/portée <= 8 km.
+   [SRC-21] (HYPOTHÈSE / MODÈLE) v51 : socle local tous-motifs (hors travail), calage multi-sections avec hold-out & sensibilité
+       Source  : INSEE 93001 (DEN T4 : 4 377 établ. commerce/gros/transports = 50,4 %, 844 BTP = 9,7 % ; FOR T1 : 16 678 élèves ; BPE : 55 établ. scolaires) ; ordres de grandeur EGT Île-de-France Mobilités / OMNIL (part des motifs secondaires en pointe Petite Couronne) ; API publiques OpenData CD93 (data.seinesaintdenis.fr) & Ville de Paris (opendata.paris.fr, comptages-routiers-permanents) + comptage CD93 RD 20 oct. 2022 (SRC-18).
+       Valeurs : Socle navettes = 25.2 u. x multiplicateur tous-motifs = 1.58 -> 39.86 u. locales fixes (~6888 véh/h en pointe, clé {"echange_sortant": 0.421795, "echange_entrant": 0.421795, "interne": 0.15641}) ; sections observées rattachées : 36 en calage / 13 mises de côté en validation hold-out ; faisceau de sensibilité : 9 configurations testées.
+       Rôle    : Évite d'imputer les livraisons, déposes scolaires et achats locaux au transit lors du calage par différence ; sépare strictement les sections servant au calage de celles servant à la validation empirique (V03) ; mesure la stabilité des verdicts quand transit, local et pointe varient (V05).
+       Limite  : Tant que moins de 2 sections indépendantes hors calage sont disponibles (hors-ligne sans CSV complémentaire), le contrôle empirique V03 reste en WARN afin de ne jamais valider circulairement le modèle sur sa propre ancre de calage.
+   [SRC-22] (HYPOTHÈSE / MODÈLE) v52 : spatialisation du socle local vers les axes structurants
+       Source  : Hypothèse d'ingénierie de la présente étude : les axes structurants (motorway/trunk/primary/secondary) portent mécaniquement plus de trafic local que la moyenne communale (livraisons, clientèle des commerces, dessertes d'équipements) ; ordre de grandeur ancré qualitativement sur la hiérarchie de voirie OSM et le comptage RD 20 (SRC-18), sans matrice OD locale publiée.
+       Valeurs : bonus de re-échantillonnage = 1 + 1.00 x part de voirie structurante de l'itinéraire S0 (pool de candidats x4, tirage sans remplacement A-Efraimidis-Spirakis) ; nombre de paires par catégorie et total local (39.86 u.) strictement inchangés.
+       Rôle    : Répartit spatialement le socle local tous-motifs (SRC-21) : sans elle, les axes structurants sont sous-chargés en trafic local (A/B : la baseline de km cumulés/h sur voirie de quartier est multipliée par ~x3 à bonus 0). En revanche, le flux de coupe de l'axe RD 20 est mesuré INSENSIBLE au bonus (~2 000-2 135 véh/j à bonus 0 comme à 2.0, vs 11 900 observés) : l'écart structurel de l'axe n'est donc PAS un artefact du socle local, et le diagnostic (SRC-18/22, diagnostic_axe_republique.csv) reste la référence.
+       Limite  : Paramètre fixé a priori (non ajusté sur le comptage RD 20 pour éviter la circularité dénoncée en V02) ; la part structurante est mesurée sur les itinéraires S0 réels des paires tirées ; sensibilité testable via --spatialisation-locale (0 = tirage uniforme v49-v51). A/B sur 5 graines (S0 pointe, itérations MSA réduites) : plateau saturé dès bonus 0.5 (0.5 / 1.0 / 2.0 indistinguables), défaut retenu = 1.0 (poids minimal efficace) ; effet sur la variance multi-graines non distinguable à n=5 (écart-types 71-148 km/h tous bonus confondus).
+   [SRC-23] (HYPOTHÈSE / MODÈLE) v54 : irrigation capillaire « Toutes rues » à somme locale constante & coupure inter-carrefours
+       Source  : Méthodologie d'affectation fine de quartier (couverture par chaînes entre carrefours de degré >= 3 sous contrainte de conservation stricte de la marge communale INSEE RP2023 + tous-motifs SRC-21).
+       Valeurs : Part capillaire interne = 42 % du flux interne (soit 2.62 u. réparties sur 408 liaisons multi-îlots couvrant 100 % des rues circulables de G0 ; socle local total inchangé = 39.86 u.).
+       Rôle    : Évite les rues résidentielles à 0,0 véh/h dues à la sous-couverture d'un tirage Monte-Carlo de 100 paires, afin que tout test d'aménagement ponctuel ou sur une rue entière produise une variation physique observable en véh/h sans gonfler le trafic communal.
+       Limite  : Testable et désactivable via --part-irrigation-capillaire 0 ; conservation comptable vérifiée par I06 et V01, parité exacte Python <-> JavaScript maintenue via le 7e champ de poids unitaire de SIM_NET.od.
+   [SRC-24] (OFFICIEL OBSERVÉ) v55 : matrice domicile-travail commune-à-commune INSEE MOBPRO RP2023 (93001)
+       Source  : INSEE — Base des flux de mobilité domicile-lieu de travail RP2023 (géographie au 01/01/2026, archive base-flux-mobilite-domicile-lieu-travail-2023_csv.zip filtrée sur CODGEO='93001' ou DCLT='93001' -> insee_mobpro_93001.csv).
+       Valeurs : Statut = insee_mobpro_rp2023 ; part de courte portée (<= 4,2 km : Paris 18e/19e, Pantin, Saint-Denis, La Courneuve) : sortants = 22.0 %, entrants = 35.0 % ; rose azimutale à 8 secteurs (E, NE, N, NO, O, SO, S, SE) normalisée par capacité de porte.
+       Rôle    : Oriente les portes extérieures des flux echange_sortant et echange_entrant vers les vraies directions géographiques observées sans modifier le volume local fixe (27,6 u.). En mode hors-ligne sans cache local, repli transparent sur les poids capacitaires.
+       Limite  : Couvre les navettes professionnelles tous modes confondus (pondérées à 80 % + 20 % isotrope pour les motifs secondaires) ; désactivable via --sans-mobpro.
+   [SRC-25] (OFFICIEL OBSERVÉ) v55 : quartiers IRIS (Habitat / Activité) & population carroyée INSEE 200 m (93001)
+       Source  : IGN / INSEE Contours IRIS (georef-france-iris-millesime, com_code='93001') & Données carroyées INSEE à 200 m (demographyref-france-donnees-carroyees-200m, com_code='93001') -> iris_aubervilliers_93001.csv & carreaux_200m_aubervilliers_93001.csv.
+       Valeurs : Statut = iris_carreaux_insee_93001 ; 28 IRIS et 124 carreaux de 200 m rattachés aux nœuds internes G0.
+       Rôle    : Module la génération résidentielle res_weights selon la densité de population locale (rayon 240 m) et la typologie IRIS [remplacé en v67 par SRC-29 : les totaux par quartier viennent du recensement et de Sirene ; la densité ne joue plus qu'à l'intérieur d'un quartier].
+       Limite  : Si aucun cache ni accès réseau n'est disponible, conserve la pondération morphologique OSM v54 sans inventer de population ; désactivable via --sans-iris.
+   [SRC-29] (OFFICIEL OBSERVÉ) v67 : voitures des ménages et emplois par quartier INSEE (28 IRIS)
+       Source  : INSEE, recensement 2023, base logement IRIS (ménages à une voiture, à deux ou plus) ; base Sirene de décembre 2026 (tranches d'effectif) ; IGN, contours IRIS GE.
+       Valeurs : 17 253 voitures et 36 861 emplois répartis dans 28 quartiers (quartiers_67.json).
+       Rôle    : Part de chaque quartier dans les trajets liés à Aubervilliers : 46 % des bouts aubervillois à un domicile (voitures), 54 % à un lieu d'activité (emplois + 0,5 x population). Total de trajets inchangé.
+       Limite  : Emplois : milieu de la tranche d'effectif, et 25 % des agents de la mairie comptés à l'hôtel de ville (hypothèses). 460 carrefours seulement : les voitures d'un quartier partent de quelques points.
+   [SRC-26] (SCRAPÉ OSM / OVERPASS) v55 : interdictions et obligations de tourner OpenStreetMap (type=restriction)
+       Source  : API Overpass OpenStreetMap — relations type=restriction (no_left_turn, no_right_turn, no_straight_on, no_u_turn, only_*) hors exemptions motorcar/vehicle -> cache_restrictions_osm.json & restrictions_virages_osm.csv.
+       Valeurs : 17 relation(s) OSM lue(s) -> 12 couple(s) (arête entrante -> arête sortante) interdit(s) sur 12 carrefour(s).
+       Rôle    : Graphe d'états de virage sélectif (Selective Turn-State CSR) actif à l'identique en Python (scipy.sparse.csgraph & repli heapq) et dans le moteur JavaScript de carte_comparative.html : interdit les tourne-à-gauche/droite illégaux sans dédoubler les arêtes BPR.
+       Limite  : Garde-fou anti-piège intégré : si un filtre modal coupe toutes les autres sorties d'un carrefour, l'interdiction incompatible est levée localement pour garantir 100 % de routabilité OD (I03). Désactivable via --sans-restrictions-virages.
+   [SRC-27] (HYPOTHÈSE / MODÈLE) v62 : trajets en voiture entre communes, tous motifs
+       Source  : INSEE, navettes domicile-travail RP2023 (voiture) ; OMNIL / Île-de-France Mobilités, résultats détaillés de l'EGT H2020 (enquête 2018-2020), page 17 : 13,9 millions de déplacements en voiture par jour, par couronne ; EGT 2010 pour les distances et 1,28 personne par voiture.
+       Valeurs : 10,7 millions de trajets de conducteurs par jour en Île-de-France, + 18 % livraisons et VTC. Autour d'Aubervilliers : 628 000 véh/j de transit candidat, 83 000 entrants et sortants, 15 400 internes.
+       Rôle    : Point de départ du transit, des entrants et des sortants. L'ajustement sur comptages reste entre 0,5 et 2 par trajet, pour ne pas déformer la part des communes.
+       Limite  : Les motifs autres que le travail sont répartis par un modèle (population, taux de voiture, emplois, distance), non observés commune par commune. Les 18 % de livraisons et VTC sont une hypothèse. Sans aucun ajustement, la demande donne déjà environ les trois quarts des comptages réels.
+   [SRC-28] (HYPOTHÈSE / MODÈLE) v62 : bouchon de l'A1, de l'A86 et du périphérique
+       Source  : Réseau OpenStreetMap élargi jusqu'à Roissy ; charge des voies rapides : 92 % de la capacité en pointe, 72 % hors pointe, calée sur la vitesse moyenne du périphérique (35 km/h).
+       Valeurs : Charge fixe par tronçon = charge totale - trafic simulé à l'état actuel.
+       Rôle    : Une voiture qui quitte la ville pour une voie rapide s'ajoute à son trafic, allonge son temps et peut en repousser d'autres vers la ville.
+       Limite  : Les autres automobilistes de l'A1 ne changent pas d'itinéraire. Aucune mesure du trafic GPS réel.
+================================================================================
