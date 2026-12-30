@@ -2,7 +2,7 @@
 
 Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circulation : sens uniques, filtres, fermetures, travaux. Les chiffres sont des ordres de grandeur issus d'un modèle.
 
-`index.html` ouvre la dernière version, la **v92**. Ce qu'elle change et ses limites : [notes de la v92](versions/v92/LISEZMOI.md).
+`index.html` ouvre la dernière version, la **v93**. Ce qu'elle change et ses limites : [notes de la v93](versions/v93/LISEZMOI.md).
 
 ## Où trouver quoi
 
@@ -15,9 +15,10 @@ Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circul
 
 ## Sources et méthodes
 
-- **Toutes les sources** : [registre des sources](versions/v92/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
-- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v92](versions/v92).
-- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v92/calcul/audit_qualite_donnees.txt).
+- **Toutes les sources** : [registre des sources](versions/v93/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
+- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v93](versions/v93).
+- **Fiabilité** : [audit de la v92](versions/v93/audit_v92.md), [rapport de validation et de robustesse](versions/v93/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v93/hypotheses_et_limites.md), [données manquantes](versions/v93/donnees_manquantes.md).
+- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v93/calcul/audit_qualite_donnees.txt).
 
 Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs d'OpenStreetMap, licence ODbL), d'Île-de-France Mobilités, de la Base Adresse Nationale, de la base des accidents BAAC, du Département de la Seine-Saint-Denis, de la DRIEAT et de la Ville de Paris. Chaque donnée garde la licence de sa source.
 
@@ -25,6 +26,7 @@ Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs 
 
 | Version | Page | Notes |
 |---|---|---|
+| v93 | [simulateur_v93.html](versions/v93/simulateur_v93.html) | [notes](versions/v93/LISEZMOI.md) |
 | v92 | [simulateur_v92.html](versions/v92/simulateur_v92.html) | [notes](versions/v92/LISEZMOI.md) |
 | v91 | [simulateur_v91.html](versions/v91/simulateur_v91.html) | [notes](versions/v91/LISEZMOI.md) |
 | v90 | [simulateur_v90.html](versions/v90/simulateur_v90.html) | [notes](versions/v90/LISEZMOI.md) |
@@ -100,11 +102,11 @@ Les pages s'ouvrent dans un navigateur, après téléchargement. La v88, un essa
 
 Un fichier de plus de 50 Ko identique d'une version à l'autre n'est gardé qu'une fois. `fichiers_identiques.csv` dit où il est. Pour obtenir un dossier complet :
 
-    python3 outils/reconstituer.py versions/v92 dossier_complet
+    python3 outils/reconstituer.py versions/v93 dossier_complet
 
 ## Ajouter une version
 
-    python3 outils/publier.py version "dossier de la version" v93 --cles fichier_de_cles.txt
+    python3 outils/publier.py version "dossier de la version" v94 --cles fichier_de_cles.txt
 
 Le programme refuse d'écraser une version existante et s'arrête s'il trouve une clé. Il met à jour `index.html`. Il reste à ajouter la ligne dans ce fichier. Le fichier de clés reste hors du dépôt.
 
