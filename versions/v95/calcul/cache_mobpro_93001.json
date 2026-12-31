@@ -1,0 +1,39 @@
+{
+  "_ts": 1798129941.950923,
+  "ok": true,
+  "status": "insee_mobpro_rp2023",
+  "sectors": [
+    "E",
+    "NE",
+    "N",
+    "NO",
+    "O",
+    "SO",
+    "S",
+    "SE"
+  ],
+  "sortant_rose": [
+    0.04392,
+    0.06798,
+    0.01293,
+    0.06072,
+    0.11204,
+    0.37037,
+    0.25367,
+    0.07837
+  ],
+  "entrant_rose": [
+    0.09527,
+    0.13898,
+    0.02831,
+    0.09259,
+    0.1162,
+    0.14653,
+    0.22153,
+    0.16059
+  ],
+  "sortant_near_share": 0.2199,
+  "entrant_near_share": 0.3496,
+  "n_flux_sortant_geoloc": 21754,
+  "n_flux_entrant_geoloc": 15948
+}
