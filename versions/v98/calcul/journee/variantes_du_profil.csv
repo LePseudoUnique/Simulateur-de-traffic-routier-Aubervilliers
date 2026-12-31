@@ -1,0 +1,8 @@
+variante;lien_avec_les_bus;ecart_moyen_s_par_km
+Paris moins de 1 km;0,69;29
+Paris tous les points (2,6 km au plus);0,83;23
+Paris moins de 700 m, matin = soir;0,82;26
+Paris moins de 1 km, matin = soir;0,82;25
+Paris moins de 1,5 km, matin = soir;0,89;20
+Paris tous les points (2,6 km au plus), matin = soir (retenu);0,96;14
+Deux niveaux seulement, pointe et journée;0,48;28
