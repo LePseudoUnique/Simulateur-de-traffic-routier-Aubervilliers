@@ -2,7 +2,7 @@
 
 Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circulation : sens uniques, filtres, fermetures, travaux. Les chiffres sont des ordres de grandeur issus d'un modèle.
 
-`index.html` ouvre la dernière version, la **v95**. Ce qu'elle change et ses limites : [notes de la v95](versions/v95/LISEZMOI.md).
+`index.html` ouvre la dernière version, la **v97**. Ce qu'elle change et ses limites : [notes de la v97](versions/v97/LISEZMOI.md).
 
 ## Où trouver quoi
 
@@ -15,19 +15,22 @@ Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circul
 
 ## Sources et méthodes
 
-- **Toutes les sources** : [registre des sources](versions/v95/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
-- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v95](versions/v95).
-- **Fiabilité** : [audit de la v92](versions/v95/audit_v92.md), [rapport de validation et de robustesse](versions/v95/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v95/hypotheses_et_limites.md), [données manquantes](versions/v95/donnees_manquantes.md).
-- **Influence de chaque source** : [méthode et résultats](versions/v95/methode_influence_sources.md), [tous les chiffres](versions/v95/influence_sources.csv).
-- **Place à végétaliser** : [méthode, sources et limites](versions/v95/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v95/calcul/largeurs_rues.csv), [règles de plantation](versions/v95/calcul/regles_plantation.json).
-- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v95/calcul/audit_qualite_donnees.txt).
+- **Toutes les sources** : [registre des sources](versions/v97/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
+- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v97](versions/v97).
+- **Fiabilité** : [audit de la v92](versions/v97/audit_v92.md), [rapport de validation et de robustesse](versions/v97/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v97/hypotheses_et_limites.md), [données manquantes](versions/v97/donnees_manquantes.md).
+- **Influence de chaque source** : [méthode et résultats](versions/v97/methode_influence_sources.md), [tous les chiffres](versions/v97/influence_sources.csv).
+- **Place à végétaliser** : [méthode, sources et limites](versions/v97/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v97/calcul/largeurs_rues.csv), [règles de plantation](versions/v97/calcul/regles_plantation.json).
+- **Bus animés en direct** : [méthode, contrôles et limites](versions/v97/methode_bus_animes.md), [installer le relais](versions/v97/relais/INSTALLATION.md).
+- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v97/calcul/audit_qualite_donnees.txt).
 
-Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs d'OpenStreetMap, licence ODbL), d'Île-de-France Mobilités, de la Base Adresse Nationale, de la base des accidents BAAC, du Département de la Seine-Saint-Denis, de la DRIEAT et de la Ville de Paris. Chaque donnée garde la licence de sa source.
+Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs d'OpenStreetMap, licence ODbL), d'Île-de-France Mobilités, de la Base Adresse Nationale, de la base des accidents BAAC, du Département de la Seine-Saint-Denis, de la DRIEAT et de la Ville de Paris. Chaque donnée garde la licence de sa source. Les horaires et tracés de bus (`sources/bus/bus_animes.json`) contiennent des informations de « Réseaux urbains et interurbains d'Île-de-France Mobilités », sous Licence Mobilités.
 
 ## Versions
 
 | Version | Page | Notes |
 |---|---|---|
+| v97 | [simulateur_v97.html](versions/v97/simulateur_v97.html) | [notes](versions/v97/LISEZMOI.md) |
+| v96 | [simulateur_v96.html](versions/v96/simulateur_v96.html) | [notes](versions/v96/LISEZMOI.md) |
 | v95 | [simulateur_v95.html](versions/v95/simulateur_v95.html) | [notes](versions/v95/LISEZMOI.md) |
 | v94 | [simulateur_v94.html](versions/v94/simulateur_v94.html) | [notes](versions/v94/LISEZMOI.md) |
 | v93 | [simulateur_v93.html](versions/v93/simulateur_v93.html) | [notes](versions/v93/LISEZMOI.md) |
@@ -84,6 +87,7 @@ Les pages s'ouvrent dans un navigateur, après téléchargement. La v88, un essa
 | [diagnostic_s2_v57_1](recherches/diagnostic_s2_v57_1) | Diagnostic sur la v57.1 |
 | [maquette_filtres_remis_en_question](recherches/maquette_filtres_remis_en_question) | Maquette avant la v85 : filtres remis en question |
 | [maquette_liste_de_rues](recherches/maquette_liste_de_rues) | Maquette avant la v85 : liste de rues |
+| [maquette_detail_v96](recherches/maquette_detail_v96) | Captures de travail de la v96 : détails, résumé, volets à masquer |
 | [maquette_niveaux_de_changement](recherches/maquette_niveaux_de_changement) | Maquette avant la v85 : niveaux de changement |
 | [maquette_reponse_ville](recherches/maquette_reponse_ville) | Maquette avant la v85 : réponse pour toute la ville |
 | [notes](recherches/notes) | Liste des fonctions prévues et leur état |

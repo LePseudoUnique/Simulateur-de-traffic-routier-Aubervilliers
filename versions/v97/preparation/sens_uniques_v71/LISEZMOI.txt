@@ -1,0 +1,1 @@
+Contre-épreuve de la v71 : nouvelle recherche sans les rues trop circulées (mêmes programmes que ../sens_uniques_v70, règles mises à jour dans sources/optim.js). p_sans2.json = plan retenu, 17 rues. k22.json et ret.json = plans à 22 et 24 rues, écartés.

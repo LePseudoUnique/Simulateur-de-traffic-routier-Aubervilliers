@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Simulateur Aubervilliers, version /*VERSION*/</title>
+<meta name="claude:search" content="Maquette interactive d'un simulateur de circulation pour Aubervilliers. On compose une question dans une phrase (heure, aménagement, projets, rues modifiées), la carte montre l'effet et un bandeau donne trois résultats. Carte pleine page, bandeau bleu de panneau routier, filtres modaux, sens uniques, accidents, comptages.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*LEAFLETCSS*/
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><h1>Circuler à Aubervilliers<span class="by">Outil réalisé par Léo Hardi-Bost <button id="b_ver" aria-label="Voir le journal des versions"></button></span></h1><span class="tb"><button id="b_pres">Présentation</button><button id="b_part">Partager</button><button id="b_meth">Données et méthode</button></span></div>
+ <p id="ask"></p>
+ <div id="menu" hidden></div>
+</header>
+<main>
+ <div id="map" aria-label="Carte d'Aubervilliers"></div>
+ <div id="lens"><div id="lb" role="group" aria-label="Carte"></div><div id="moib"><button id="m_rue" title="Et dans ma rue ?">Ma rue</button><button id="m_traj" title="Tester mon trajet">Mon trajet</button><button id="m_jour" title="La journée en accéléré">La journée</button><button id="m_dir" hidden>Bus en direct</button></div></div>
+ <section id="moi" aria-label="Mon adresse et mon trajet" hidden></section>
+ <button id="plein" aria-pressed="false">Agrandir la carte</button>
+ <div id="anote" hidden></div>
+ <div id="rid" role="slider" tabindex="0" aria-label="Rideau avant / après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden><span id="rav"></span><i aria-hidden="true"></i><span id="rap"></span></div>
+ <section id="leg" aria-label="Sur la carte : couleur, ajouts et légende"><div id="lh"></div><div id="pop" hidden></div><div id="lc"></div><div id="la"></div></section>
+ <section id="card" aria-label="Rue choisie" hidden></section>
+ <div id="toast" role="status" hidden></div>
+</main>
+<section id="jour" aria-label="La journée en accéléré" hidden><button id="jlec" class="btn"></button><div id="jt"><b id="jh"></b><span id="jv"></span></div><div id="jg"><div id="jbars" aria-hidden="true"></div><input type="range" id="jcur" min="0" step="1" aria-label="Heure de la journée"></div><button id="jx" class="x" aria-label="Fermer la journée">×</button><p id="jb"></p><p class="pn"><span id="jleg"></span>Illustration, pas du temps réel. Un état moyen par heure, un jour de semaine, estimé par le modèle. <span id="jn"></span> <span id="jp"></span> <button id="jd" class="lk">Comment c'est calculé</button></p></section>
+<footer aria-live="polite"><div id="wait"></div><div id="moin"><button id="n_rue" aria-label="Et dans ma rue ?">Ma rue</button><button id="n_traj" aria-label="Tester mon trajet">Mon trajet</button><button id="n_jour" aria-label="La journée en accéléré">La journée</button><button id="n_dir" hidden aria-label="Bus en direct">En direct</button></div><button id="b_mas"></button><button id="b_cote"></button><p id="say">Le modèle calcule la situation…</p><div id="al" hidden></div><div id="res"></div></footer>
+<section id="pres" aria-label="Présentation" hidden><div id="ptx" aria-live="polite"></div><div id="pcm"><div id="pbar"></div><button id="pprev">Précédent</button><button id="ppl">Pause</button><button id="pnext" class="btn">Suivant</button><button id="pquit">Quitter</button></div><p class="pn">Estimations du modèle, moyenne de 5 tirages, à l'heure de pointe. Voitures animées : illustration, pas du temps réel.</p></section>
+<dialog id="dlg" aria-label="Données et méthode"><button id="tabm" aria-expanded="false" aria-controls="tabs"></button><nav id="tabs" aria-label="Pages du détail"></nav><button class="x" id="dlgx" aria-label="Fermer">×</button><div id="pane"></div></dialog>
+<dialog id="part" aria-label="Partager ou imprimer"></dialog>
+<section id="imp" hidden></section>
+<script type="application/json" id="data">/*DATA*/</script>
+<script type="text/plain" id="engine">/*ENGINE*/</script>
+<script type="text/plain" id="optim">/*OPTIM*/</script>
+<script>/*LEAFLET*/</script>
+<script>
+{
+/*PAGE*/
+}
+</script>
+</body>
+</html>
