@@ -1,0 +1,76 @@
+{
+ "note": "Ce que le projet avenue de la République demande au réseau. La page compare chaque scénario à cette liste et affiche une alerte quand un choix (ville de départ, plan, rue modifiée) ferme un de ces passages aux voitures, dans le sens prévu. « de » et « vers » : carrefours OpenStreetMap, dans le sens de circulation. Pour faire évoluer le projet : ajouter ou retirer un tronçon, ou un élément, puis construire.sh. Un élément sans tronçons n'est contrôlé que pour les rues fermées à la main sur l'avenue.",
+ "elements": [
+  {
+   "id": "voie",
+   "nom": "la voie pour les voitures, de la Mairie vers les Quatre-Chemins",
+   "porteur": "Département",
+   "source": "https://ssd.fr/17582 (bilan de concertation RD 20, Département de la Seine-Saint-Denis, 2025, p. 10 et 13)",
+   "troncons": "avenue"
+  },
+  {
+   "id": "bus",
+   "nom": "le couloir de bus et la piste cyclable",
+   "porteur": "Département",
+   "source": "https://ssd.fr/17582 (bilan de concertation RD 20, Département de la Seine-Saint-Denis, 2025, p. 10 et 13)",
+   "troncons": []
+  },
+  {
+   "id": "detour",
+   "nom": "le détour par la rue Ferragus",
+   "porteur": "étude Systra pour la Ville, pas une décision du Département",
+   "source": "Étude Systra, éléments de diagnostic technique (2022-2024), piétonnisation complète de l'avenue au centre-ville, report par la rue Ferragus",
+   "troncons": [
+    { "rue": "Avenue Victor Hugo", "de": 256241467, "vers": 6798286333 },
+    { "rue": "Rue Ferragus (est)", "de": 6798286333, "vers": 256241325 }
+   ]
+  },
+  {
+   "id": "remplacement",
+   "nom": "les itinéraires de remplacement vers la Mairie",
+   "porteur": "Département, plan schématique, hypothèse de travail",
+   "source": "https://ssd.fr/17582 (bilan de concertation RD 20, Département de la Seine-Saint-Denis, 2025, p. 11), tracé relevé sur le plan à environ 25 m près",
+   "troncons": [
+    { "rue": "Rue de Presles", "de": 256325354, "vers": 255094444 },
+    { "rue": "Rue de Presles", "de": 255094444, "vers": 256324987 },
+    { "rue": "Rue Henri Barbusse", "de": 256324987, "vers": 3778386804 },
+    { "rue": "Rue Henri Barbusse", "de": 3778386804, "vers": 256240478 },
+    { "rue": "Rue Henri Barbusse", "de": 256240478, "vers": 256325208 },
+    { "rue": "Rue Henri Barbusse", "de": 256325208, "vers": 634983050 },
+    { "rue": "Rue Henri Barbusse", "de": 634983050, "vers": 256325214 },
+    { "rue": "Rue Léopold Réchossière", "de": 256242382, "vers": 256242712 },
+    { "rue": "Rue Léopold Réchossière", "de": 256242712, "vers": 256242646 },
+    { "rue": "Rue Léopold Réchossière", "de": 256242646, "vers": 256241726 },
+    { "rue": "Rue Henri Barbusse", "de": 415990545, "vers": 256325782 },
+    { "rue": "Rue Henri Barbusse", "de": 256325782, "vers": 256325707 },
+    { "rue": "Rue Henri Barbusse", "de": 256325707, "vers": 4413870567 },
+    { "rue": "Rue Henri Barbusse", "de": 4413870567, "vers": 348221693 },
+    { "rue": "Rue des Cités", "de": 348221763, "vers": 5303751353 },
+    { "rue": "Rue des Cités", "de": 5303751353, "vers": 256325225 },
+    { "rue": "Rue des Cités", "de": 256325225, "vers": 255094630 },
+    { "rue": "Rue Sadi Carnot", "de": 255094630, "vers": 256325338 },
+    { "rue": "Rue Sadi Carnot", "de": 256325338, "vers": 256325334 },
+    { "rue": "Boulevard Félix Faure", "de": 4413870566, "vers": 255390578 },
+    { "rue": "Boulevard Félix Faure", "de": 255390578, "vers": 3926806004 },
+    { "rue": "Boulevard Félix Faure", "de": 3926806004, "vers": 4413870560 },
+    { "rue": "Boulevard Félix Faure", "de": 4413870560, "vers": 3926806002 },
+    { "rue": "Boulevard Félix Faure", "de": 3926806002, "vers": 544470397 },
+    { "rue": "Boulevard Félix Faure", "de": 544470397, "vers": 256325567 },
+    { "rue": "Boulevard Félix Faure", "de": 256325567, "vers": 255390576 },
+    { "rue": "Boulevard Félix Faure", "de": 255390576, "vers": 255390575 },
+    { "rue": "Boulevard Félix Faure", "de": 255390575, "vers": 544470056 },
+    { "rue": "Boulevard Félix Faure", "de": 544470056, "vers": 544469940 },
+    { "rue": "Boulevard Félix Faure", "de": 544469940, "vers": 347340295 },
+    { "rue": "Boulevard Félix Faure", "de": 347340295, "vers": 347340299 },
+    { "rue": "Avenue Victor Hugo", "de": 255390575, "vers": 346737038 },
+    { "rue": "Avenue Victor Hugo", "de": 346737038, "vers": 1235802165 },
+    { "rue": "Avenue Victor Hugo", "de": 1235802165, "vers": 347457908 },
+    { "rue": "Avenue Victor Hugo", "de": 347457908, "vers": 544472052 },
+    { "rue": "Avenue Victor Hugo", "de": 544472052, "vers": 6798286339 },
+    { "rue": "Avenue Victor Hugo", "de": 6798286339, "vers": 256242952 },
+    { "rue": "Avenue Victor Hugo", "de": 256242952, "vers": 6798286322 }
+   ],
+   "a_confirmer": "Liaison entre la rue Henri Barbusse et la rue des Cités : le trait du plan passe à environ 45 m de la rue Auvry et 110 m de la rue des Écoles. La rue Auvry est la plus probable, mais elle n'est pas contrôlée tant que le Département ne l'a pas confirmé. Pour l'ajouter : { \"rue\": \"Rue Auvry\", \"de\": 348221693, \"vers\": 348221763 }."
+  }
+ ]
+}
