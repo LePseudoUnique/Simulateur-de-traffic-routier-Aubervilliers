@@ -2,7 +2,7 @@
 
 Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circulation : sens uniques, filtres, fermetures, travaux. Les chiffres sont des ordres de grandeur issus d'un modèle.
 
-`index.html` ouvre la dernière version, la **v95**. Ce qu'elle change et ses limites : [notes de la v95](versions/v95/LISEZMOI.md).
+`index.html` ouvre la dernière version, la **v96**. Ce qu'elle change et ses limites : [notes de la v96](versions/v96/LISEZMOI.md).
 
 ## Où trouver quoi
 
@@ -15,12 +15,12 @@ Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circul
 
 ## Sources et méthodes
 
-- **Toutes les sources** : [registre des sources](versions/v95/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
-- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v95](versions/v95).
-- **Fiabilité** : [audit de la v92](versions/v95/audit_v92.md), [rapport de validation et de robustesse](versions/v95/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v95/hypotheses_et_limites.md), [données manquantes](versions/v95/donnees_manquantes.md).
-- **Influence de chaque source** : [méthode et résultats](versions/v95/methode_influence_sources.md), [tous les chiffres](versions/v95/influence_sources.csv).
-- **Place à végétaliser** : [méthode, sources et limites](versions/v95/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v95/calcul/largeurs_rues.csv), [règles de plantation](versions/v95/calcul/regles_plantation.json).
-- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v95/calcul/audit_qualite_donnees.txt).
+- **Toutes les sources** : [registre des sources](versions/v96/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
+- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v96](versions/v96).
+- **Fiabilité** : [audit de la v92](versions/v96/audit_v92.md), [rapport de validation et de robustesse](versions/v96/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v96/hypotheses_et_limites.md), [données manquantes](versions/v96/donnees_manquantes.md).
+- **Influence de chaque source** : [méthode et résultats](versions/v96/methode_influence_sources.md), [tous les chiffres](versions/v96/influence_sources.csv).
+- **Place à végétaliser** : [méthode, sources et limites](versions/v96/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v96/calcul/largeurs_rues.csv), [règles de plantation](versions/v96/calcul/regles_plantation.json).
+- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v96/calcul/audit_qualite_donnees.txt).
 
 Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs d'OpenStreetMap, licence ODbL), d'Île-de-France Mobilités, de la Base Adresse Nationale, de la base des accidents BAAC, du Département de la Seine-Saint-Denis, de la DRIEAT et de la Ville de Paris. Chaque donnée garde la licence de sa source.
 
@@ -28,6 +28,7 @@ Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs 
 
 | Version | Page | Notes |
 |---|---|---|
+| v96 | [simulateur_v96.html](versions/v96/simulateur_v96.html) | [notes](versions/v96/LISEZMOI.md) |
 | v95 | [simulateur_v95.html](versions/v95/simulateur_v95.html) | [notes](versions/v95/LISEZMOI.md) |
 | v94 | [simulateur_v94.html](versions/v94/simulateur_v94.html) | [notes](versions/v94/LISEZMOI.md) |
 | v93 | [simulateur_v93.html](versions/v93/simulateur_v93.html) | [notes](versions/v93/LISEZMOI.md) |
