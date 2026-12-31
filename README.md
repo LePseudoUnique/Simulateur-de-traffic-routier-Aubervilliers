@@ -2,7 +2,7 @@
 
 Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circulation : sens uniques, filtres, fermetures, travaux. Les chiffres sont des ordres de grandeur issus d'un modèle.
 
-`index.html` ouvre la dernière version, la **v97**. Ce qu'elle change et ses limites : [notes de la v97](versions/v97/LISEZMOI.md).
+`index.html` ouvre la dernière version, la **v98**. Ce qu'elle change et ses limites : [notes de la v98](versions/v98/LISEZMOI.md).
 
 ## Où trouver quoi
 
@@ -15,13 +15,13 @@ Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circul
 
 ## Sources et méthodes
 
-- **Toutes les sources** : [registre des sources](versions/v97/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
-- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v97](versions/v97).
-- **Fiabilité** : [audit de la v92](versions/v97/audit_v92.md), [rapport de validation et de robustesse](versions/v97/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v97/hypotheses_et_limites.md), [données manquantes](versions/v97/donnees_manquantes.md).
-- **Influence de chaque source** : [méthode et résultats](versions/v97/methode_influence_sources.md), [tous les chiffres](versions/v97/influence_sources.csv).
-- **Place à végétaliser** : [méthode, sources et limites](versions/v97/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v97/calcul/largeurs_rues.csv), [règles de plantation](versions/v97/calcul/regles_plantation.json).
-- **Bus animés en direct** : [méthode, contrôles et limites](versions/v97/methode_bus_animes.md), [installer le relais](versions/v97/relais/INSTALLATION.md).
-- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v97/calcul/audit_qualite_donnees.txt).
+- **Toutes les sources** : [registre des sources](versions/v98/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
+- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v98](versions/v98).
+- **Fiabilité** : [audit de la v92](versions/v98/audit_v92.md), [rapport de validation et de robustesse](versions/v98/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v98/hypotheses_et_limites.md), [données manquantes](versions/v98/donnees_manquantes.md).
+- **Influence de chaque source** : [méthode et résultats](versions/v98/methode_influence_sources.md), [tous les chiffres](versions/v98/influence_sources.csv).
+- **Place à végétaliser** : [méthode, sources et limites](versions/v98/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v98/calcul/largeurs_rues.csv), [règles de plantation](versions/v98/calcul/regles_plantation.json).
+- **Bus animés en direct** : [méthode, contrôles et limites](versions/v98/methode_bus_animes.md), [installer le relais](versions/v98/relais/INSTALLATION.md).
+- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v98/calcul/audit_qualite_donnees.txt).
 
 Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs d'OpenStreetMap, licence ODbL), d'Île-de-France Mobilités, de la Base Adresse Nationale, de la base des accidents BAAC, du Département de la Seine-Saint-Denis, de la DRIEAT et de la Ville de Paris. Chaque donnée garde la licence de sa source. Les horaires et tracés de bus (`sources/bus/bus_animes.json`) contiennent des informations de « Réseaux urbains et interurbains d'Île-de-France Mobilités », sous Licence Mobilités.
 
@@ -29,6 +29,7 @@ Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs 
 
 | Version | Page | Notes |
 |---|---|---|
+| v98 | [simulateur_v98.html](versions/v98/simulateur_v98.html) | [notes](versions/v98/LISEZMOI.md) |
 | v97 | [simulateur_v97.html](versions/v97/simulateur_v97.html) | [notes](versions/v97/LISEZMOI.md) |
 | v96 | [simulateur_v96.html](versions/v96/simulateur_v96.html) | [notes](versions/v96/LISEZMOI.md) |
 | v95 | [simulateur_v95.html](versions/v95/simulateur_v95.html) | [notes](versions/v95/LISEZMOI.md) |
