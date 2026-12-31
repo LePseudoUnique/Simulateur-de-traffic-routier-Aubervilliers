@@ -85,6 +85,7 @@ Les pages s'ouvrent dans un navigateur, après téléchargement. La v88, un essa
 | [diagnostic_s2_v57_1](recherches/diagnostic_s2_v57_1) | Diagnostic sur la v57.1 |
 | [maquette_filtres_remis_en_question](recherches/maquette_filtres_remis_en_question) | Maquette avant la v85 : filtres remis en question |
 | [maquette_liste_de_rues](recherches/maquette_liste_de_rues) | Maquette avant la v85 : liste de rues |
+| [maquette_detail_v96](recherches/maquette_detail_v96) | Captures de travail de la v96 : détails, résumé, volets à masquer |
 | [maquette_niveaux_de_changement](recherches/maquette_niveaux_de_changement) | Maquette avant la v85 : niveaux de changement |
 | [maquette_reponse_ville](recherches/maquette_reponse_ville) | Maquette avant la v85 : réponse pour toute la ville |
 | [notes](recherches/notes) | Liste des fonctions prévues et leur état |
