@@ -1,0 +1,21 @@
+{
+ "note": "CO2 absorbé par les arbres possibles (v101), page « CO2 et accidents ». Modifier une valeur ici, puis relancer sources/construire.sh. Chaque valeur a sa source, ou est notée comme hypothèse.",
+ "carbone_m2_an": {"central": 0.205, "erreur_type": 0.041},
+ "carbone_m2_an_note": "Carbone retenu chaque année, en kg par m² de houppier, pertes des arbres malades et morts déduites. Moyenne de 28 villes et 6 États américains : 0,205 (erreur type 0,041). Fourchette affichée : plus ou moins 2 erreurs types.",
+ "co2_par_carbone": 3.6667,
+ "co2_par_carbone_note": "Masse du CO2 divisée par celle du carbone : 44 / 12.",
+ "plantation_kg": {"bas": 120, "central": 140, "haut": 173},
+ "plantation_note": "CO2 émis pour produire, livrer et planter un arbre, arrosage des premières années compris : 120 à 173 kg selon l'essence et la ville, environ 138 à 148 à Stockholm. Arbres de parc : une fosse de rue, avec découpe de la chaussée et terre apportée, émet sans doute plus.",
+ "duree_ans": 50,
+ "part_houppier_moyenne": 0.5,
+ "part_houppier_note": "Hypothèse : sur 50 ans, un arbre a en moyenne la moitié de son feuillage adulte.",
+ "vitesse_repere": 30,
+ "reperes": [
+  {"texte": "Strasbourg, arbres de la ville hors forêts : environ 34 kg de CO2 par arbre et par an", "titre": "Université de Strasbourg et i-Tree, 2016, tableau 3 et page 7. Calcul : 1 084 t de carbone pour environ 118 000 arbres", "url": "https://www.itreetools.org/documents/385/iTree_Strasbourg_Report_updated.pdf"},
+  {"texte": "Finlande, arbre planté, moyenne sur 50 ans : 21 kg par an pour un feuillu", "titre": "Conseil nordique, 2024, annexe 4", "url": "https://pub.norden.org/us2024-428/annex-4-carbon-stock-and-sink-data-of-trees-in-urban-areas-in-the-context-of-building-climate-reporting"},
+  {"texte": "Helsinki, tilleuls de rue, 10 premières années : environ 10 kg par an", "titre": "Havu et al. 2022, qui citent Riikonen et al. 2017 : 26,1 kg de carbone en 10 ans", "url": "https://bg.copernicus.org/articles/19/2121/2022/bg-19-2121-2022.pdf"}],
+ "sources": [
+  {"texte": "0,205 kg de carbone par m² de feuillage vu du ciel et par an, soit 0,75 kg de CO2 (× 44/12)", "titre": "Nowak et al. 2013, Environmental Pollution 178, partie 3", "url": "https://www.itreetools.org/documents/559/i-Tree_Canopy_Carbon_Storage_and_Sequestration.pdf"},
+  {"texte": "120 à 173 kg de CO2 émis par arbre planté", "titre": "Lind et al. 2023, Frontiers in Sustainable Cities", "url": "https://www.frontiersin.org/articles/10.3389/frsc.2023.1182408/pdf"}],
+ "sol": {"texte": "Le sol n'est pas compté. Une terre neuve perd d'abord du carbone : à Helsinki, sol et arbres de rue ensemble n'absorbent plus qu'ils n'émettent qu'après 12 à 14 ans, et le total ne devient positif qu'après 30 ans ou plus", "titre": "Havu et al. 2022, Biogeosciences 19", "url": "https://bg.copernicus.org/articles/19/2121/2022/bg-19-2121-2022.pdf"}
+}

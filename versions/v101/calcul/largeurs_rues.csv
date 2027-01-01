@@ -1,0 +1,118 @@
+﻿troncon;rue;position_sur_le_troncon;bord_droit_m;bord_gauche_m;largeur_roulable_m;file_stationnement_a_droite;file_stationnement_a_gauche;bande_cyclable_m;lecture;source;remarque
+255094439_671215430;Rue de la Motte;0.5;-2.5;2.5;5.0;0;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+255094444_634983112;Rue de la Motte;0.3;-2;2.8;4.8;1;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+255094444_634983112;Rue de la Motte;0.72;-2.2;2.7;4.9;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+634983112_4185089219;Rue de la Motte;0.5;-3;2;5;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+255691223_255691225;Rue Alfred Jarry;0.5;-1.3;2.5;3.8;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+255691223_255691254;Rue Alfred Jarry;0.5;-1;3.2;4.2;1;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+255691254_485598745;Rue Alfred Jarry;0.5;-1;3.5;4.5;1;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+485598745_599914851;Rue Alfred Jarry;0.3;-1.8;2.7;4.5;0;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+485598745_599914851;Rue Alfred Jarry;0.72;-2;2.3;4.3;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+599914851_6399996903;Rue Alfred Jarry;0.5;-2.2;2.5;4.7;1;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+3379778755_544471084;Rue Waldeck Rochet;0.3;-2;4.2;6.2;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+3379778755_544471084;Rue Waldeck Rochet;0.72;-2.5;3.2;5.7;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+346640868_544471084;Rue Waldeck Rochet;0.3;-2.7;2.7;5.4;1;1;1.6;nette;IGN, BD ORTHO, lecture sur photo;
+346640868_544471084;Rue Waldeck Rochet;0.72;-2.5;3;5.5;1;1;1.5;nette;IGN, BD ORTHO, lecture sur photo;
+256241726_256242600;Rue du Commandant l'Herminier;0.3;-2.2;5;7.2;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+256241726_256242600;Rue du Commandant l'Herminier;0.72;-3;4;7;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+256242598_256242600;Rue du Commandant l'Herminier;0.3;-1.2;4.8;6.0;1;1;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+256242598_256242600;Rue du Commandant l'Herminier;0.72;-2;4.8;6.8;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+2676877738_1216316768;Boulevard Édouard Vaillant;0.5;-2.5;3.2;5.7;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+201269501_574738782;Boulevard Édouard Vaillant;0.5;-2;3.8;5.8;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+201269501_574738592;Boulevard Édouard Vaillant;0.5;-1.6;3.6;5.2;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+574737641_574738782;Boulevard Édouard Vaillant;0.5;-2.6;3.2;5.8;0;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+574737641_9883930518;Boulevard Édouard Vaillant;0.5;-2.8;3;5.8;0;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+574738483_574738592;Boulevard Édouard Vaillant;0.5;-3.8;1.3;5.1;0;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+574738483_574739154;Boulevard Édouard Vaillant;0.5;-1.5;4.2;5.7;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+1430111689_544471084;Rue de Saint-Gobain;0.3;-3;3.2;6.2;1;0;1.5;nette;IGN, BD ORTHO, lecture sur photo;
+1430111689_544471084;Rue de Saint-Gobain;0.72;-3;3.2;6.2;1;0;1.5;nette;IGN, BD ORTHO, lecture sur photo;
+2676877826_1216316761;Rue Hélène Cochennec;0.5;-3;2;5;0;1;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+574737633_574738604;Rue Hélène Cochennec;0.5;-2;2.8;4.8;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+574738403_574739682;Rue Hélène Cochennec;0.5;-2;2.5;4.5;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+574738403_574738528;Rue Hélène Cochennec;0.5;-2.4;2.3;4.7;0;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+574738528_574738604;Rue Hélène Cochennec;0.5;-1.8;2.7;4.5;0;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+256324987_255094444;Rue de Presles;0.3;-1.3;3.9;5.2;0;1;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+256324987_255094444;Rue de Presles;0.72;-3.1;2.2;5.3;0;1;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+256242018_946893902;Rue Marcel Carné;0.5;-3;3;6;0;1;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+256242105_348210051;Rue Marcel Carné;0.5;-3.5;2.5;6.0;1;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+256242132_946893902;Rue Marcel Carné;0.5;-2.2;3.9;6.1;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+256242132_5535538959;Rue Marcel Carné;0.5;-3;3;6;0;1;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+256242018_256242024;Rue des Bergeries;0.5;-2.8;3.2;6.0;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+256242028_256242034;Rue des Bergeries;0.3;-2.6;3.9;6.5;0;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+256242028_256242034;Rue des Bergeries;0.72;-2.2;4.2;6.4;0;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+544470397_544470245;Rue Pierre Larousse;0.3;-2.3;3.5;5.8;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+544470397_544470245;Rue Pierre Larousse;0.72;-2.7;3.5;6.2;0;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+3926806004_9881995929;Rue des Canaux;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+3926806005_9881995931;Rue des Canaux;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+3926806010_9881995927;Rue des Canaux;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+9881995927_9881995931;Rue des Canaux;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+347340308_6798286310;Rue Claude Bernard;0.3;-0.7;2.3;3.0;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+347340308_6798286310;Rue Claude Bernard;0.72;-1.3;1.7;3.0;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+948163218_6798286310;Rue Claude Bernard;0.5;-2.8;0.7;3.5;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+256241726_256242646;Rue Léopold Réchossière;0.3;-3.5;3.8;7.3;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+256241726_256242646;Rue Léopold Réchossière;0.72;-3.7;3.9;7.6;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+255094402_255094439;Rue Henri Manigart;0.3;-4;2.4;6.4;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+255094402_255094439;Rue Henri Manigart;0.72;-3.9;2.3;6.2;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+2294650362_2294650373;Rue Alain Raillard / Rue Pierre Larousse;0.3;-2;3.9;5.9;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+2294650362_2294650373;Rue Alain Raillard / Rue Pierre Larousse;0.72;-2.3;3.8;6.1;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+574738658_634984881;Rue Molière;0.5;-2.7;1.4;4.1;0;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+574738658_574738741;Rue Molière;0.5;-0.9;3.2;4.1;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+574738744_634984881;Rue Molière;0.5;-0.5;3.5;4.0;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+634983233_634983239;Rue de l'Abeille;0.3;-1.3;3;4.3;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+634983233_634983239;Rue de l'Abeille;0.72;-1.5;2.4;3.9;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+5303751210_6269987683;Allée Charles Grosperrin;0.3;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+5303751210_6269987683;Allée Charles Grosperrin;0.72;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+255094410_255094402;Rue Lopez et Jules Martin;0.3;-6.9;-0.2;6.7;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+255094410_255094402;Rue Lopez et Jules Martin;0.72;-6.9;1.2;8.1;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+256242600_348206767;Rue Paul Doumer;0.3;-1.6;3.9;5.5;0;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+256242600_348206767;Rue Paul Doumer;0.72;-2.3;3.2;5.5;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+3926806003_9881995930;Rue des Voyageurs;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+9881995926_9881995932;Rue des Voyageurs;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+9881995926_9881995928;Rue des Voyageurs;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+348210051_948163204;Rue Marcel Carné / Rue du Marcel Carné;0.5;-3.3;2.5;5.8;1;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+948163204_5535538959;Rue Marcel Carné / Rue du Marcel Carné;0.5;-3.5;3;6.5;0;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+428248550_428248553;Passage de l'Avenir;0.3;-2.2;2.6;4.8;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+428248550_428248553;Passage de l'Avenir;0.72;-1.4;3.2;4.6;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+2676877709_574738388;Rue Paul Verlaine;0.3;-2.3;0.8;3.1;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+2676877709_574738388;Rue Paul Verlaine;0.72;-4.3;-1.2;3.1;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+2676877724_2676877811;Allée Gabriel Rabot;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+2676877811_6428251875;Allée Gabriel Rabot;0.5;-2.2;2;4.2;0;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+1234857846_1915031958;Rue Quentin;0.3;-3.2;1;4.2;0;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+1234857846_1915031958;Rue Quentin;0.72;0.4;3.9;3.5;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+10738186078_10738186085;Rue Camille Claudel;0.5;-3;2;5;0;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+10738186078_10738186079;Rue Camille Claudel;0.5;-2.8;2.7;5.5;0;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+10738186077_10738186085;Allée Jane Evrard / Rue Rosa Bonheur;0.3;-3;1.2;4.2;0;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+10738186077_10738186085;Allée Jane Evrard / Rue Rosa Bonheur;0.72;-2.6;1.2;3.8;0;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+485931641_485931706;Rue des Grandes Murailles;0.3;-1.9;1.4;3.3;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+485931641_485931706;Rue des Grandes Murailles;0.72;-1.5;1.3;2.8;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+574738741_574738782;Rue Alexandre Dumas;0.3;-2.7;1.4;4.1;0;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+574738741_574738782;Rue Alexandre Dumas;0.72;-1.6;2.4;4.0;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+10738186079_10738186083;Rue Anna Coleman Ladd;0.5;-1;3;4;0;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+10738186082_10738186083;Rue Anna Coleman Ladd;0.5;-1.7;2.2;3.9;0;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+2294650373_2629994430;Rue Madeleine Vionnet;0.5;-2.4;3.6;6.0;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+13572483216_347340308;Rue du Port;0.5;-4;2.2;6.2;0;1;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+255094407_2830340676;Rue Marcelin Berthelot;0.5;-1.4;2.5;3.9;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+10738186077_10738186082;Rue Colette / Cours du Fort;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+256242602_8479395832;Rue Adrien Huzard;0.5;-2.5;3;5.5;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+201269501_574738658;Passage Meyniel;0.5;-0.1;2.8;2.9;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+10738186075_10738186082;Cours du Fort;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+256242201_866561044;Rue Léon Jouhaux;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+256240475_256240809;Rue Guyard Delalain;0.5;-4.3;1.7;6.0;0;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+987983590_987983588;Rue Waldeck Rousseau;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+1234723024_5535538909;Rue Agnès Varda;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+1908586444_1908586458;Rue Fernand Grenier;0.5;-1.9;1.7;3.6;1;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+10738186077_10738186078;Rue Colette;0.5;-3;1.1;4.1;0;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+10738186077_10738186083;Allée Jane Evrard;0.5;-1;2.3;3.3;0;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+348206767_348206787;Passage de La Frette;0.5;1.4;4.2;2.8;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+2830340684_2830340691;Ruelle de la Grande Cour;0.5;-1.2;1.6;2.8;0;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+348206496_348206847;Rue de la Courneuve;0.5;-3.7;2.8;6.5;1;0;0;incertaine;IGN, BD ORTHO, lecture sur photo;
+544470056_7660952691;Passage Moglia;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+574738592_634984881;Rue de la Liberté;0.5;-1;2.5;3.5;1;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+5674612070_5674612067;Passage Dudouy;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+256241283_12532877598;Rue du Moutier;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+256243333_6798286326;Place Rosa Parks;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+9881995928_9881995929;Place des Voyageurs;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+9881995930_9881995931;Place des Rigoles;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
+574739824_574740158;Rue Voltaire;0.5;-1.8;3.3;5.1;0;0;0;nette;IGN, BD ORTHO, lecture sur photo;
+485598745_599911861;Rue Colbert;0.5;-2.3;1.4;3.7;0;1;0;nette;IGN, BD ORTHO, lecture sur photo;
+764700526_256325468;Rue des Postes;0.5;;;;;;;illisible;IGN, BD ORTHO, lecture sur photo;Ombre, arbres, chantier, parking ou voie particulière
