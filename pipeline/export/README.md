@@ -4,7 +4,7 @@ Fichiers propres issus de l'inventaire mesuré/estimé/manquant
 (`../inventaire-mesure-estime-manquant.md`, 1er janvier 2027) et de
 l'état des lieux du Landy (`../landy-rd20-etat-des-lieux.md`).
 Le fichier principal du simulateur n'est pas touché : ces fichiers se
-branchent à côté, quand Léo le décide.
+branchent à côté, lors d'une intégration future.
 
 ## Format
 

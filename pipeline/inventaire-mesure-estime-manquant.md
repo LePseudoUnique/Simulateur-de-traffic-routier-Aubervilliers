@@ -47,7 +47,7 @@ donnée publique retrouvée. Aucune estimation n'est présentée comme un fait.
 | Rues de quartier (plans Léger 6 / Modéré 12 / Ambitieux 20) | **Manquant** | Flux « Ma rue » = estimations du modèle | Aucune rue de quartier comptée directement ; liste exacte des rues non extractible du site dynamique le 1er janv. 2027 | — | Modèle calé sur 3 avenues + cartes Systra | Non quantifiée rue par rue ; incertitudes ± affichées dans le simulateur (ex. Modéré −20 % ±6,3 en pointe, test du 28 déc. 2026) |
 | Transit total Aubervilliers | **Estimé** | ~27 000 voitures/jour | Modèle du simulateur | 2026 | Affectation sur demande INSEE calée | Non mesurée ; diagnostic PLM 2021 (MRAe 28 fév. 2024) : 41 % des VL et 61 % des PL en transit à l'échelle Plaine Commune, pas un comptage d'Aubervilliers |
 | Périphérique sud / A1 / A86 (cadre) | Mesuré | BP segments Aubervilliers ~85 000-106 000 véh/j par sens ; A1 ~40 000-96 000 ; A86 ~34 000-94 000 | DRIEAT 2022-2024 (VDP, DIRIF), même CSV | 2023 | Capteurs permanents | Faible ; contexte, pas des axes du simulateur |
-| Bus (10 lignes : 35, 139, 150, 152, 153, 170, 173, 239, 302, 330) | **Manquant en pratique** | Aucun CSV produit | API PRIM « Prochains passages — requête ligne » ; collecte arrêtée, 401 depuis le 29 déc. 2026 | — | SIRI Lite, 5 h-23 h prévu | Vitesse bus = signal de congestion, pas mesure du trafic automobile ; reconnexion en attente de l'accord de Léo |
+| Bus (10 lignes : 35, 139, 150, 152, 153, 170, 173, 239, 302, 330) | **Manquant en pratique** | Aucun CSV produit | API PRIM « Prochains passages — requête ligne » ; collecte arrêtée, 401 depuis le 29 déc. 2026 | — | SIRI Lite, 5 h-23 h prévu | Vitesse bus = signal de congestion, pas mesure du trafic automobile ; accès API refusé (401), collecte non active |
 
 ## Les 5 manques prioritaires et leur source publique
 
@@ -76,6 +76,7 @@ donnée publique retrouvée. Aucune estimation n'est présentée comme un fait.
 ## Ce que le pipeline fera ensuite
 
 Collecter automatiquement ce qui est public (DRIEAT, EGIS T8, PLUi),
-archiver les bus PRIM dès reconnexion par Léo, et tenir ce tableau à
+reprendre l'archivage bus PRIM dès qu'un accès API valide est
+rétabli, et tenir ce tableau à
 jour : chaque ligne passe de « manquant » à « mesuré » seulement avec
 source, date et méthode. Le simulateur lui-même n'est pas modifié.

@@ -66,6 +66,6 @@ Sources :
   élargir l'emprise.
 - **Prochaine source possible** : demande de données au Département
   (capteurs et comptages directionnels attestés, transmis à la
-  demande) — démarche déjà faite par Léo selon ses propos du
-  28 déc. 2026, ne pas doubler ; ou comptage terrain après le
+  demande) — une démarche a déjà été engagée fin décembre 2026,
+  vérifier son état avant d'en déposer une nouvelle ; ou comptage terrain après le
   8 janv. 2027, une fois Heurtault rouverte.

@@ -7,7 +7,7 @@ des véhicules légers et poids lourds en Île-de-France (2022-2024) »
 gestionnaires de voirie, dont le Département de la Seine-Saint-Denis
 (CD93), la DiRIF et la Ville de Paris. Aucun open data comptages direct
 CD93 / Plaine Commune / Ville d'Aubervilliers n'a été retrouvé le
-1er janvier 2027 (voir SOURCES.md) : les données CD93 n'arrivent ici
+1er janvier 2027 (voir SOURCES.md) : les données CD93 n'arrivent dans ce jeu
 que via cette agrégation DRIEAT.
 
 Le script télécharge l'archive shapefile (Atom), lit le DBF en
@@ -43,7 +43,7 @@ ATOM_URL = ("https://atom.geo-ide.developpement-durable.gouv.fr/"
 # (périphérique sud, A1 ouest, A86 nord, Jean-Jaurès).
 BBOX_DEFAUT = (2.34, 48.895, 2.41, 48.935)
 
-# Correspondance route -> axe du tableau de bord, quand elle est sûre.
+# Correspondance route -> axe de l'inventaire, quand elle est sûre.
 AXES = {
     "RN 2": "Avenue Jean-Jaurès (RD932)",
     "A1": "Périphérique sud / A1 / A86 (cadre)",
@@ -198,7 +198,7 @@ def main():
         ids_nouveaux = {d["id_unique"] for d in sortie}
         journal(f"CHANGEMENT : {len(ids_nouveaux - ids_anciens)} nouveau(x) poste(s), "
                 f"{len(ids_anciens - ids_nouveaux)} poste(s) disparu(s) ; "
-                "détail à vérifier avant de verser au tableau de bord.")
+                "détail à vérifier avant de intégrer à l'inventaire.")
     par_gestionnaire = {}
     for d in sortie:
         g = d["source"].split("gestionnaire ")[-1].split(",")[0]

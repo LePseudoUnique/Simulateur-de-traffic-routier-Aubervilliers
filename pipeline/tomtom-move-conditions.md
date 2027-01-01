@@ -1,6 +1,7 @@
 # TomTom MOVE / Traffic Stats — conditions vérifiées avant tout essai
 
-Préparé le 1er janvier 2027 pour le simulateur de trafic d'Aubervilliers de Léo.
+Vérification du 1er janvier 2027 pour le simulateur de trafic
+d'Aubervilliers.
 Aucun compte créé, aucun essai activé, aucune clé utilisée. Plan de requêtes
 existant : `plan-requetes-tomtom-move.md` (28 décembre 2026).
 
@@ -137,8 +138,8 @@ les 30 jours ne se récupèrent pas.
 
 ## Questions exactes à poser à TomTom avant activation
 
-À envoyer telles quelles (version anglaise, langue de l'accord), projet
-citoyen non commercial, zone 5,8 km² :
+Questions types, en anglais (langue de l'accord), pour un projet
+citoyen non commercial sur une zone de 5,8 km² :
 
 1. "I run a free, non-commercial public website simulating road traffic
    in Aubervilliers, France (5.8 km²). Am I eligible for the MOVE /

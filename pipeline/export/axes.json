@@ -118,6 +118,6 @@
     "date": "",
     "methode": "SIRI Lite, 5 h-23 h prévu",
     "incertitude": "Vitesse bus = signal de congestion, pas mesure du trafic automobile",
-    "prochaine_source": "Reconnexion de la clé PRIM par Léo, puis reprise de l'archivage"
+    "prochaine_source": "Accès API PRIM valide, puis reprise de l'archivage"
   }
 ]

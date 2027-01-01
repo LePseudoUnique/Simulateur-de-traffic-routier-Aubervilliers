@@ -93,8 +93,8 @@ sans réduction annoncée, ERD022 pouvant à terme élargir l'emprise.
 - **Comptages et capacité après réouverture** : Département de la
   Seine-Saint-Denis (capteurs permanents et comptages directionnels
   attestés par la convention Région/Département 2020, transmis à la
-  demande) — démarche déjà faite par Léo selon ses propos du
-  28 décembre 2026, ne pas doubler ; ou comptage terrain après le
+  demande) — une démarche a déjà été engagée fin décembre 2026,
+  vérifier son état avant d'en déposer une nouvelle ; ou comptage terrain après le
   8 janvier 2027, une fois Heurtault rouverte.
 - **Affectation de l'ERD022** : Plaine Commune / Département, à
   surveiller dans la concertation 2026-2027.

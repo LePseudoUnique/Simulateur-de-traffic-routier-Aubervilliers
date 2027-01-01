@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Contrôle rejouable du projet simulateur d'Aubervilliers.
 
-Usage, depuis la racine du projet (simulateur-aubervilliers/) :
+Usage, depuis la racine du dépôt :
     python3 pipeline/controle.py
 
 Vérifie, sans rien modifier :
-- la présence des fichiers référencés par les README et les veilles ;
+- la présence des fichiers référencés du pipeline ;
 - la concordance ligne par ligne de pipeline/export/axes.csv et .json ;
 - les statuts valides (mesuré / estimé / manquant) ;
 - la règle « manquant jamais zéro » (vide en CSV, null en JSON) ;
@@ -46,11 +46,10 @@ FICHIERS_REQUIS = [
     "pipeline/ma-rue/fiche-avenue-jean-jaures.md",
 ]
 
-# Fichiers de l'environnement local de Muse, non publiés sur GitHub :
+# Fichiers locaux non publiés dans le dépôt :
 # signalés en info quand ils sont absents, jamais en erreur.
 FICHIERS_LOCAUX = [
     "comptages-drieat-2022-2024-aubervilliers.csv",
-    "plan-requetes-tomtom-move.md",
     "archive_bus_prim.py",
     "integration-bus-prim-simulateur.zip",
     "paquet-integration-bus/LISEZ-MOI.md",
@@ -87,13 +86,13 @@ def controle_fichiers():
     absents = [r for r in FICHIERS_LOCAUX if not (RACINE / r).is_file()]
     if absents:
         info(
-            "Fichiers locaux non publiés absents (normal hors de "
-            f"l'environnement de Muse) : {', '.join(absents)}"
+            "Fichiers locaux non publiés absents (normal dans un "
+            f"clone du dépôt) : {', '.join(absents)}"
         )
     if not (RACINE / "donnees-bus").is_dir():
-        info("donnees-bus/ absent (archivage bus PRIM en pause, attendu).")
+        info("donnees-bus/ absent (collecte bus PRIM non active, attendu).")
     elif not any((RACINE / "donnees-bus").iterdir()):
-        info("donnees-bus/ est vide (archivage bus PRIM en pause, attendu).")
+        info("donnees-bus/ est vide (collecte bus PRIM non active, attendu).")
 
 
 def controle_export():

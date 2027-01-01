@@ -1,9 +1,8 @@
 # Pipeline de données du simulateur — index
 
-Pièces construites le 1er janvier 2027, à côté du simulateur, sans
-toucher à son fichier principal et sans rien pousser sur GitHub sans
-le feu vert de Léo. Carte générale et règles du projet :
-`CARTE-PROJET.md`.
+Pipeline de données du simulateur de trafic d'Aubervilliers, en
+pièces testables, à côté du simulateur lui-même. Carte générale et
+règles de qualité des données : `CARTE-PROJET.md`.
 
 ## Flux
 
@@ -19,13 +18,12 @@ Sources publiques (DRIEAT, Ville, Département, Plaine Commune)
    inventaire-mesure-estime-manquant.md  ◄── source de vérité des valeurs
         │
         ├─► export/axes.csv + axes.json   (à brancher dans le simulateur)
-        ├─► espace « Tableau de bord mesuré/estimé/manquant »
         └─► ma-rue/ (fiches par rue)
 ```
 
-Les veilles (quotidienne jusqu'au 18 janvier 2027, puis lundi)
-revérifient les sources, comparent à l'état daté des alertes et ne
-signalent que les changements établis par une source datée.
+Le suivi revérifie périodiquement les sources, compare à l'état daté
+des alertes et ne retient que les changements établis par une source
+datée. Une nouvelle valeur n'est intégrée qu'après validation.
 
 ## Les pièces
 
@@ -46,12 +44,12 @@ signalent que les changements établis par une source datée.
   `comptages.csv` avec source, dates et méthode par poste.
   `SOURCES.md` documente les sources identifiées, l'exécution réelle
   du 1er janvier 2027 (57 postes, Jean-Jaurès retrouvée à
-  l'identique, aucun poste RD20/RD901) et le branchement au tableau
-  de bord. Le script n'est pas programmé seul.
+  l'identique, aucun poste RD20/RD901). Le script se lance à la
+  demande.
 - `alertes/` — `axes-surveilles.csv` (7 axes, état connu daté,
   échéance, sources à revérifier, critère d'alerte) et son README :
-  mécanisme anti-bruit utilisé par les veilles, aucun message envoyé
-  par la pièce elle-même. **Source de vérité des états de travaux.**
+  mécanisme anti-bruit du suivi des axes. **Source de vérité des
+  états de travaux.**
 - `ma-rue/` — modèle de fiche « Ma rue » enrichie en 6 blocs et deux
   exemples remplis et sourcés : rue du Landy, avenue Jean-Jaurès.
   Vues dérivées de l'inventaire, de l'export et des alertes.
@@ -71,10 +69,11 @@ signalent que les changements établis par une source datée.
 2. Valeur manquante = vide en CSV, `null` en JSON, jamais zéro.
 3. Correction d'abord dans la source de vérité (inventaire pour les
    valeurs, `alertes/axes-surveilles.csv` pour les états), puis
-   régénération des vues dérivées : export, tableau de bord, fiches.
+   régénération des vues dérivées : export et fiches.
 4. Après une alerte confirmée, la ligne du CSV des alertes est mise à
    jour avec le nouvel état daté : le même fait ne ré-alerte jamais.
-5. Aucune clé API dans ce dossier, le code ou le chat.
+5. Aucune clé API, aucun identifiant et aucune donnée personnelle
+   dans ce dossier.
 
 ## Contrôle
 
@@ -82,7 +81,7 @@ signalent que les changements établis par une source datée.
 python3 pipeline/controle.py
 ```
 
-Depuis la racine du projet (`simulateur-aubervilliers/`). Vérifie les
+Depuis la racine du dépôt. Vérifie les
 fichiers référencés, la concordance CSV/JSON de l'export, les statuts
 et la règle « manquant jamais zéro », les mentions source/date/méthode,
 les CSV de collecte et d'alertes, et la syntaxe des scripts.

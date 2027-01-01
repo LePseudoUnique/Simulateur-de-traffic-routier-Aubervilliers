@@ -1,10 +1,11 @@
 # Alertes de changement d'axe — Aubervilliers
 
-Pièce du pipeline voirie, 1er janvier 2027. Objectif : entre les
-veilles, ne signaler à Léo que ce qui change vraiment sur un axe —
-réouverture, fermeture, capacité, échéance — sans bruit. Aucun message
-n'est envoyé par cette pièce, rien n'est programmé ici : c'est le
-mécanisme, testable, que les veilles existantes utilisent.
+Mécanisme de suivi des axes du pipeline, état au 1er janvier 2027.
+Objectif : ne retenir que ce qui change vraiment sur un axe —
+réouverture, fermeture, capacité, échéance — sans bruit. Cette pièce
+ne programme rien et n'envoie aucun message : elle définit l'état
+connu daté de chaque axe, les sources à revérifier et le critère qui
+fait d'un fait nouveau une alerte.
 
 ## Axes surveillés et état connu daté
 
@@ -66,9 +67,9 @@ pas un silence.
 Après alerte, la ligne du CSV est mise à jour (nouvel état, nouvelle
 date) : le même fait ne ré-alerte jamais.
 
-## Format du message à Léo
+## Format d'une alerte
 
-Court, texte seulement, une alerte = un fait :
+Court, une alerte = un fait :
 
 > **Alerte axe — rue Heurtault** : rouverte le 8 janvier 2027, double
 > sens restauré, aucune réduction annoncée. Qualification transit :
@@ -82,29 +83,14 @@ rues résidentielles), source citée avec sa date, incertitude signalée
 si elle existe. Distinguer fermeture temporaire et aménagement
 permanent.
 
-## Comment les veilles l'utilisent
+## Utilisation dans le suivi
 
-- **Veille quotidienne jusqu'au 18 janvier 2027 inclus** (déjà
-  programmée, chaque matin) : à chaque passage, revérifier les axes
-  du CSV dans leurs sources, comparer à l'état connu daté, et
-  n'envoyer que les alertes au sens ci-dessus ; une ligne « rien n'a
-  bougé » sinon. Heurtault vers le 8 janvier et Landy en priorité.
-  Le CSV est mis à jour à chaque changement confirmé.
-- **Veille hebdomadaire du lundi** : reprend les alertes de la semaine,
-  les qualifie dans le contexte transit, met à jour le radar
-  d'apaisement seulement si un fait, un statut ou une échéance a
-  changé.
-- **Tableau de bord mesuré/estimé/manquant** : un comptage nouveau
-  déclenche à la fois une alerte et le passage de l'axe à « mesuré »
+- À chaque revérification, comparer les sources publiques à l'état
+  connu daté du CSV et ne retenir que les alertes au sens du critère
+  ci-dessus. Le CSV est mis à jour à chaque changement confirmé.
+- Un comptage nouveau déclenche à la fois une alerte et, après
+  validation, le passage de l'axe à « mesuré » dans l'inventaire
   (comptage sourcé et daté uniquement).
-
-## Après le 18 janvier 2027
-
-La veille quotidienne s'arrête comme prévu ; le mécanisme ne
-disparaît pas. Le CSV reste la référence d'état daté, revérifié par
-la veille du lundi. Si Léo veut des alertes entre lundis après le
-18 janvier, il faudra le lui demander explicitement et programmer
-une revérification dédiée — rien n'est prolongé automatiquement.
-Les échéances longues (Port début 2028, République vers 2027, gare
-2031, concertation Landy 2027) restent dans le CSV pour la veille
-hebdomadaire.
+- Les échéances longues (rue du Port début 2028, République vers
+  2027, gare ligne 15 Est en 2031, concertation Landy en 2027)
+  restent dans le CSV pour le suivi périodique.
