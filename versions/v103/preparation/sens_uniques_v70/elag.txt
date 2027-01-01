@@ -1,0 +1,22 @@
+27 départ -33.8/0.4/-0.3 J -33.8 7s
+26 -Rue André Karman -34.1/1.0/-0.3 J -33.9 79s
+25 -Chemin Latéral Nord / Chemin du Haut Saint-Denis -34.1/1.0/-0.3 J -33.9 98s
+24 -Rue Albinet -34.0/1.0/-0.2 J -34.0 116s
+23 -Passage Moglia -34.0/1.0/-0.2 J -34.0 134s
+22 -Rue Heurtault -34.0/1.0/-0.2 J -34.0 152s
+21 -Ruelle de la Grande Cour -34.0/1.0/-0.2 J -34.0 170s
+20 -Rue Alphonse Daudet -34.0/1.0/-0.2 J -34.0 188s
+19 -Quai Jean-Marie Tjibaou -34.0/1.0/-0.2 J -34.0 206s
+18 -Rue Marcelin Berthelot -34.0/1.0/-0.2 J -34.0 224s
+17 -Rue Anna Coleman Ladd -33.3/0.9/-0.2 J -33.3 242s
+16 -Rue Madeleine Vionnet -32.5/1.0/-0.2 J -32.4 260s
+15 -Rue du Goulet -33.5/1.2/-0.2 J -32.6 278s
+14 -Rue Charles Baudelaire -32.5/1.3/-0.1 J -31.3 296s
+13 -Rue Paul Lafargue -31.5/1.4/-0.2 J -29.9 314s
+12 -Rue Ernest Prévost -29.4/0.6/-0.6 J -29.4 332s
+11 -Rue Lécuyer -29.9/1.2/-0.6 J -29.0 350s
+10 -Rue Hélène Cochennec -28.6/1.0/-0.5 J -28.6 368s
+9 -Rue Alexandre Dumas -26.8/1.1/-0.5 J -26.3 386s
+8 -Rue Molière -25.5/1.1/-0.5 J -25.3 404s
+7 -Cours du Fort -23.4/0.9/-0.5 J -23.4 422s
+6 -Rue Élisée Reclus -20.9/0.8/-0.4 J -20.9 438s
