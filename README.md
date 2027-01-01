@@ -2,7 +2,7 @@
 
 Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circulation : sens uniques, filtres, fermetures, travaux. Les chiffres sont des ordres de grandeur issus d'un modèle.
 
-`index.html` ouvre la dernière version, la **v101**. Ce qu'elle change et ses limites : [notes de la v101](versions/v101/LISEZMOI.md).
+`index.html` ouvre la dernière version, la **v102**. Ce qu'elle change et ses limites : [notes de la v102](versions/v102/LISEZMOI.md).
 
 ## Où trouver quoi
 
@@ -15,14 +15,14 @@ Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circul
 
 ## Sources et méthodes
 
-- **Toutes les sources** : [registre des sources](versions/v101/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
-- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v101](versions/v101).
-- **Fiabilité** : [audit de la v92](versions/v101/audit_v92.md), [rapport de validation et de robustesse](versions/v101/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v101/hypotheses_et_limites.md), [données manquantes](versions/v101/donnees_manquantes.md).
-- **Influence de chaque source** : [méthode et résultats](versions/v101/methode_influence_sources.md), [tous les chiffres](versions/v101/influence_sources.csv).
-- **Place à végétaliser** : [méthode, sources et limites](versions/v101/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v101/calcul/largeurs_rues.csv), [règles de plantation](versions/v101/calcul/regles_plantation.json).
-- **CO2 absorbé par des arbres** : [méthode, sources et limites](versions/v101/methode_co2_arbres.md), [valeurs du calcul](versions/v101/calcul/carbone_arbres.json).
-- **Bus animés en direct** : [méthode, contrôles et limites](versions/v101/methode_bus_animes.md), [installer le relais](versions/v101/relais/INSTALLATION.md).
-- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v101/calcul/audit_qualite_donnees.txt).
+- **Toutes les sources** : [registre des sources](versions/v102/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
+- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v102](versions/v102).
+- **Fiabilité** : [audit de la v92](versions/v102/audit_v92.md), [rapport de validation et de robustesse](versions/v102/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v102/hypotheses_et_limites.md), [données manquantes](versions/v102/donnees_manquantes.md).
+- **Influence de chaque source** : [méthode et résultats](versions/v102/methode_influence_sources.md), [tous les chiffres](versions/v102/influence_sources.csv).
+- **Place à végétaliser** : [méthode, sources et limites](versions/v102/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v102/calcul/largeurs_rues.csv), [règles de plantation](versions/v102/calcul/regles_plantation.json).
+- **CO2 absorbé par des arbres** : [méthode, sources et limites](versions/v102/methode_co2_arbres.md), [valeurs du calcul](versions/v102/calcul/carbone_arbres.json).
+- **Bus animés en direct** : [méthode, contrôles et limites](versions/v102/methode_bus_animes.md), [installer le relais](versions/v102/relais/INSTALLATION.md).
+- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v102/calcul/audit_qualite_donnees.txt).
 
 Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs d'OpenStreetMap, licence ODbL), d'Île-de-France Mobilités, de la Base Adresse Nationale, de la base des accidents BAAC, du Département de la Seine-Saint-Denis, de la DRIEAT et de la Ville de Paris. Chaque donnée garde la licence de sa source. Les horaires et tracés de bus (`sources/bus/bus_animes.json`) contiennent des informations de « Réseaux urbains et interurbains d'Île-de-France Mobilités », sous Licence Mobilités.
 
@@ -30,6 +30,7 @@ Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs 
 
 | Version | Page | Notes |
 |---|---|---|
+| v102 | [simulateur_v102.html](versions/v102/simulateur_v102.html) | [notes](versions/v102/LISEZMOI.md) |
 | v101 | [simulateur_v101.html](versions/v101/simulateur_v101.html) | [notes](versions/v101/LISEZMOI.md) |
 | v100 | [simulateur_v100.html](versions/v100/simulateur_v100.html) | [notes](versions/v100/LISEZMOI.md) |
 | v99 | [simulateur_v99.html](versions/v99/simulateur_v99.html) | [notes](versions/v99/LISEZMOI.md) |

@@ -1,0 +1,534 @@
+[
+ {
+  "v": "102",
+  "date": "2027-01-01",
+  "titre": "Le trafic de chaque heure en un coup d'œil",
+  "points": [
+   "Dans « La journée », le tableau de « Le trafic de chaque heure » devient un graphique, avec les heures les plus chargées en couleur et la réponse écrite en une phrase.",
+   "Le retard en secondes par kilomètre s'écrit en temps perdu pour 1 km.",
+   "La comparaison avec les horaires de bus est repliée sous « Peut-on s'y fier ? », en mots simples.",
+   "La croix de fermeture du détail ne chevauche plus le texte.",
+   "Les chiffres, les sources et les effets des plans n'ont pas changé."
+  ]
+ },
+ {
+  "v": "101",
+  "date": "2027-01-01",
+  "titre": "Le CO2 absorbé par des arbres",
+  "points": [
+   "La page « CO2 et accidents » estime le CO2 que pourraient absorber des arbres plantés dans les rues qui passent à sens unique. Le calcul est expliqué étape par étape, avec ses sources.",
+   "Le chiffre est comparé aux émissions des voitures : ces arbres ne compensent pas le trafic.",
+   "Un lien relie cette page à « Végétaliser », dans les deux sens. Le fichier CSV des rues a une colonne de plus.",
+   "Le calcul du trafic et les effets des plans n'ont pas changé."
+  ]
+ },
+ {
+  "v": "100",
+  "date": "2027-01-01",
+  "titre": "La page Commerces en un coup d'œil",
+  "points": [
+   "La page « Commerces » des détails s'ouvre sur un résumé visuel : le nombre de commerces, leur répartition selon le trafic de leur rue, et le calcul en trois temps.",
+   "Tous les détails restent en dessous.",
+   "Le calcul du trafic et les effets des plans n'ont pas changé."
+  ]
+ },
+ {
+  "v": "99",
+  "date": "2026-12-31",
+  "titre": "Le résumé s'ouvre à droite",
+  "points": [
+   "Sur un écran large, le résumé s'ouvre à droite de la carte, en colonne. Le bouton « Résumé en bas » le déplace. Sur téléphone et dans une fenêtre étroite, il reste en bas.",
+   "Le nombre d'écoles et de crèches n'est plus dans la colonne des pourcentages : il s'écrit en une phrase, sur sa propre ligne.",
+   "Le calcul du trafic et les effets des plans n'ont pas changé."
+  ]
+ },
+ {
+  "v": "98",
+  "date": "2026-12-31",
+  "titre": "Les chiffres du résumé alignés",
+  "points": [
+   "Dans « Ce qui s'améliore », le nombre d'écoles et de crèches s'aligne sur les autres chiffres, et non plus sur leur signe moins.",
+   "Le lien « Commerces » est à la même hauteur que le bouton « Voir les détails ».",
+   "Le calcul du trafic et les effets des plans n'ont pas changé."
+  ]
+ },
+ {
+  "v": "97",
+  "date": "2026-12-31",
+  "titre": "Les bus roulent sur la carte",
+  "points": [
+   "Le bouton « Bus en direct » montre chaque bus, avec son numéro, sur le tracé publié de sa ligne. Les 16 lignes qui s'arrêtent à Aubervilliers y sont, bus de nuit compris.",
+   "Pastille pleine : le bus est placé avec les heures de départ annoncées en ce moment. Pastille vide : il est placé d'après les horaires. Ce n'est jamais du GPS.",
+   "Toucher une ligne montre son trajet et ses arrêts. Toucher un bus montre sa destination et son prochain arrêt.",
+   "« Rejouer un jour » : une heure de bus en une minute.",
+   "L'ancienne couleur du bouton s'appelle « Bouchons vus par les bus », dans les couleurs de la carte.",
+   "Le calcul du trafic et les effets des plans n'ont pas changé."
+  ],
+  "correction": "Après minuit, le bouton « Bus en direct » n'affichait rien : il colorait seulement les rues, avec des relevés qui s'arrêtent à minuit."
+ },
+ {
+  "v": "96",
+  "date": "2026-12-31",
+  "titre": "Une page plus simple à lire",
+  "points": [
+   "Le résumé met en avant tout ce qui s'améliore, et une seule contrepartie. Les autres, les marges et la solidité du résultat sont en tête des détails.",
+   "« Voir les détails » : un menu en quatre thèmes à la place des onglets. Chaque section est repliée et affiche déjà sa réponse.",
+   "Sur la carte, tout se règle au même endroit, à gauche : la couleur, puis chaque ajout avec sa légende et ses réglages juste sous sa case.",
+   "Le bandeau du haut est plus court et n'est plus coupé.",
+   "Les deux volets, à gauche et à droite, peuvent être masqués, puis rouverts. Sur téléphone, la carte devient bien plus grande.",
+   "Correction : « Selon le report vers le vélo » affichait une erreur au lieu du pourcentage, avec les filtres.",
+   "Les trajets, le trafic et les effets des plans n'ont pas changé."
+  ]
+ },
+ {
+  "v": "95",
+  "date": "2026-12-30",
+  "titre": "De la place pour des arbres",
+  "points": [
+   "Nouvel onglet « Végétaliser » : dans les rues qui passent de double sens à sens unique, la place gagnée, le nombre d'arbres possible et l'ombre.",
+   "Une coupe à l'échelle montre la rue avant et après. On choisit la largeur gardée pour rouler, et si une file de stationnement est remplacée.",
+   "Les rues déjà à sens unique, dont le sens est seulement inversé, ne libèrent pas de place : elles sont listées à part.",
+   "« Où un sens unique ferait le plus de place » : les autres rues à étudier, à télécharger en CSV.",
+   "Nouvelle carte « Rues à végétaliser », et une partie « Végétaliser » dans la fiche de chaque rue mesurée.",
+   "Les trajets, le trafic et les effets des plans n'ont pas changé."
+  ]
+ },
+ {
+  "v": "94",
+  "date": "2026-12-30",
+  "titre": "L'influence de chaque source, mesurée et affichée",
+  "points": [
+   "Onglet « Sources » : un classement montre ce qui pèse le plus dans le calcul, sur le trafic des rues, le transit de quartier ou la durée des trajets.",
+   "Chaque fiche porte une étiquette : influence forte, moyenne, faible, ou pas d'effet net. Les fiches sont rangées de la plus influente à la moins influente.",
+   "Les chiffres viennent de 30 essais : le calcul est refait en retirant une source, ou en changeant une valeur. Quand l'influence n'est pas mesurée, la fiche le dit.",
+   "Onglet « Résultats » : « De quoi dépend ce résultat », pour les plans testés.",
+   "Les trajets, le trafic et les effets publiés des plans n'ont pas changé."
+  ],
+  "correction": "La source SRC-24 (navettes domicile-travail de l'INSEE) était présentée comme utilisée. Elle n'a plus aucun effet depuis la v62 : sans elle, les trajets sont identiques."
+ },
+ {
+  "v": "93",
+  "date": "2026-12-29",
+  "titre": "La solidité des résultats, testée et affichée",
+  "points": [
+   "Nouvel onglet « Solidité » : chaque plan est recalculé avec 48 combinaisons d'hypothèses. On voit ce qui tient et ce qui dépend d'une hypothèse.",
+   "« Où vont les trajets » : contourner la ville, changer de rue, passer au vélo ou disparaître sont séparés. Chaque voiture n'est comptée qu'une fois.",
+   "Trois hypothèses sur les trajets qui disparaissent, et quatre parts de transit au départ, au choix dans « Réglages et contrôles ».",
+   "Temps pour entrer, sortir et se déplacer en voiture, par quartier. Trafic dans les communes voisines.",
+   "Une alerte prévient quand le calcul n'est pas assez stable.",
+   "Matin et soir : même nombre de voitures qu'en pointe moyenne. Avant, la page ajoutait 7 à 19 % de trajets locaux sans source.",
+   "Les résultats publiés des plans, à l'heure de pointe moyenne et en journée, n'ont pas changé."
+  ],
+  "correction": "Les versions 46 à 92 annonçaient que jusqu'à 17,5 % du transit touché pouvait disparaître. Ce mécanisme ne s'est jamais déclenché dans un résultat publié. Il est retiré."
+ },
+ {
+  "v": "92",
+  "date": "2026-12-29",
+  "titre": "Les bus en direct sont branchés",
+  "points": [
+   "Le bouton « Bus en direct » apparaît sur tous les appareils. Il faut une connexion à internet. Sans connexion, le reste de la page marche.",
+   "La page lit les bus par un service hébergé chez Google. Elle ne lui envoie ni adresse, ni trajet, ni plan.",
+   "Le calcul et les résultats publiés n'ont pas changé."
+  ]
+ },
+ {
+  "v": "91",
+  "date": "2026-12-29",
+  "titre": "Les bus lus deux fois plus souvent",
+  "points": [
+   "Le service en ligne lit les bus toutes les 5 minutes de 7 h à 20 h, au lieu de 10 à 15.",
+   "Il garde les départs annoncés à chaque arrêt d'Aubervilliers, pour pouvoir mesurer plus tard les temps heure par heure.",
+   "La page, le calcul et les résultats n'ont pas changé."
+  ]
+ },
+ {
+  "v": "90",
+  "date": "2026-12-29",
+  "titre": "Les bus en direct, pour tout le monde",
+  "points": [
+   "Dès l'ouverture, la page lit les temps annoncés par les bus et ajuste l'attente du modèle : rue par rue, et pour « Tester mon trajet ».",
+   "Une nouvelle couleur, « Bouchons en direct ». Elle montre la ville d'aujourd'hui.",
+   "Plus aucune clé à saisir. Un service en ligne garde les clés et relève les bus une seule fois pour tous les visiteurs, dans la limite du quota.",
+   "L'onglet « En direct » de la v89 est retiré, TomTom compris : ses conditions gratuites ne permettent qu'un essai interne.",
+   "Sans ce service, la page marche comme la v87.",
+   "Le calcul du trafic et les résultats publiés n'ont pas changé."
+  ]
+ },
+ {
+  "v": "89",
+  "date": "2026-12-29",
+  "titre": "Mesures en direct, sans clé dans le fichier",
+  "points": [
+   "Nouvel onglet « En direct » : vitesse d'une rue et carte du trafic avec TomTom, passages de bus avec Île-de-France Mobilités. Il faut vos propres clés.",
+   "Les clés ne sont plus dans le fichier. Elles restent dans l'onglet du navigateur et disparaissent à sa fermeture.",
+   "Tous les appels sont comptés, images de la carte comprises, avec un plafond sur 24 heures bien en dessous des quotas gratuits.",
+   "Une tournée de contrôle mesure en un clic les 12 rues où le modèle est le plus à vérifier.",
+   "Quand IDFM ne donne pas l'horaire prévu, la page écrit « pas de mesure » au lieu de zéro.",
+   "L'export TomTom n'est plus dans la page : il s'ouvre depuis votre ordinateur. Ses volumes sont donnés en fourchette.",
+   "Seul ce compteur d'appels est écrit dans le navigateur.",
+   "Le calcul du trafic et les résultats publiés n'ont pas changé."
+  ]
+ },
+ {
+  "v": "88",
+  "date": "2026-12-29",
+  "titre": "Essai avec TomTom et les bus, préparé avec Gemini",
+  "points": [
+   "Premier essai de croisement avec TomTom et les bus en direct. Remplacé par la version 89."
+  ]
+ },
+ {
+  "v": "87",
+  "date": "2026-12-28",
+  "titre": "Le résumé peut passer à droite de la carte",
+  "points": [
+   "Sur un écran large, un bouton dans le résumé le place à droite de la carte, en colonne, au lieu d'en bas. Le même bouton le remet en bas.",
+   "La ville est presque carrée : avec le résumé à droite, la carte gagne en hauteur et la ville s'affiche plus grande.",
+   "Le résumé s'ouvre toujours en bas. Le choix dure tant que la page est ouverte : rien n'est écrit dans le navigateur.",
+   "Sur téléphone, rien ne change : à l'horizontale, le résumé était déjà à droite.",
+   "Le calcul du trafic et les résultats publiés n'ont pas changé."
+  ]
+ },
+ {
+  "v": "86",
+  "date": "2026-12-28",
+  "titre": "Voitures roses et bleues toujours visibles",
+  "points": [
+   "Les voitures animées restent en couleur tant que des changements sont affichés : rose pour les voitures en plus, bleu-vert pour celles qui ne passent plus dans la rue.",
+   "L'écart est toujours mesuré avec la situation de départ, comme pour la couleur « Évolution du trafic ». Avant, il était montré quelques secondes, et seulement quand le résultat changeait.",
+   "Le bouton « Revoir les changements » n'a plus d'utilité : il est retiré.",
+   "Le rideau et la journée en accéléré gardent des voitures d'une seule couleur.",
+   "Le calcul du trafic et les résultats publiés n'ont pas changé."
+  ]
+ },
+ {
+  "v": "85",
+  "date": "2026-12-28",
+  "titre": "Un changement imposé, une réponse pour toute la ville",
+  "points": [
+   "L'onglet « Si on changeait » suit trois étapes : le contexte, à quel point changer, puis « Lancer la simulation ». Un seul bouton, toujours utilisable.",
+   "Vous imposez un changement sur n'importe quelle rue, et l'outil cherche une réponse pour toute la ville sans toucher à vos choix.",
+   "Quatre niveaux remplacent les nombres fixes : Léger, Modéré, Ambitieux, Très ambitieux. L'allongement des trajets que chaque niveau accepte est affiché avant de lancer la recherche.",
+   "Les rues, les filtres et le 20 km/h proposés entrent dans votre liste. Vous pouvez les garder, les inverser ou les retirer, puis relancer : la proposition avance.",
+   "« Chercher encore mieux » remet en question tout ce que l'outil a proposé, filtres compris, et essaie de nouveaux emplacements. Ce que vous avez choisi ou gardé ne bouge jamais.",
+   "Le bouton « Chercher un plan » de la v84 est remplacé par ce parcours. Les plans étudiés restent accessibles par un lien de partage.",
+   "Le calcul du trafic et les résultats publiés n'ont pas changé."
+  ]
+ },
+ {
+  "v": "84",
+  "date": "2026-12-27",
+  "titre": "Le projet République avec tous les autres choix",
+  "points": [
+   "Le projet avenue de la République se combine maintenant avec toutes les villes de départ, y compris la fermeture définitive de la traversée et les travaux en cours. Choisir l'un ne retire plus l'autre.",
+   "Quand un choix contredit le projet (traversée fermée, plan, rue modifiée), une alerte dit lequel et pourquoi. Le résultat est alors une hypothèse, pas le projet du Département.",
+   "Projet seul, et projet avec les 12 sens uniques : résultats sur 5 tirages, avec leur marge, dans chaque ville de départ.",
+   "Chaque résultat publié est vérifié sur 12 autres tirages de trajets. Si la conclusion change, la page le dit en premier : avec une fermeture définitive et les 12 sens uniques, le transit augmenterait d'environ 31 %, alors que les 5 tirages publiés donnaient +9 %, « pas net ».",
+   "Rue modifiée sans plan choisi : un bouton « Chercher un plan » propose des sens uniques adaptés à vos modifications. Avec un plan de filtres, la page dit pourquoi il ne se recalcule pas.",
+   "CO2 et accidents : un gain n'est annoncé que s'il reste net sans aucun trajet reporté vers un autre mode. Un calcul fait une seule fois n'annonce plus de chiffre.",
+   "Le calcul du trafic et les résultats des autres plans n'ont pas changé."
+  ]
+ },
+ {
+  "v": "83",
+  "date": "2026-12-27",
+  "titre": "Le quai Adrien Agnés corrigé",
+  "points": [
+   "Les corrections du réseau sont dans un tableau à part, avec leur source : quai Adrien Agnés, rue du Landy.",
+   "Tous les résultats sont refaits : plans, solidité, journée heure par heure, CO2 et accidents.",
+   "Un contrôle devient moins bon : quand on cache une route au modèle, son écart médian passe de 20 à 33 %, au-dessus des 25 % visés. Il est affiché comme échoué.",
+   "Fermeture définitive : l'outil affiche 5 tirages. Sur 12 autres, la hausse du transit est plus forte (31 % avec les 12 rues, 64 % sans plan). Les 12 rues aident, mais ne suffisent probablement pas.",
+   "Accidents, « Chaque victime » : la forme dit la gravité. Losange pour un tué, triangle pour un hospitalisé, petit rond pour un blessé léger. La couleur dit toujours le mode de déplacement. Les voitures animées sont masquées pendant cet affichage, et reviennent ensuite.",
+   "Accidents, « Par zone » : les cercles ne se chevauchent plus. Un cercle réunit les victimes à moins de 70 m d'un même point, et un grand carrefour n'est plus coupé en deux."
+  ],
+  "correction": "Le quai Adrien Agnés était traité comme une petite rue. À l'heure de pointe, le modèle y compte maintenant 309 voitures par heure vers le sud, au lieu de 105, pour 500 selon l'étude Systra. La rue du Landy est remise à double sens entre la rue du Port et la rue Heurtault. Cinq volumes lus sur la carte de Systra, sans comptage et coupés en pleine rue, ne servent plus au réglage. Aujourd'hui, les 12 rues font baisser le transit de quartier de 20 % (17 % en v82) et les 13 rues de 16 % (11 % en v82)."
+ },
+ {
+  "v": "82.1",
+  "date": "2026-12-27",
+  "titre": "Voitures animées réparées",
+  "points": [
+   "Les voitures animées ne restent plus figées sur la carte avec les couleurs « Voitures des habitants » et « Origine des voitures ». Elles sont masquées, puis reviennent.",
+   "Changer de plan ou d'heure pendant ce temps ne les fait plus disparaître pour de bon.",
+   "Les voitures bleu-vert (en moins) restent visibles environ 8 secondes au lieu d'une, les roses (en plus) 12 secondes au lieu de 5.",
+   "« Revoir les changements », dans la légende, rejoue ces couleurs : la situation de départ, puis l'aménagement affiché.",
+   "Le calcul du trafic et les chiffres n'ont pas changé."
+  ]
+ },
+ {
+  "v": "82",
+  "date": "2026-12-27",
+  "titre": "La version pour la mairie",
+  "points": [
+   "« Partager » donne un lien vers le scénario affiché : la ville, le plan, les rues modifiées et le moment. Il ne contient jamais les adresses tapées.",
+   "Une fiche d'une page à imprimer : plan, carte, chiffres avec leur marge, rues modifiées et contreparties.",
+   "Les grands axes d'abord : la page montre l'évolution sur les grands axes, les rues collectrices et les petites rues, et dit si le plan va dans ce sens. Une hausse sur les grands axes n'est plus comptée comme un défaut.",
+   "Chaque « de X à Y voitures » a maintenant son pourcentage.",
+   "Commerces : plus aucun bilan en première page, bon ou mauvais. Le tableau complet est toujours dans l'onglet Commerces.",
+   "La solidité des 13 sens uniques est calculée, sur les mêmes 11 jeux d'hypothèses. Les 12 rues restent le plan affiché à l'ouverture.",
+   "Le calcul du trafic n'a pas changé."
+  ],
+  "correction": "Le guide, des fiches de sources et deux contrôles donnaient des chiffres anciens. Ils sont corrigés. Aucun seuil n'a été élargi : un contrôle qui échoue l'affiche, avec la raison."
+ },
+ {
+  "v": "81",
+  "date": "2026-12-27",
+  "titre": "CO2 et accidents potentiellement évités",
+  "points": [
+   "L'onglet Résultats estime le CO2 des voitures et les accidents corporels, pour chaque plan et chaque rue modifiée. La part due aux trajets supposés passer au vélo est donnée à part.",
+   "La première page n'annonce un gain que s'il est net et s'il tient sans aucun trajet supposé passer au vélo, au bus ou à la ligne 15. Aujourd'hui, aucun plan publié ne remplit ces conditions, et la page le dit.",
+   "Les rues où le risque d'accident pourrait augmenter sont listées avec leur trafic."
+  ],
+  "correction": "Modifier une rue à la main retirait d'office 1,2 % des trajets en voiture par rue, sans source. Ce retrait est supprimé. Exemple, rue des Cités fermée sans plan : les voitures dans la ville passent de -0,7 % (v80) à -0,1 % (v81). Les plans publiés ne changent pas."
+ },
+ {
+  "v": "80",
+  "date": "2026-12-27",
+  "titre": "Moins de voitures à l'heure de pointe",
+  "points": [
+   "Le modèle plaçait 8,5 % du trafic de la journée dans l'heure de pointe, sans source. Il utilise maintenant 7 %, d'après deux avenues d'Aubervilliers comptées sur la journée et étudiées à l'heure de pointe.",
+   "Le réglage sur les comptages, les trajets et tous les résultats ont été refaits. Les chiffres des versions précédentes ne doivent plus être cités.",
+   "Les plans sont les mêmes : les 12 rues restent celles montrées à l'ouverture.",
+   "La note de fiabilité et le modèle utilisent la même valeur, modifiable à un seul endroit."
+  ]
+ },
+ {
+  "v": "79",
+  "date": "2026-12-27",
+  "titre": "Une note de fiabilité par comptage",
+  "points": [
+   "Chaque point de comptage a une note : bonne, passable ou mauvaise. Elle compare le trafic du modèle au trafic compté, avec le GEH, l'indicateur des bureaux d'études.",
+   "Les vrais comptages et les volumes de l'étude Systra sont séparés. Les points gardés à part aussi.",
+   "La note s'affiche sur la fiche des rues concernées, et la liste complète dans l'onglet Comptages.",
+   "Le calcul du trafic n'a pas changé : tous les autres chiffres sont les mêmes."
+  ]
+ },
+ {
+  "v": "78",
+  "date": "2026-12-27",
+  "titre": "Ce que chaque plan apporte",
+  "points": [
+   "La première page dit d'abord combien de transit et de voitures en moins, avec la marge.",
+   "La journée en accéléré montre le transit évité, heure par heure et sur la journée entière.",
+   "Une baisse n'est annoncée que si elle est nette. Sinon la page le dit, ou annonce la hausse.",
+   "Le temps perdu, les durées de trajet et les contreparties sont au complet dans « Voir le détail ».",
+   "Le calcul du trafic n'a pas changé."
+  ]
+ },
+ {
+  "v": "77",
+  "date": "2026-12-27",
+  "titre": "Plus rapide, plus solide",
+  "points": [
+   "La page s'ouvre avec son premier résultat déjà prêt, et les changements se calculent plus vite.",
+   "Les voitures animées demandent moins d'effort au téléphone.",
+   "Téléphone tenu à l'horizontale : la carte ne disparaît plus. Elle est à gauche, la réponse à droite.",
+   "Corrigé : une erreur sur la fiche d'une rue après la présentation, et une longue attente en quittant la présentation.",
+   "Le calcul du trafic n'a pas changé : tous les chiffres sont les mêmes."
+  ]
+ },
+ {
+  "v": "76",
+  "date": "2026-12-27",
+  "titre": "La journée en accéléré",
+  "points": [
+   "Un curseur fait défiler les heures, de 6 h à 22 h, avec lecture automatique. Les bouchons, les voitures animées et le temps perdu suivent.",
+   "Chaque heure est recalculée avec les rues que vous avez modifiées, le plan et la situation choisis.",
+   "C'est un état moyen par heure. L'essai minute par minute, étendu à toute la ville, n'était pas assez fiable pour être montré.",
+   "Le trafic de chaque heure vient de comptages permanents de Paris, à moins de 3 km. Il est comparé aux horaires des bus dans l'onglet « La journée ».",
+   "Le calcul du trafic n'a pas changé."
+  ]
+ },
+ {
+  "v": "75",
+  "date": "2026-12-27",
+  "titre": "Et dans ma rue ? Tester mon trajet",
+  "points": [
+   "« Et dans ma rue ? » : tapez votre adresse, la carte y va et dit si votre rue devient plus calme ou plus chargée, avec les commerces et les écoles autour.",
+   "« Tester mon trajet » : d'une adresse à une autre, le trajet le plus rapide, bouchons compris, et le plus court, avant et après les changements.",
+   "Les deux se recalculent quand vous fermez une rue ou changez son sens.",
+   "Si le trajet sort de la ville, vous choisissez par quelle rue. Une sortie est conseillée.",
+   "Vos adresses restent dans la page : rien n'est envoyé ni enregistré.",
+   "Les commerces ont un nouveau symbole, une petite boutique carrée, pour ne plus les confondre avec les voitures animées.",
+   "Le bilan des commerces n'est chiffré sous la carte que si plus de commerces ont une rue plus calme que plus chargée. Sinon, un lien mène au tableau complet, toujours dans les détails.",
+   "Le calcul du trafic n'a pas changé."
+  ]
+ },
+ {
+  "v": "74",
+  "date": "2026-12-27",
+  "titre": "Circulation animée, rideau et présentation",
+  "points": [
+   "Des voitures animées roulent sur la carte : un point est une voiture du modèle. Quand vous fermez une rue ou changez son sens, elles disparaissent de la rue et s'ajoutent là où le trafic se reporte.",
+   "Un rideau à faire glisser compare la ville avec et sans l'aménagement.",
+   "Une présentation d'une minute, en six étapes.",
+   "Les rues qui se chargent le plus sont nommées sous la carte.",
+   "Deux variantes du plan de sens uniques : avec une boucle au carrefour André Karman / Écoles, et un plan de 13 rues qui évite les déviations du Département.",
+   "Le calcul du trafic n'a pas changé."
+  ]
+ },
+ {
+  "v": "73",
+  "date": "2026-12-27",
+  "titre": "Un trafic plus réaliste, des plans recalculés",
+  "points": [
+   "Chaque feu a son propre partage du vert. Une petite rue qui débouche sur une avenue laisse passer bien moins de voitures qu'avant.",
+   "La page part de la ville d'aujourd'hui, avec l'avenue de la République fermée par le chantier. On peut aussi choisir la traversée rouverte ou une fermeture définitive.",
+   "Tous les plans ont été cherchés de nouveau : 12 rues en sens unique, et deux plans à 15 et 35 filtres.",
+   "La page montre le temps perdu aux feux et l'effet sur la durée des bus.",
+   "Un plan qui modifie une rue de déviation prévue par le Département le signale.",
+   "L'effet sur les ventes des commerces n'est plus chiffré. La page compte les commerces dont la rue devient plus calme ou plus chargée.",
+   "Le tableau de solidité montre le résultat avec 9 jeux d'hypothèses, dont trois parts de conducteurs guidés par GPS."
+  ],
+  "correction": "Les baisses de transit des versions précédentes étaient trop optimistes. Avec des feux plus réalistes, les sens uniques donnent 17 % de transit en moins dans les rues de quartier, au lieu de 25 % en version 71."
+ },
+ {
+  "v": "72",
+  "date": "2026-12-26",
+  "titre": "Avancement du bouton « Actualiser »",
+  "points": [
+   "Une barre montre l'avancement du calcul et le temps restant.",
+   "Le plan et les chiffres sont ceux de la version 71."
+  ]
+ },
+ {
+  "v": "71",
+  "date": "2026-12-26",
+  "titre": "Plan de sens uniques corrigé",
+  "points": [
+   "Le plan passe de 19 à 17 rues.",
+   "La rue Paul Bert est fermée aux voitures dans le modèle, car une partie est piétonne depuis mars 2026.",
+   "Une rue très circulée ne peut plus entrer dans le plan de sens uniques."
+  ],
+  "correction": "La version 70 annonçait 29 % de transit en moins dans les rues de quartier. Ce chiffre était faux : le plan coupait le quai Adrien Agnés, un axe très circulé que le modèle sous-estimait. Le plan corrigé donnait 25 % de moins."
+ },
+ {
+  "v": "70",
+  "date": "2026-12-26",
+  "titre": "Ouverture sur les sens uniques",
+  "points": [
+   "La page s'ouvre sur un plan de sens uniques. Les filtres restent disponibles dans le menu.",
+   "Nouveau bouton « Actualiser », qui adapte le plan aux rues que vous modifiez.",
+   "Nouvelle carte des bouchons, et des calques à cumuler sur la carte."
+  ]
+ },
+ {
+  "v": "69",
+  "date": "2026-12-26",
+  "titre": "Files d'attente aux feux",
+  "points": [
+   "L'attente à un feu augmente avec le trafic, et une file trop longue bloque le carrefour précédent.",
+   "Les retards sont réglés sur les horaires de bus.",
+   "La page indique la durée d'un trajet et la part passée dans les bouchons."
+  ],
+  "correction": "Avant cette version, un feu coûtait toujours 12 secondes, quel que soit le trafic."
+ },
+ {
+  "v": "68",
+  "date": "2026-12-25",
+  "titre": "Deux nouveaux plans de filtres",
+  "points": [
+   "Un plan à 57 filtres et un plan léger à 20 filtres remplacent ceux à 74 et 26 filtres."
+  ]
+ },
+ {
+  "v": "67",
+  "date": "2026-12-25",
+  "titre": "Voitures des habitants mieux placées",
+  "points": [
+   "Chaque quartier a son nombre réel de voitures, d'après le recensement.",
+   "Nouvelle carte des voitures des habitants."
+  ],
+  "correction": "Avant cette version, environ un trajet sur quatre partait du mauvais quartier. Avec les trajets corrigés, le plan à 74 filtres passe de 41 % à 28 % de transit en moins."
+ },
+ {
+  "v": "66",
+  "date": "2026-12-25",
+  "titre": "Deux plans de filtres au choix",
+  "points": [
+   "Un plan plus léger, à 26 filtres, s'ajoute au plan complet.",
+   "La page montre combien d'habitants auraient plus ou moins de trafic autour de chez eux."
+  ]
+ },
+ {
+  "v": "65",
+  "date": "2026-12-25",
+  "titre": "Page plus rapide",
+  "points": [
+   "La page s'ouvre environ deux fois plus vite. Les résultats ne changent pas."
+  ]
+ },
+ {
+  "v": "64",
+  "date": "2026-12-25",
+  "titre": "Fermer une rue",
+  "points": [
+   "On peut fermer une rue pour des travaux, un marché ou un accident.",
+   "La page signale les lignes de bus à dévier et les endroits qui ne sont plus accessibles."
+  ]
+ },
+ {
+  "v": "63",
+  "date": "2026-12-25",
+  "titre": "Gains et contreparties",
+  "points": [
+   "Un bilan montre ce qui s'améliore et ce qui se dégrade avec chaque aménagement.",
+   "Nouvelle carte de l'origine des voitures."
+  ]
+ },
+ {
+  "v": "62",
+  "date": "2026-12-25",
+  "titre": "Voitures des autres villes",
+  "points": [
+   "Les trajets de 1 422 communes vers ou à travers la ville sont pris en compte.",
+   "Les grands axes voisins, comme l'A1 et l'A86, réagissent au trafic renvoyé."
+  ],
+  "correction": "Avec ces trajets, les 74 filtres passent de 56 % à 41 % de transit en moins."
+ },
+ {
+  "v": "61",
+  "date": "2026-12-25",
+  "titre": "Filtres par quartier et vraies lignes de bus",
+  "points": [
+   "Les filtres sont placés quartier par quartier, pour fermer les raccourcis entre deux grands axes.",
+   "58 lignes de bus sont chargées."
+  ],
+  "correction": "Dans les versions 55 à 60, la liste des bus était vide. Certains filtres coupaient des lignes de bus sans que la page le signale."
+ },
+ {
+  "v": "60",
+  "date": "2026-12-25",
+  "titre": "Commerces",
+  "points": [
+   "837 commerces apparaissent sur la carte, avec une estimation de l'effet sur leurs ventes. Cette estimation a été retirée en version 73."
+  ]
+ },
+ {
+  "v": "59",
+  "date": "2026-12-25",
+  "titre": "Nouvelle page",
+  "points": [
+   "L'interface est refaite : une question à compléter, une carte, trois chiffres."
+  ]
+ },
+ {
+  "v": "58",
+  "date": "2026-12-25",
+  "titre": "Temps de trajet comparés à trajets identiques",
+  "points": [
+   "Trois niveaux d'hypothèse pour les trajets faits à vélo ou en trottinette au lieu de la voiture."
+  ],
+  "correction": "Avant cette version, la durée moyenne semblait baisser quand les trajets longs passaient au vélo, sans que personne ne roule plus vite."
+ },
+ {
+  "v": "57",
+  "date": "2026-12-25",
+  "titre": "Trafic réglé sur des comptages",
+  "points": [
+   "Le trafic vient des données de l'Insee et de comptages réels sur trois grands axes.",
+   "Chaque chiffre porte une couleur de fiabilité."
+  ],
+  "correction": "Avec ce trafic plus réaliste, les effets annoncés avant la version 57 ne tiennent plus."
+ }
+]
