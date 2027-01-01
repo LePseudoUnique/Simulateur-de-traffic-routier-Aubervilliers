@@ -1,0 +1,123 @@
+[
+  {
+    "axe": "Avenue Jean-Jaurès (RD932)",
+    "statut": "mesuré",
+    "valeur_veh_jour": 19400,
+    "sens": "deux sens (nord 10448 + sud 8988, jour ouvré)",
+    "source": "DRIEAT, Trafic routier moyen journalier en Île-de-France 2022-2024, postes 103-104 (RN2), CSV comptages-drieat-2022-2024-aubervilliers.csv",
+    "date": "2024-11-18/2024-11-24",
+    "methode": "Comptage directionnel, 7 jours",
+    "incertitude": "Faible sur la semaine comptée ; représentativité annuelle non établie ; ~4,7 % PL ; TMJ 10252 + 8985 ; sous les ordres de grandeur publics 25000-40000",
+    "prochaine_source": ""
+  },
+  {
+    "axe": "Avenue de la République (RD20)",
+    "statut": "mesuré",
+    "valeur_veh_jour": 13800,
+    "sens": "non précisé",
+    "source": "Fiches sources du simulateur ; aucun comptage public retrouvé",
+    "date": "2022-10",
+    "methode": "Comptage",
+    "incertitude": "Écart non résolu : 13800 véh/j dans les fiches, 11900 véh/j affichés sur le site ; fourchette Département 10000-15000 véh/j sans année, sens ni méthode",
+    "prochaine_source": "Département de la Seine-Saint-Denis (comptage d'origine, demande de données)"
+  },
+  {
+    "axe": "Rue du Landy (RD20)",
+    "statut": "manquant",
+    "valeur_veh_jour": null,
+    "sens": "",
+    "source": "Aucun point DRIEAT sur RD20 ; comptages après réouverture du 19 déc. 2026 introuvables publiquement au 1er janv. 2027",
+    "date": "",
+    "methode": "",
+    "incertitude": "Totale sur l'effet de la remise en double sens ; fourchette presse 10000-15000 véh/j avant travaux, méthode non établie, à ne pas utiliser comme mesure",
+    "prochaine_source": "Département de la Seine-Saint-Denis (capteurs et comptages directionnels, transmis à la demande) ; comptage terrain après le 8 janv. 2027"
+  },
+  {
+    "axe": "Avenue Victor-Hugo (RD901)",
+    "statut": "mesuré",
+    "valeur_veh_jour": null,
+    "sens": "non précisé",
+    "source": "Fiches sources du simulateur (comptage réel parmi les 6 de calage) ; aucun comptage public récent retrouvé, aucun point DRIEAT sur RD901",
+    "date": "2022-2024",
+    "methode": "Comptage",
+    "incertitude": "Valeur et date exactes non relues dans les fiches le 1er janv. 2027 ; précédent 2022 : une voie par sens, 700 m de pistes",
+    "prochaine_source": "Relire la fiche source du simulateur ; Département de la Seine-Saint-Denis"
+  },
+  {
+    "axe": "Quais du canal",
+    "statut": "manquant",
+    "valeur_veh_jour": null,
+    "sens": "",
+    "source": "Aucun point DRIEAT",
+    "date": "",
+    "methode": "Estimé via cartes Systra ±15 % dans le modèle",
+    "incertitude": "±15 % au mieux, non vérifiée",
+    "prochaine_source": "Département de la Seine-Saint-Denis ; modèle EGIS 2022 du prolongement du T8"
+  },
+  {
+    "axe": "Boulevard Félix-Faure",
+    "statut": "manquant",
+    "valeur_veh_jour": null,
+    "sens": "",
+    "source": "Aucun point DRIEAT",
+    "date": "",
+    "methode": "Estimé via cartes Systra ±15 % dans le modèle",
+    "incertitude": "±15 % au mieux, non vérifiée",
+    "prochaine_source": "Département de la Seine-Saint-Denis ; modèle EGIS 2022 du prolongement du T8"
+  },
+  {
+    "axe": "Avenue Anatole-France",
+    "statut": "manquant",
+    "valeur_veh_jour": null,
+    "sens": "",
+    "source": "Aucune source publique retrouvée",
+    "date": "",
+    "methode": "Estimé via cartes Systra ±15 % dans le modèle",
+    "incertitude": "±15 % au mieux, non vérifiée",
+    "prochaine_source": "Département de la Seine-Saint-Denis ; modèle EGIS 2022 du prolongement du T8"
+  },
+  {
+    "axe": "Rues de quartier (plans Léger 6 / Modéré 12 / Ambitieux 20)",
+    "statut": "manquant",
+    "valeur_veh_jour": null,
+    "sens": "",
+    "source": "Aucune rue de quartier comptée directement ; flux « Ma rue » = estimations du modèle",
+    "date": "",
+    "methode": "Modèle calé sur 3 avenues + cartes Systra",
+    "incertitude": "Non quantifiée rue par rue ; incertitudes ± affichées dans le simulateur (ex. Modéré −20 % ±6,3 en pointe, test du 28 déc. 2026)",
+    "prochaine_source": "TomTom Traffic Stats via MOVE (vérifier droit de conserver et publier avant activation) ; comptages ponctuels Ville / Plaine Commune"
+  },
+  {
+    "axe": "Transit total Aubervilliers",
+    "statut": "estimé",
+    "valeur_veh_jour": 27000,
+    "sens": "tous sens",
+    "source": "Modèle du simulateur",
+    "date": "2026",
+    "methode": "Affectation sur demande INSEE calée",
+    "incertitude": "Non mesurée ; diagnostic PLM 2021 (MRAe 28 fév. 2024) : 41 % des VL et 61 % des PL en transit à l'échelle Plaine Commune, pas un comptage d'Aubervilliers",
+    "prochaine_source": "Étude Systra de l'accord-cadre départemental 202193as0067 (livrable non public, demande au Département)"
+  },
+  {
+    "axe": "Périphérique sud / A1 / A86 (cadre)",
+    "statut": "mesuré",
+    "valeur_veh_jour": null,
+    "sens": "par sens",
+    "source": "DRIEAT 2022-2024 (VDP, DIRIF), CSV comptages-drieat-2022-2024-aubervilliers.csv",
+    "date": "2023",
+    "methode": "Capteurs permanents",
+    "incertitude": "Faible ; fourchettes : BP segments Aubervilliers ~85000-106000 véh/j par sens, A1 ~40000-96000, A86 ~34000-94000 ; contexte, pas des axes du simulateur",
+    "prochaine_source": ""
+  },
+  {
+    "axe": "Bus (10 lignes : 35, 139, 150, 152, 153, 170, 173, 239, 302, 330)",
+    "statut": "manquant",
+    "valeur_veh_jour": null,
+    "sens": "",
+    "source": "API PRIM « Prochains passages — requête ligne » ; collecte arrêtée, 401 depuis le 29 déc. 2026, aucun CSV produit",
+    "date": "",
+    "methode": "SIRI Lite, 5 h-23 h prévu",
+    "incertitude": "Vitesse bus = signal de congestion, pas mesure du trafic automobile",
+    "prochaine_source": "Reconnexion de la clé PRIM par Léo, puis reprise de l'archivage"
+  }
+]
