@@ -2,7 +2,7 @@
 
 Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circulation : sens uniques, filtres, fermetures, travaux. Les chiffres sont des ordres de grandeur issus d'un modèle.
 
-`index.html` ouvre la dernière version, la **v104**. Ce qu'elle change et ses limites : [notes de la v104](versions/v104/LISEZMOI.md).
+`index.html` ouvre la dernière version, la **v105**. Ce qu'elle change et ses limites : [notes de la v105](versions/v105/LISEZMOI.md).
 
 ## Où trouver quoi
 
@@ -17,14 +17,15 @@ Le site public reprend toutes les pages, mais pas les fichiers de travail des ve
 
 ## Sources et méthodes
 
-- **Toutes les sources** : [registre des sources](versions/v104/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
-- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v104](versions/v104).
-- **Fiabilité** : [audit de la v92](versions/v104/audit_v92.md), [rapport de validation et de robustesse](versions/v104/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v104/hypotheses_et_limites.md), [données manquantes](versions/v104/donnees_manquantes.md).
-- **Influence de chaque source** : [méthode et résultats](versions/v104/methode_influence_sources.md), [tous les chiffres](versions/v104/influence_sources.csv).
-- **Place à végétaliser** : [méthode, sources et limites](versions/v104/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v104/calcul/largeurs_rues.csv), [règles de plantation](versions/v104/calcul/regles_plantation.json).
-- **CO2 absorbé par des arbres** : [méthode, sources et limites](versions/v104/methode_co2_arbres.md), [valeurs du calcul](versions/v104/calcul/carbone_arbres.json).
-- **Bus animés en direct** : [méthode, contrôles et limites](versions/v104/methode_bus_animes.md), [installer le relais](versions/v104/relais/INSTALLATION.md).
-- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v104/calcul/audit_qualite_donnees.txt).
+- **Toutes les sources** : [registre des sources](versions/v105/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
+- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v105](versions/v105).
+- **Fiabilité** : [audit de la v92](versions/v105/audit_v92.md), [rapport de validation et de robustesse](versions/v105/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v105/hypotheses_et_limites.md), [données manquantes](versions/v105/donnees_manquantes.md).
+- **Influence de chaque source** : [méthode et résultats](versions/v105/methode_influence_sources.md), [tous les chiffres](versions/v105/influence_sources.csv).
+- **Place à végétaliser** : [méthode, sources et limites](versions/v105/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v105/calcul/largeurs_rues.csv), [règles de plantation](versions/v105/calcul/regles_plantation.json).
+- **CO2 absorbé par des arbres** : [méthode, sources et limites](versions/v105/methode_co2_arbres.md), [valeurs du calcul](versions/v105/calcul/carbone_arbres.json).
+- **Bus animés en direct** : [méthode, contrôles et limites](versions/v105/methode_bus_animes.md), [installer le relais](versions/v105/relais/INSTALLATION.md).
+- **Travaux datés** : [règle, sources et limites](versions/v105/methode_travaux_dates.md), [tableau des chantiers](versions/v105/calcul/travaux.csv).
+- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v105/calcul/audit_qualite_donnees.txt).
 
 Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs d'OpenStreetMap, licence ODbL), d'Île-de-France Mobilités, de la Base Adresse Nationale, de la base des accidents BAAC, du Département de la Seine-Saint-Denis, de la DRIEAT et de la Ville de Paris. Chaque donnée garde la licence de sa source. Les horaires et tracés de bus (`sources/bus/bus_animes.json`) contiennent des informations de « Réseaux urbains et interurbains d'Île-de-France Mobilités », sous Licence Mobilités.
 
@@ -32,6 +33,7 @@ Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs 
 
 | Version | Page | Notes |
 |---|---|---|
+| v105 | [simulateur_v105.html](versions/v105/simulateur_v105.html) | [notes](versions/v105/LISEZMOI.md) |
 | v104 | [simulateur_v104.html](versions/v104/simulateur_v104.html) | [notes](versions/v104/LISEZMOI.md) |
 | v103 | [simulateur_v103.html](versions/v103/simulateur_v103.html) | [notes](versions/v103/LISEZMOI.md) |
 | v102 | [simulateur_v102.html](versions/v102/simulateur_v102.html) | [notes](versions/v102/LISEZMOI.md) |
