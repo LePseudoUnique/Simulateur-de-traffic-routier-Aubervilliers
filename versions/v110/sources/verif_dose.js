@@ -1,0 +1,5 @@
+/* Les positions extrêmes des curseurs redonnent les plans publiés. node verif_dose.js donnees_page.json moteur.js */
+const fs=require('fs'),ET=require('./etats.js'),OPT=require('./optim.js'),DOSE=require('./dosage.js'),d=JSON.parse(fs.readFileSync(process.argv[2])),F=new Function(fs.readFileSync(process.argv[3],'utf8')+';return createTrafficEngine')();
+const S=ET.sim(d.sim,d.sim.situations.aujourdhui),v=d.variantes.liste[0],f=b=>[b.ev.vkmTrQuartiers,b.ev.times[3],b.ev.vehCommuneH].map(x=>x.toFixed(6)).join(' ');
+for(const[sc,p]of[[1,[12,0,0]],[2,[0,7,0]],[3,[0,7,2]]]){const M=F(S,d.cat.length,{page:true});M.poserPlan(1,v.brins||null,null);const a=f(M.simulate(sc,'peak',[],false,false,false,'symetrique','central'));const pl=DOSE.plan(S,d.dose,OPT,{su:p[0],fi:p[1],v20:p[2]});M.poserDose(1,pl);const b=f(M.simulate(1,'peak',[],false,false,false,'symetrique','central'));console.log(sc,a===b?'IDENTIQUE':'DIFFERENT',a,'|',b,'| sauté',pl.saute.join(),pl.parts.join())}
+console.log('mélange complet, rues non posées :',DOSE.plan(S,d.dose,OPT,{su:12,fi:7,v20:2}).saute.join(', ')||'aucune');
