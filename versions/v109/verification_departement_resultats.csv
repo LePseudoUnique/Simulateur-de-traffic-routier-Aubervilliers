@@ -1,0 +1,19 @@
+﻿id;lieu;carte_veh_par_jour;poids_lourds;annee;carte_par_heure;modele_par_heure;ecart_pct;sens_du_modele;remarque
+D01;Avenue de la République, du centre à la rue Henri-Barbusse;11235;810;2022;786;820;4;2;
+D02;Avenue de la République, de la rue Henri-Barbusse à l’avenue Jean-Jaurès;13475;725;2022;943;641;-32;2;
+D03;Avenue Jean-Jaurès, de la République à la rue Danielle-Casanova;28450;3350;2021;1992;1302;-35;2;Écart non expliqué : le comptage de 2024 au même endroit donne 19 237 véhicules par jour.
+D04;Avenue Jean-Jaurès, au nord de la rue Danielle-Casanova;19485;1010;2022;1364;1883;38;2;
+D05;Avenue Victor-Hugo, au sud du centre;13085;835;2022;916;804;-12;2;
+D06;Avenue du Président-Roosevelt;13950;900;2022;977;867;-11;2;
+D07;Rue de Saint-Denis;17255;755;2022;1208;1110;-8;2;
+D08;Rue du Landy, entre le canal et le boulevard Félix-Faure;13305;880;2022;931;469;-50;2;
+D09;Quai Adrien-Agnès;12055;755;2022;844;507;-40;2;
+D10;Rue Charles-Tillon et rue Raspail, au sud de l’A86;14889;;2022;1042;522;-50;4;
+D11;Rue Henri-Barbusse;5270;195;2022;369;141;-62;2;
+D12;Rue Danielle-Casanova, partie est;7720;570;2022;540;648;20;2;
+D13;Rue Danielle-Casanova, partie ouest;7555;630;2022;529;577;9;2;
+D14;Rue de Crèvecœur, à l’est du boulevard Anatole-France;7520;295;2022;526;776;48;2;
+D15;Rue de Crèvecœur, entre la rue de Saint-Denis et le boulevard Anatole-France;1800;75;2022;126;249;98;2;Écart non expliqué : l’étude Systra lit environ 840 voitures par heure dans les deux sens.
+D16;Boulevard Félix-Faure, partie nord;6565;340;2022;460;41;-91;2;
+D17;Quai Lucien-Lefranc;11255;905;2022;788;501;-36;2;
+D18;Avenue de la Division-Leclerc;7775;350;2023;544;598;10;2;Confirme le comptage de 2023 déjà utilisé.

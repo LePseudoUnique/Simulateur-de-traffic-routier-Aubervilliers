@@ -1,0 +1,39 @@
+﻿actif;id;lieu;par_jour;poids_lourds;annee;remarque;rue;lat;lon;cap
+1;D01;Avenue de la République, du centre à la rue Henri-Barbusse;11235;810;2022;;Avenue de la République;48.90928;2.38652;147
+1;D01;Avenue de la République, du centre à la rue Henri-Barbusse;11235;810;2022;;Avenue de la République;48.90928;2.38652;327
+1;D02;Avenue de la République, de la rue Henri-Barbusse à l’avenue Jean-Jaurès;13475;725;2022;;Avenue de la République;48.90555;2.39018;327
+1;D02;Avenue de la République, de la rue Henri-Barbusse à l’avenue Jean-Jaurès;13475;725;2022;;Avenue de la République;48.90555;2.39018;147
+1;D03;Avenue Jean-Jaurès, de la République à la rue Danielle-Casanova;28450;3350;2021;Écart non expliqué : le comptage de 2024 au même endroit donne 19 237 véhicules par jour.;Avenue Jean Jaurès;48.90865;2.39756;215
+1;D03;Avenue Jean-Jaurès, de la République à la rue Danielle-Casanova;28450;3350;2021;Écart non expliqué : le comptage de 2024 au même endroit donne 19 237 véhicules par jour.;Avenue Jean Jaurès;48.90865;2.39756;35
+1;D04;Avenue Jean-Jaurès, au nord de la rue Danielle-Casanova;19485;1010;2022;;Avenue Jean Jaurès;48.916;2.405;36
+1;D04;Avenue Jean-Jaurès, au nord de la rue Danielle-Casanova;19485;1010;2022;;Avenue Jean Jaurès;48.916;2.405;216
+1;D05;Avenue Victor-Hugo, au sud du centre;13085;835;2022;;Avenue Victor Hugo;48.91283;2.38016;19
+1;D05;Avenue Victor-Hugo, au sud du centre;13085;835;2022;;Avenue Victor Hugo;48.91283;2.38016;199
+1;D06;Avenue du Président-Roosevelt;13950;900;2022;;Avenue du Président Roosevelt;48.91583;2.38055;336
+1;D06;Avenue du Président-Roosevelt;13950;900;2022;;Avenue du Président Roosevelt;48.91583;2.38055;156
+1;D07;Rue de Saint-Denis;17255;755;2022;;Rue de Saint-Denis;48.92034;2.3775;158
+1;D07;Rue de Saint-Denis;17255;755;2022;;Rue de Saint-Denis;48.92034;2.3775;338
+1;D08;Rue du Landy, entre le canal et le boulevard Félix-Faure;13305;880;2022;;Rue du Landy;48.91525;2.37341;271
+1;D08;Rue du Landy, entre le canal et le boulevard Félix-Faure;13305;880;2022;;Rue du Landy;48.91525;2.37341;91
+1;D09;Quai Adrien-Agnès;12055;755;2022;;Quai Adrien Agnés;48.91717;2.37007;158
+1;D09;Quai Adrien-Agnès;12055;755;2022;;Quai Adrien Agnés;48.91717;2.37007;338
+1;D10;Rue Charles-Tillon et rue Raspail, au sud de l’A86;14889;;2022;;Rue Charles Tillon;48.9212;2.39425;15
+1;D10;Rue Charles-Tillon et rue Raspail, au sud de l’A86;14889;;2022;;Rue Charles Tillon;48.9212;2.39425;195
+1;D10;Rue Charles-Tillon et rue Raspail, au sud de l’A86;14889;;2022;;Rue Raspail;48.92198;2.39457;196
+1;D10;Rue Charles-Tillon et rue Raspail, au sud de l’A86;14889;;2022;;Rue Raspail;48.92198;2.39457;16
+1;D11;Rue Henri-Barbusse;5270;195;2022;;Rue Henri Barbusse;48.91;2.391;0
+1;D11;Rue Henri-Barbusse;5270;195;2022;;Rue Henri Barbusse;48.91;2.391;180
+1;D12;Rue Danielle-Casanova, partie est;7720;570;2022;;Rue Danielle Casanova;48.91568;2.39946;297
+1;D12;Rue Danielle-Casanova, partie est;7720;570;2022;;Rue Danielle Casanova;48.91568;2.39946;117
+1;D13;Rue Danielle-Casanova, partie ouest;7555;630;2022;;Rue Danielle Casanova;48.91873;2.39145;283
+1;D13;Rue Danielle-Casanova, partie ouest;7555;630;2022;;Rue Danielle Casanova;48.91873;2.39145;103
+1;D14;Rue de Crèvecœur, à l’est du boulevard Anatole-France;7520;295;2022;;Rue de Crèvecœur;48.91931;2.38527;273
+1;D14;Rue de Crèvecœur, à l’est du boulevard Anatole-France;7520;295;2022;;Rue de Crèvecœur;48.91931;2.38527;93
+1;D15;Rue de Crèvecœur, entre la rue de Saint-Denis et le boulevard Anatole-France;1800;75;2022;Écart non expliqué : l’étude Systra lit environ 840 voitures par heure dans les deux sens.;Rue de Crèvecœur;48.91953;2.38203;98
+1;D15;Rue de Crèvecœur, entre la rue de Saint-Denis et le boulevard Anatole-France;1800;75;2022;Écart non expliqué : l’étude Systra lit environ 840 voitures par heure dans les deux sens.;Rue de Crèvecœur;48.9197;2.38052;280
+1;D16;Boulevard Félix-Faure, partie nord;6565;340;2022;;Boulevard Félix Faure;48.9116;2.3757;340
+1;D16;Boulevard Félix-Faure, partie nord;6565;340;2022;;Boulevard Félix Faure;48.9116;2.3757;160
+1;D17;Quai Lucien-Lefranc;11255;905;2022;;Quai Lucien Lefranc;48.90942;2.37487;338
+1;D17;Quai Lucien-Lefranc;11255;905;2022;;Quai Lucien Lefranc;48.90942;2.37487;158
+1;D18;Avenue de la Division-Leclerc;7775;350;2023;Confirme le comptage de 2023 déjà utilisé.;Avenue de la Division Leclerc;48.91036;2.41474;126
+1;D18;Avenue de la Division-Leclerc;7775;350;2023;Confirme le comptage de 2023 déjà utilisé.;Avenue de la Division Leclerc;48.91043;2.41481;306

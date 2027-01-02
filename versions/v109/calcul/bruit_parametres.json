@@ -1,0 +1,48 @@
+{
+ "note": "Estimation du bruit du trafic. Modifier une valeur ici, puis relancer sources/construire.sh (et d'abord sources/bruit/geometrie.py si la hauteur, le recul, la portée, l'absorption ou le jour des bus changent). Aucun niveau de bruit n'est écrit à la main : tout se calcule à partir du trafic du modèle.",
+ "niveaux": [
+  {"des": 0, "nom": "Peu de bruit", "court": "moins de 53 dB", "couleur": "--stbig", "trait": 2.2},
+  {"des": 53, "nom": "Modéré", "court": "de 53 à 60 dB", "couleur": "--b1", "trait": 4},
+  {"des": 60, "nom": "Fort", "court": "de 60 à 68 dB", "couleur": "--b2", "trait": 5.5},
+  {"des": 68, "nom": "Très fort", "court": "68 dB ou plus", "couleur": "--b3", "trait": 7}
+ ],
+ "niveaux_note": "53 dB : niveau à ne pas dépasser selon l'Organisation mondiale de la santé. 68 dB : valeur limite française pour les routes. 60 dB : choix de ce projet, à mi-chemin, sans valeur officielle.",
+ "plancher_db": 45,
+ "plancher_note": "Sous 45 dB, le bruit du trafic se perd dans les autres bruits de la ville : la page écrit « moins de 45 dB ». C'est aussi la tranche la plus basse de la carte officielle.",
+ "seuil_conseil": 53,
+ "seuil_limite": 68,
+ "ecart_visible_db": 1,
+ "ecart_net_db": 3,
+ "ecart_note": "Un écart de 3 dB correspond à deux fois plus ou deux fois moins de voitures, à la même vitesse. C'est le plus petit écart que l'oreille perçoit. Sous 1 dB (choix de ce projet), rien n'est affiché.",
+ "ponderation_A": [-26.2, -16.1, -8.6, -3.2, 0, 1.2, 1.0, -1.1],
+ "emission": {
+  "1": {"nom": "Voitures et camionnettes", "AR": [79.7, 85.7, 84.5, 90.2, 97.3, 93.9, 84.1, 74.3], "BR": [30.0, 41.5, 38.9, 25.7, 32.5, 37.2, 39.0, 40.0], "AP": [94.5, 89.2, 88.0, 85.9, 84.2, 86.9, 83.3, 76.1], "BP": [-1.3, 7.2, 7.7, 8.0, 8.0, 8.0, 8.0, 8.0]},
+  "2": {"nom": "Camions moyens et bus", "AR": [84.0, 88.7, 91.5, 96.7, 97.4, 90.9, 83.8, 80.5], "BR": [30.0, 35.8, 32.6, 23.8, 30.1, 36.2, 38.3, 40.1], "AP": [101.0, 96.5, 98.8, 96.8, 98.6, 95.2, 88.8, 82.7], "BP": [-1.9, 4.7, 6.4, 6.5, 6.5, 6.5, 6.5, 6.5]},
+  "4b": {"nom": "Motos et scooters", "AP": [95.0, 97.2, 92.7, 92.9, 94.7, 93.2, 90.1, 86.5], "BP": [3.2, 5.9, 11.9, 11.6, 11.5, 12.6, 11.1, 12.0]}
+ },
+ "emission_note": "Coefficients de la méthode européenne CNOSSOS-EU, tableau F-1, par bande de fréquence de 63 à 8 000 Hz. Vitesse de référence : 70 km/h. La méthode vaut de 20 à 130 km/h.",
+ "composition": {"1": 0.7676, "2": 0.0353, "4b": 0.1971},
+ "composition_note": "Part de chaque famille de véhicules, hors bus en ligne. Comptage de la Ville de Paris, boulevard Ney vers la porte d'Aubervilliers, du 15 au 17 novembre 2022 : voitures 48,47 %, taxis 4,23 %, camionnettes 23,21 %, deux-roues motorisés 19,49 %, camions 2,89 %, autocars 0,60 %, bus 1,12 %. Appliquée à toutes les rues, faute de comptage à Aubervilliers.",
+ "periodes": [
+  {"nom": "jour", "de": 6, "a": 18, "part": 0.59, "penalite": 0},
+  {"nom": "soir", "de": 18, "a": 22, "part": 0.205, "penalite": 5},
+  {"nom": "nuit", "de": 22, "a": 6, "part": 0.205, "penalite": 10}
+ ],
+ "periodes_note": "Part du trafic de la journée : comptages permanents de la Ville de Paris, 55 séries à moins de 3 km d'Aubervilliers, novembre et décembre 2026. Le soir est majoré de 5 dB et la nuit de 10 dB : c'est la définition européenne de l'indicateur Lden.",
+ "bus": {"categorie": "2", "vitesse_max": 30, "jour": "2027-01-12"},
+ "bus_note": "Passages de bus de chaque rue selon les horaires d'Île-de-France Mobilités, un mardi. Ils ne changent pas avec le plan. Bus comptés comme des camions moyens.",
+ "propagation": {"hauteur_m": 4, "recul_m": 2, "portee_m": 150, "pas_source_m": 8, "pas_facade_m": 10, "facade_max_m": 40, "absorption_facade": 0.2, "sans_facade_m": 10},
+ "propagation_note": "Niveau à 4 m de haut et 2 m devant les façades, comme les cartes officielles. Le bruit des rues voisines compte jusqu'à 150 m s'il n'y a pas de bâtiment entre les deux. Une réflexion sur la façade d'en face, qui absorbe 20 % du bruit. Sans façade à moins de 40 m : niveau à 10 m de l'axe.",
+ "population_officielle": {"annee": 2022, "habitants": 85984, "au_dessus_conseil": 71522, "au_dessus_limite": 7540},
+ "sources": [
+  {"texte": "Méthode de calcul CNOSSOS-EU et coefficients de chaque famille de véhicules", "titre": "Arrêté du 23 décembre 2021, qui reprend la directive 2021/1226", "url": "https://aida.ineris.fr/node/39858"},
+  {"texte": "Valeur limite de 68 dB (Lden) pour les routes, habitations, écoles et établissements de santé", "titre": "Arrêté du 4 avril 2006 consolidé, article 7", "url": "https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/pdf/2021_10_01-arrete_2006_04_04_consolide.pdf"},
+  {"texte": "Conseil de rester sous 53 dB (Lden) pour le bruit des routes", "titre": "Lignes directrices 2018 de l'Organisation mondiale de la santé, présentées par Bruitparif", "url": "https://www.bruitparif.fr/pages/Actualites/2018-10-12%20L%27OMS%20publie%20son%20dernier%20rapport%20sur%20le%20bruit%20dans%20l%27environnement/3%20Communiqu%C3%A9%20de%20presse%20Bruitparif%20-%20Effets%20sanitaires%20du%20bruit%20dans%20l%27environnement,%20l%27OMS%20revoit%20ses%20exigences%20%C3%A0%20la%20hausse.pdf"},
+  {"texte": "Deux fois moins de trafic à la même vitesse : 3 dB de moins, à peine perceptible. 10 % de moins : 0,5 dB", "titre": "Bruitparif, « Maîtriser le trafic »", "url": "https://bruitparif.fr/pages/En-tete/600%20Vous%20accompagner/700%20Agir%20contre%20le%20bruit/900%20Bruit%20du%20trafic%20routier/600%20Les%20moyens%20de%20lutte%20contre%20le%20bruit%20routier/880%20Lutter%20contre%20le%20bruit%20routier%20-%20Ma%C3%AEtriser%20le%20trafic.pdf"},
+  {"texte": "Carte officielle du bruit routier, 2022, toutes les rues, et nombre d'habitants exposés. Sert à comparer, jamais à régler le calcul", "titre": "Bruitparif, http://carto.bruitparif.fr, Licence Ouverte 2.0", "url": "https://www.bruitparif.fr/licence-ouverte/"},
+  {"texte": "Part des voitures, camionnettes, deux-roues et camions", "titre": "Ville de Paris, compositions du trafic, boulevard Ney, novembre 2022", "url": "https://opendata.paris.fr/explore/dataset/compositions-du-trafic/"},
+  {"texte": "Part du trafic le jour, le soir et la nuit", "titre": "Ville de Paris, comptages routiers permanents (ODbL)", "url": "https://opendata.paris.fr/explore/dataset/comptages-routiers-permanents/"},
+  {"texte": "Position des façades", "titre": "IGN, BD TOPO (Licence Ouverte 2.0)", "url": "https://geoservices.ign.fr/bdtopo"},
+  {"texte": "Passages de bus", "titre": "Île-de-France Mobilités, horaires GTFS", "url": "https://prim.iledefrance-mobilites.fr"}
+ ]
+}

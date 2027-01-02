@@ -1,0 +1,63 @@
+Contrôles automatiques, version 109. Fichier écrit par sources/registres.py, comme l'onglet « Réglages et contrôles ».
+
+Le calcul est-il cohérent ? 17 sur 18
+[Réussi] I61_TRAVERSEES : S2/S3 : aucun trajet par les rues locales des 7 quartiers traités ne relie deux axes différents (v73)
+    Couples de carrefours reliés par une traversée : S0 233, S1 175, S2 0, S3 0.
+[Réussi] I61_BUS : Lignes de bus chargées et respectées par les sens uniques de S1 (v61)
+    1111 arêtes parcourues par un bus ; 0 sens unique de S1 sur ces rues ; les filtres de S2 laissent passer les bus.
+[Réussi] I01_CONNEXITE : Forte connexité & couverture des 4 scénarios (S0..S3)
+    Carrefours du réseau complet devenus inaccessibles en voiture : S0 à S3 = [0, 0, 0, 0].
+[Réussi] I02_SUPERBLOCKS : Proportionnalité des mailles Est-Canal (Lambert-93)
+    21 mailles (429 ha cumulés, min=15.0 ha, max=32.8 ha).
+[Réussi] I03_OD_ROUTABILITE : Routabilité à 100 % des paires Origine-Destination (traversée rouverte)
+    transit_pur: 490/490, echange_sortant: 200/200, echange_entrant: 200/200, interne: 608/608
+[Réussi] I04_CONSERVATION_FLUX : Conservation des débits (voirie commune <= réseau régional)
+    S0 pointe : réseau=8991 véh/h, voirie urbaine=8018 véh/h, locaux=6888 véh/h.
+[Réussi] I05_LOI_DE_LITTLE : Cohérence Loi de Little (parcours urbain / stock simultané = vitesse moyenne)
+    S0 pointe : 10650 km cumulés/h / 894.7 véh. simultanés = 11.9 km/h.
+[Réussi] I06_COHERENCE_PONDERATION : Exactitude comptable des moyennes pondérées tous-motifs
+    Tous flux recomposé = 1951.51 s vs 1951.51 s ; synthèse locale = 1733.16 s vs 1733.16 s.
+[Réussi] I07_PARAM_OFFRE_BUS_RD20 : Conformité paramétrique des constantes bus RD 20 injectées (SRC-17, non observé)
+    Paramétrage interne ~612 bus/j (seuil programme CD93 > 600) ; temps bus 4C->Mairie S0 pointe = 692 s (contrôle de paramétrage, non une validation terrain).
+[Réussi] I08_INTEGRITE_FRONTIERES : Absence de confusion estimation/mesure aux portes & isolement A86
+    56 brins frontières dont 2 brin(s) A86 isolés ; zéro estimation maquillée en comptage.
+[Réussi] I09_EQUILIBRE_WARDROP : Absence d'accélération artificielle du transit par sur-évaporation (Wardrop)
+    Mode Wardrop = 'symetrique' (transit hors pointe S0=1590.0 s -> S2=1597.6 s).
+[Réussi] I10_EQUILIBRE_PORTES : Équilibre aller/retour des grandes portes urbaines (anti-couture)
+    40 portes regroupées sans déséquilibre primaire.
+[Réussi] I11_TRACABILITE_SOURCES : Chaque source est documentée (41 fiches)
+    41 fiches complètes dans la page « Sources » : 17 de données officielles, 4 d'OpenStreetMap et d'API, 20 d'hypothèses du modèle.
+[Réussi] I13_BORNES_REPORT_MODAL : Bornes physiques du report modal (M15 <= 12 % GPE & ancrage logit EDP v48)
+    Captation M15 transit = 5.1 % (<= 12 %) ; S0 EDP = 0.00 % ; transit EDP = 0.0 %.
+[Réussi] I58_FOURCHETTE_REPORT : Fourchette de report vélo ordonnée et niveau actif identique au bloc multi-graines (v58)
+    Trajets voiture internes retirés en S2 (pointe) : prudent 22.7 % / central 25.8 % / optimiste 28.3 %.
+[Réussi] I14_ABSENCE_DOUBLONS_GRAPHE : Absence d'arêtes raccourcis superposées sur la voirie structurante (simplify unique)
+    0 raccourci fantôme sur 251 arêtes trunk/primary/secondary touchant Aubervilliers.
+[Réussi] I93_EQUILIBRE : Le calcul s'arrête-t-il assez près de l'équilibre ?
+    Réglage publié, 17 tirages et 6 plans : 102 calculs sur 102 sous l'écart de 0,1 % demandé, le plus grand à 0,058 %. Avec quatre fois plus d'étapes, le transit de quartier d'un tirage bouge de 2,1 points au plus.
+    Un plan n'est pas meilleur qu'un autre si l'écart entre les deux est plus petit que l'imprécision du calcul.
+[Échoué] I93_NON_SERVIS : Tous les trajets trouvent-ils une route dans la ville d'aujourd'hui ?
+    24,1 trajets par heure n'ont pas de route sur 6864, car leur point de départ ou d'arrivée est sur la partie fermée de l'avenue de la République.
+    Ils manquent avant et après chaque plan : la comparaison entre plans n'en dépend pas.
+
+Le modèle colle-t-il au terrain ? 1 sur 7
+[Échoué] V01_FLUX_LOCAL_INSEE_EGT : Cohérence resserrée du socle local tous-motifs avec INSEE RP2023 + EGT ([3 600 ; 6 200] véh/h)
+    Flux local pointe S0 = 6888 véh/h (base bottom-up ~13853 VP navetteurs/j + motifs secondaires VUL/école/achats x1.58). HORS fenêtre stricte [3 600 ; 6 200] véh/h (risque de sous/sur-imputation au transit).
+    Deux estimations ne concordent pas. Le modèle part des trajets quotidiens tirés de l'Insee et de l'enquête régionale (fiche SRC-27). La fenêtre de 3 600 à 6 200 vient d'un calcul plus ancien : les navettes domicile-travail, multipliées par un coefficient de 1,2 à 1,65 dont la source n'est pas connue. On ne sait pas laquelle est la plus juste. Le modèle compte peut-être trop de trafic local, et donc pas assez de transit. Le seuil n'a pas été élargi.
+[Réussi] V02_RD20_PLAGE_NON_CIRCULAIRE : Plage observée RD 20 (10 000–15 000 véh/j) vérifiée SANS auto-validation circulaire
+    Équiv. journalier simulé RD 20 = ~10,738 véh/j (dans 10 000–15 000 ; comptage oct. 2022 = 11 900 véh/j) — évalué hors mono-calage circulaire.
+[Échoué] V03_VALIDATION_HOLDOUT : Validation empirique sur sections de comptage indépendantes mises de côté (Hold-out >= 2 sections, MdAPE <= 25 %)
+    13 section(s) indépendante(s) en hold-out : erreur médiane MdAPE = 33.3 % (<= 25 % exigé), GEH moyen = 5.87.
+    Dans les rues que le modèle n'a pas vues pendant son réglage, il se trompe encore trop. C'est une vraie limite : le chiffre d'une rue précise est un ordre de grandeur.
+[Échoué] V04_COUVERTURE_FRONTIERES : Couverture minimale de comptages réels aux portes frontières (>= 3 portes mesurées)
+    0/56 brin(s) frontière(s) avec comptage réel dans comptages_frontieres.csv (WARN : échelle horaire nominale 72,0 non recalée aux portes).
+    Aucun comptage réel n'est disponible aux entrées de la ville. Le contrôle échoue par manque de données. Des comptages de la Ville ou du Département permettraient de le refaire.
+[Échoué] V05_STABILITE_SENSIBILITE : Tenue des verdicts face à l'incertitude sur le transit, le socle local et la pointe (>= 70 % sur >= 9 configs)
+    Sur 11 jeux d'hypothèses, les trois objectifs sont atteints ensemble dans : 0 % des cas (12 sens uniques), 0 % des cas (35 filtres), 0 % des cas (35 filtres et 20 km/h), 0 % des cas (15 filtres), 0 % des cas (15 filtres et 20 km/h), 0 % des cas (13 sens uniques). Seuil : 70 %. Détail dans la page « Plans côte à côte ».
+    Les plans de filtres réduisent le transit, mais allongent trop les trajets en voiture des habitants au regard de l'objectif fixé. Cet allongement est en partie recherché, mais l'objectif n'a pas été assoupli : l'échec reste affiché.
+[Échoué] V06_QUALITE_CALAGE : Qualité du calage : GEH des sections de calage <= 15 et volume de transit identifié
+    36 section(s) de calage ; GEH max calage = 16.03 (seuil 15) ; extrapolation WLS = 12 u. ; volume de transit identifié par les données.
+    Au moins un point utilisé pour le réglage reste très loin du modèle. Les points concernés sont dans la page « Comptages », avec leur note.
+[Échoué] V93_PETITES_RUES : Les rues hors grands axes ont-elles le bon volume ?
+    6 points de l'étude Systra seulement, aucun comptage réel. Le modèle y met 0,4 fois le volume de l'étude.
+    Le modèle sous-estime ces rues. Un pourcentage de baisse y est plus sûr qu'un nombre de voitures.

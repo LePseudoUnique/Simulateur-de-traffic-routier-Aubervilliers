@@ -1,0 +1,1000 @@
+{
+ "n": 5,
+ "plan": "[[\"Rue des Écoles\",[[3082,4740],[3096,4751],[3691,4864]]],[\"Rue Hémet\",[[3046,4735]]],[\"Rue Henri Barbusse\",[[3095,4750],[3199,4785]]],[\"Rue Lécuyer\",[[724,4519],[2948,4688]]],[\"Rue Auvry\",[[1662,4605]]],[\"Cours du Fort\",[[2711,-1]]],[\"Rue des Quatre Chemins\",[[2205,4644]]],[\"Rue Alfred Jarry\",[[1436,-1],[2969,-1],[2975,-1],[3242,-1],[3398,-1],[3670,-1]]],[\"Rue Anna Coleman Ladd\",[[3755,-1],[3756,-1]]],[\"Rue Colette\",[[3745,-1]]],[\"Allée Jane Evrard / Rue Rosa Bonheur\",[[3760,-1]]],[\"Rue Gaétan Lamy\",[[1907,4619],[1913,4622],[2389,4652]]]]",
+ "detail": {
+  "vois2": {
+   "gene": 37.3,
+   "transit_apres_phase": [
+    -5.8
+   ]
+  },
+  "vois3": {
+   "gene": 84.6,
+   "transit_apres_phase": [
+    -4.5,
+    -7.5
+   ]
+  },
+  "vois4": {
+   "gene": 142.2,
+   "transit_apres_phase": [
+    -2.8,
+    -5.2,
+    -10.4
+   ]
+  },
+  "tot2": {
+   "gene": 117.6,
+   "transit_apres_phase": [
+    -15.5
+   ]
+  },
+  "tot3": {
+   "gene": 272.8,
+   "transit_apres_phase": [
+    -14.2,
+    -19
+   ]
+  },
+  "tot4": {
+   "gene": 409,
+   "transit_apres_phase": [
+    -11.5,
+    -15,
+    -20.3
+   ]
+  }
+ },
+ "ordres": {
+  "vois": {
+   "2": [
+    [
+     "Rue Lécuyer",
+     "Cours du Fort",
+     "Rue des Quatre Chemins",
+     "Rue Anna Coleman Ladd",
+     "Rue Colette",
+     "Allée Jane Evrard / Rue Rosa Bonheur"
+    ],
+    [
+     "Rue des Écoles",
+     "Rue Hémet",
+     "Rue Henri Barbusse",
+     "Rue Auvry",
+     "Rue Alfred Jarry",
+     "Rue Gaétan Lamy"
+    ]
+   ],
+   "3": [
+    [
+     "Cours du Fort",
+     "Rue Anna Coleman Ladd",
+     "Rue Colette",
+     "Allée Jane Evrard / Rue Rosa Bonheur"
+    ],
+    [
+     "Rue Lécuyer",
+     "Rue Auvry",
+     "Rue des Quatre Chemins",
+     "Rue Alfred Jarry"
+    ],
+    [
+     "Rue des Écoles",
+     "Rue Hémet",
+     "Rue Henri Barbusse",
+     "Rue Gaétan Lamy"
+    ]
+   ],
+   "4": [
+    [
+     "Cours du Fort",
+     "Rue Anna Coleman Ladd",
+     "Rue Colette"
+    ],
+    [
+     "Rue Auvry",
+     "Rue des Quatre Chemins",
+     "Allée Jane Evrard / Rue Rosa Bonheur"
+    ],
+    [
+     "Rue Hémet",
+     "Rue Lécuyer",
+     "Rue Alfred Jarry"
+    ],
+    [
+     "Rue des Écoles",
+     "Rue Henri Barbusse",
+     "Rue Gaétan Lamy"
+    ]
+   ]
+  },
+  "tot": {
+   "2": [
+    [
+     "Rue des Écoles",
+     "Rue Hémet",
+     "Rue Lécuyer",
+     "Rue Auvry",
+     "Cours du Fort",
+     "Rue Anna Coleman Ladd"
+    ],
+    [
+     "Rue Henri Barbusse",
+     "Rue des Quatre Chemins",
+     "Rue Alfred Jarry",
+     "Rue Colette",
+     "Allée Jane Evrard / Rue Rosa Bonheur",
+     "Rue Gaétan Lamy"
+    ]
+   ],
+   "3": [
+    [
+     "Rue des Écoles",
+     "Rue Hémet",
+     "Rue Lécuyer",
+     "Rue Auvry"
+    ],
+    [
+     "Rue Henri Barbusse",
+     "Cours du Fort",
+     "Rue Anna Coleman Ladd",
+     "Rue Colette"
+    ],
+    [
+     "Rue des Quatre Chemins",
+     "Rue Alfred Jarry",
+     "Allée Jane Evrard / Rue Rosa Bonheur",
+     "Rue Gaétan Lamy"
+    ]
+   ],
+   "4": [
+    [
+     "Rue des Écoles",
+     "Rue Hémet",
+     "Rue Auvry"
+    ],
+    [
+     "Rue Lécuyer",
+     "Rue Anna Coleman Ladd",
+     "Rue Colette"
+    ],
+    [
+     "Rue Henri Barbusse",
+     "Cours du Fort",
+     "Rue Alfred Jarry"
+    ],
+    [
+     "Rue des Quatre Chemins",
+     "Allée Jane Evrard / Rue Rosa Bonheur",
+     "Rue Gaétan Lamy"
+    ]
+   ]
+  }
+ },
+ "etats": {
+  "Allée Jane Evrard / Rue Rosa Bonheur|Cours du Fort|Rue Anna Coleman Ladd|Rue Colette|Rue Lécuyer|Rue des Quatre Chemins": {
+   "q": [
+    -5.34,
+    2.48,
+    1
+   ],
+   "loc": [
+    -1.47,
+    0.24,
+    1
+   ],
+   "vcom": [
+    -0.68,
+    0.07,
+    1
+   ],
+   "int": [
+    -0.41,
+    0.35,
+    1
+   ],
+   "plus": [
+    [
+     "Rue Camille Claudel",
+     34,
+     63,
+     13,
+     842
+    ],
+    [
+     "Rue des Postes",
+     123,
+     148,
+     7,
+     2454
+    ]
+   ],
+   "moins": []
+  },
+  "Allée Jane Evrard / Rue Rosa Bonheur|Cours du Fort|Rue Alfred Jarry|Rue Anna Coleman Ladd|Rue Auvry|Rue Colette|Rue Gaétan Lamy|Rue Henri Barbusse|Rue Hémet|Rue Lécuyer|Rue des Quatre Chemins|Rue des Écoles": {
+   "q": [
+    -20.49,
+    6.26,
+    1
+   ],
+   "loc": [
+    -6.15,
+    1.97,
+    1
+   ],
+   "vcom": [
+    -1.78,
+    0.5,
+    1
+   ],
+   "int": [
+    0.52,
+    1.06,
+    0.6
+   ],
+   "plus": [
+    [
+     "Rue Solférino",
+     12,
+     91,
+     57,
+     1443
+    ],
+    [
+     "Rue des Cités",
+     70,
+     138,
+     21,
+     2486
+    ],
+    [
+     "Rue Ernest Prévost",
+     143,
+     183,
+     19,
+     2465
+    ],
+    [
+     "Rue Camille Claudel",
+     34,
+     62,
+     13,
+     842
+    ]
+   ],
+   "moins": [
+    [
+     "Rue des Écoles",
+     178,
+     58,
+     43,
+     2597
+    ],
+    [
+     "Rue Hémet",
+     118,
+     41,
+     39,
+     2420
+    ],
+    [
+     "Rue des Postes",
+     123,
+     71,
+     6,
+     2454
+    ],
+    [
+     "Rue Henri Barbusse",
+     146,
+     103,
+     11,
+     848
+    ],
+    [
+     "Rue Auvry",
+     65,
+     34,
+     15,
+     2543
+    ],
+    [
+     "Rue Racine",
+     102,
+     80,
+     16,
+     2355
+    ]
+   ]
+  },
+  "Allée Jane Evrard / Rue Rosa Bonheur|Cours du Fort|Rue Anna Coleman Ladd|Rue Colette": {
+   "q": [
+    -3.76,
+    1.45,
+    1
+   ],
+   "loc": [
+    -0.84,
+    0.07,
+    1
+   ],
+   "vcom": [
+    -0.45,
+    0.04,
+    1
+   ],
+   "int": [
+    -0.15,
+    0.09,
+    1
+   ],
+   "plus": [
+    [
+     "Rue Camille Claudel",
+     34,
+     63,
+     13,
+     842
+    ]
+   ],
+   "moins": []
+  },
+  "Allée Jane Evrard / Rue Rosa Bonheur|Cours du Fort|Rue Alfred Jarry|Rue Anna Coleman Ladd|Rue Auvry|Rue Colette|Rue Lécuyer|Rue des Quatre Chemins": {
+   "q": [
+    -6.73,
+    2.68,
+    1
+   ],
+   "loc": [
+    -2.15,
+    0.54,
+    1
+   ],
+   "vcom": [
+    -1.08,
+    0.16,
+    1
+   ],
+   "int": [
+    -0.29,
+    0.35,
+    0.8
+   ],
+   "plus": [
+    [
+     "Rue Solférino",
+     12,
+     130,
+     56,
+     1443
+    ],
+    [
+     "Rue Camille Claudel",
+     34,
+     63,
+     13,
+     842
+    ]
+   ],
+   "moins": [
+    [
+     "Rue Auvry",
+     65,
+     17,
+     25,
+     2543
+    ],
+    [
+     "Rue Ernest Prévost",
+     143,
+     112,
+     17,
+     2465
+    ],
+    [
+     "Rue Racine",
+     102,
+     80,
+     16,
+     2355
+    ]
+   ]
+  },
+  "Cours du Fort|Rue Anna Coleman Ladd|Rue Colette": {
+   "q": [
+    -2.55,
+    2.07,
+    0.8
+   ],
+   "loc": [
+    -0.62,
+    0.07,
+    1
+   ],
+   "vcom": [
+    -0.33,
+    0.03,
+    1
+   ],
+   "int": [
+    -0.11,
+    0.1,
+    0.8
+   ],
+   "plus": [],
+   "moins": []
+  },
+  "Allée Jane Evrard / Rue Rosa Bonheur|Cours du Fort|Rue Anna Coleman Ladd|Rue Auvry|Rue Colette|Rue des Quatre Chemins": {
+   "q": [
+    -3.68,
+    2.44,
+    1
+   ],
+   "loc": [
+    -1.59,
+    0.25,
+    1
+   ],
+   "vcom": [
+    -0.67,
+    0.13,
+    1
+   ],
+   "int": [
+    -0.1,
+    0.19,
+    0.8
+   ],
+   "plus": [
+    [
+     "Rue Solférino",
+     12,
+     127,
+     54,
+     1443
+    ],
+    [
+     "Rue Camille Claudel",
+     34,
+     63,
+     13,
+     842
+    ]
+   ],
+   "moins": [
+    [
+     "Rue Auvry",
+     65,
+     17,
+     26,
+     2543
+    ],
+    [
+     "Rue Ernest Prévost",
+     143,
+     110,
+     16,
+     2465
+    ]
+   ]
+  },
+  "Allée Jane Evrard / Rue Rosa Bonheur|Cours du Fort|Rue Alfred Jarry|Rue Anna Coleman Ladd|Rue Auvry|Rue Colette|Rue Hémet|Rue Lécuyer|Rue des Quatre Chemins": {
+   "q": [
+    -11.22,
+    6.21,
+    1
+   ],
+   "loc": [
+    -3.64,
+    1.07,
+    1
+   ],
+   "vcom": [
+    -1.28,
+    0.21,
+    1
+   ],
+   "int": [
+    -0.55,
+    0.67,
+    0.6
+   ],
+   "plus": [
+    [
+     "Rue Solférino",
+     12,
+     131,
+     58,
+     1443
+    ],
+    [
+     "Rue Camille Claudel",
+     34,
+     63,
+     13,
+     842
+    ]
+   ],
+   "moins": [
+    [
+     "Rue Hémet",
+     118,
+     41,
+     39,
+     2420
+    ],
+    [
+     "Rue Auvry",
+     65,
+     16,
+     25,
+     2543
+    ],
+    [
+     "Rue Ernest Prévost",
+     143,
+     113,
+     18,
+     2465
+    ],
+    [
+     "Rue Racine",
+     102,
+     80,
+     16,
+     2355
+    ]
+   ]
+  },
+  "Cours du Fort|Rue Anna Coleman Ladd|Rue Auvry|Rue Hémet|Rue Lécuyer|Rue des Écoles": {
+   "q": [
+    -14.13,
+    6.81,
+    1
+   ],
+   "loc": [
+    -5.23,
+    2.12,
+    1
+   ],
+   "vcom": [
+    -0.79,
+    0.12,
+    1
+   ],
+   "int": [
+    -0.03,
+    0.98,
+    0.6
+   ],
+   "plus": [
+    [
+     "Rue Solférino",
+     12,
+     96,
+     40,
+     1443
+    ],
+    [
+     "Rue des Cités",
+     70,
+     100,
+     13,
+     2486
+    ]
+   ],
+   "moins": [
+    [
+     "Rue des Écoles",
+     178,
+     49,
+     44,
+     2597
+    ],
+    [
+     "Rue Hémet",
+     118,
+     41,
+     39,
+     2420
+    ],
+    [
+     "Rue Auvry",
+     65,
+     16,
+     24,
+     2543
+    ],
+    [
+     "Rue des Postes",
+     123,
+     75,
+     16,
+     2454
+    ]
+   ]
+  },
+  "Rue Auvry|Rue Hémet|Rue Lécuyer|Rue des Écoles": {
+   "q": [
+    -12.97,
+    6.73,
+    1
+   ],
+   "loc": [
+    -4.79,
+    2.15,
+    1
+   ],
+   "vcom": [
+    -0.56,
+    0.12,
+    1
+   ],
+   "int": [
+    0.03,
+    0.99,
+    0.4
+   ],
+   "plus": [
+    [
+     "Rue Solférino",
+     12,
+     96,
+     40,
+     1443
+    ],
+    [
+     "Rue des Cités",
+     70,
+     101,
+     14,
+     2486
+    ]
+   ],
+   "moins": [
+    [
+     "Rue des Écoles",
+     178,
+     50,
+     44,
+     2597
+    ],
+    [
+     "Rue Hémet",
+     118,
+     42,
+     39,
+     2420
+    ],
+    [
+     "Rue Auvry",
+     65,
+     16,
+     24,
+     2543
+    ],
+    [
+     "Rue des Postes",
+     123,
+     76,
+     16,
+     2454
+    ]
+   ]
+  },
+  "Cours du Fort|Rue Anna Coleman Ladd|Rue Auvry|Rue Colette|Rue Henri Barbusse|Rue Hémet|Rue Lécuyer|Rue des Écoles": {
+   "q": [
+    -17.55,
+    7.28,
+    1
+   ],
+   "loc": [
+    -5.32,
+    2.02,
+    1
+   ],
+   "vcom": [
+    -1.02,
+    0.15,
+    1
+   ],
+   "int": [
+    0.59,
+    0.94,
+    0.6
+   ],
+   "plus": [
+    [
+     "Rue des Cités",
+     70,
+     140,
+     22,
+     2486
+    ],
+    [
+     "Rue Solférino",
+     12,
+     71,
+     41,
+     1443
+    ],
+    [
+     "Rue Ernest Prévost",
+     143,
+     186,
+     18,
+     2465
+    ]
+   ],
+   "moins": [
+    [
+     "Rue des Écoles",
+     178,
+     59,
+     44,
+     2597
+    ],
+    [
+     "Rue Hémet",
+     118,
+     41,
+     39,
+     2420
+    ],
+    [
+     "Rue des Postes",
+     123,
+     75,
+     17,
+     2454
+    ],
+    [
+     "Rue Henri Barbusse",
+     146,
+     103,
+     11,
+     848
+    ],
+    [
+     "Rue Auvry",
+     65,
+     35,
+     15,
+     2543
+    ]
+   ]
+  },
+  "Rue Auvry|Rue Hémet|Rue des Écoles": {
+   "q": [
+    -10.87,
+    8.39,
+    0.8
+   ],
+   "loc": [
+    -4.17,
+    2.1,
+    1
+   ],
+   "vcom": [
+    -0.39,
+    0.12,
+    1
+   ],
+   "int": [
+    0.38,
+    0.75,
+    0.8
+   ],
+   "plus": [
+    [
+     "Rue Solférino",
+     12,
+     91,
+     34,
+     1443
+    ],
+    [
+     "Rue des Cités",
+     70,
+     105,
+     14,
+     2486
+    ]
+   ],
+   "moins": [
+    [
+     "Rue des Écoles",
+     178,
+     52,
+     43,
+     2597
+    ],
+    [
+     "Rue Hémet",
+     118,
+     42,
+     39,
+     2420
+    ],
+    [
+     "Rue Auvry",
+     65,
+     17,
+     24,
+     2543
+    ],
+    [
+     "Rue des Postes",
+     123,
+     76,
+     17,
+     2454
+    ],
+    [
+     "Rue Ernest Prévost",
+     143,
+     110,
+     17,
+     2465
+    ]
+   ]
+  },
+  "Rue Anna Coleman Ladd|Rue Auvry|Rue Colette|Rue Hémet|Rue Lécuyer|Rue des Écoles": {
+   "q": [
+    -13.95,
+    6.76,
+    1
+   ],
+   "loc": [
+    -5.23,
+    2.14,
+    1
+   ],
+   "vcom": [
+    -0.79,
+    0.12,
+    1
+   ],
+   "int": [
+    -0.08,
+    1.02,
+    0.6
+   ],
+   "plus": [
+    [
+     "Rue Solférino",
+     12,
+     97,
+     41,
+     1443
+    ],
+    [
+     "Rue des Cités",
+     70,
+     101,
+     13,
+     2486
+    ]
+   ],
+   "moins": [
+    [
+     "Rue des Écoles",
+     178,
+     50,
+     43,
+     2597
+    ],
+    [
+     "Rue Hémet",
+     118,
+     41,
+     39,
+     2420
+    ],
+    [
+     "Rue Auvry",
+     65,
+     16,
+     24,
+     2543
+    ],
+    [
+     "Rue des Postes",
+     123,
+     75,
+     16,
+     2454
+    ]
+   ]
+  },
+  "Cours du Fort|Rue Alfred Jarry|Rue Anna Coleman Ladd|Rue Auvry|Rue Colette|Rue Henri Barbusse|Rue Hémet|Rue Lécuyer|Rue des Écoles": {
+   "q": [
+    -18.4,
+    8,
+    1
+   ],
+   "loc": [
+    -5.64,
+    2.01,
+    1
+   ],
+   "vcom": [
+    -1.31,
+    0.2,
+    1
+   ],
+   "int": [
+    0.59,
+    1.01,
+    0.8
+   ],
+   "plus": [
+    [
+     "Rue des Cités",
+     70,
+     139,
+     22,
+     2486
+    ],
+    [
+     "Rue Solférino",
+     12,
+     72,
+     41,
+     1443
+    ],
+    [
+     "Rue Ernest Prévost",
+     143,
+     186,
+     18,
+     2465
+    ]
+   ],
+   "moins": [
+    [
+     "Rue des Écoles",
+     178,
+     59,
+     44,
+     2597
+    ],
+    [
+     "Rue Hémet",
+     118,
+     41,
+     39,
+     2420
+    ],
+    [
+     "Rue des Postes",
+     123,
+     75,
+     17,
+     2454
+    ],
+    [
+     "Rue Henri Barbusse",
+     146,
+     103,
+     11,
+     848
+    ],
+    [
+     "Rue Auvry",
+     65,
+     35,
+     15,
+     2543
+    ],
+    [
+     "Rue Racine",
+     102,
+     80,
+     16,
+     2355
+    ]
+   ]
+  }
+ }
+}

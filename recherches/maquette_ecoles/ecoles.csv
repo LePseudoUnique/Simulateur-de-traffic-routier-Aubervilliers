@@ -1,0 +1,55 @@
+uai,nom,niveau,secteur,adresse,lat,lon,rue_entree,precision,controle,date_source,actif
+0931186J,Collège Denis Diderot,Collège,Public,5 rue du Commandant L'Herminier,48.916599,2.386497,,numéro,écart 19 m,2026-12-23,1
+0931185H,Collège Gabriel Péri,Collège,Public,101 boulevard Édouard Vaillant,48.918389,2.400707,,numéro,écart 24 m,2026-12-23,1
+0932694Y,Collège Gisèle Halimi,Collège,Public,45 rue Sadi Carnot,48.907708,2.38304,,numéro,écart 16 m,2026-12-23,1
+0931709C,Collège Henri Wallon,Collège,Public,146 rue Jacques Salvator,48.911353,2.388325,,numéro,écart 104 m : 146 Rue Jacques Salvator 93300 Aubervilliers,2026-12-23,1
+0931184G,Collège Jean Moulin,Collège,Public,76 rue Henri Barbusse,48.907909,2.39035,,numéro,écart 17 m,2026-12-23,1
+0932726H,Collège Miriam Makeba,Collège,Public,12-14 rue du Pilier,48.909752,2.371828,,numéro,écart 116 m : 14 Rue du Pilier 93300 Aubervilliers,2026-12-23,1
+0932272P,Collège Rosa Luxemburg,Collège,Public,2 mail Benoît Frachon,48.915169,2.375618,,numéro,écart 0 m,2026-12-23,1
+0932043R,Collège privé Chne Ohr,Collège,Privé,150 rue André Karman,48.91119,2.38646,,numéro,écart 96 m : 150 Rue André Karman 93300 Aubervilliers,2026-12-23,1
+0930903B,Collège privé Notre-Dame des Vertus,Collège,Privé,11 rue des Noyers,48.915825,2.382495,,numéro,écart 5 m,2026-12-23,1
+0930902A,Collège privé Saint-Joseph,Collège,Privé,101 avenue Jean Jaurès,48.906067,2.39441,,numéro,écart 3 m,2026-12-23,1
+0930116W,Lycée Henri Wallon,Lycée,Public,146 rue Jacques Salvator,48.911353,2.388325,,numéro,écart 104 m : 146 Rue Jacques Salvator 93300 Aubervilliers,2026-12-23,1
+0930117X,Lycée Le Corbusier,Lycée,Public,44 rue Léopold Rechossiere,48.914462,2.390295,,numéro,écart 2 m,2026-12-23,1
+0932110N,Lycée général privé Chné Ohr,Lycée,Privé,17 rue du Clos Bénard,48.91119,2.38646,,numéro,écart 0 m,2026-12-23,1
+0932122B,Lycée polyvalent d'Alembert,Lycée,Public,7 rue Commandant l'Herminier,48.917325,2.386688,,numéro,écart 70 m : 7 Rue du Commandant l'Herminier 93300 Aubervilliers,2026-12-23,1
+0931024H,Lycée professionnel Jean-Pierre Timbaud,Lycée,Public,103 avenue de la République,48.904829,2.391049,,numéro,écart 14 m,2026-12-23,1
+0932412S,École maternelle Angela Davis,Maternelle,Public,199 bis rue Danielle Casanova,48.915136,2.402048,,numéro,écart 592 m : Rue Danielle Casanova 93300 Aubervilliers,2026-12-23,1
+0932425F,École maternelle Anne Sylvestre,Maternelle,Public,69 avenue de la République,48.908607,2.387297,,numéro,écart 14 m,2026-12-23,1
+0930421C,École maternelle Francine Fromond,Maternelle,Public,34 rue Bordier,48.903824,2.384834,,numéro,écart 0 m,2026-12-23,1
+0932484V,École maternelle Françoise Dolto,Maternelle,Public,14 rue Paul Doumer,48.916289,2.387002,,numéro,écart 112 m : 14 Rue Paul Doumer 93300 Aubervilliers,2026-12-23,1
+0931395L,École maternelle Gérard Philipe,Maternelle,Public,12 rue Firmin Gémier,48.908916,2.381097,,numéro,écart 57 m,2026-12-23,1
+0931587V,École maternelle Jacques Prévert,Maternelle,Public,1 rue des Cités,48.902439,2.38543,,numéro,écart 17 m,2026-12-23,1
+0930483V,École maternelle Jean Perrin,Maternelle,Public,12 rue Henri Manigart,48.912992,2.398512,,rue seulement,écart 48 m,2026-12-23,1
+0930496J,École maternelle Jean-Jacques Rousseau,Maternelle,Public,2 rue Paul Doumer,48.917482,2.385735,,numéro,écart 0 m,2026-12-23,1
+0930394Y,École maternelle Louise Michel,Maternelle,Public,5 rue Hémet,48.915375,2.390501,,numéro,écart 21 m,2026-12-23,1
+0930445D,École maternelle Marc Bloch,Maternelle,Public,31 avenue du Président Roosevelt,48.91731,2.379186,,numéro,écart 14 m,2026-12-23,1
+0930495H,École maternelle Paul Bert,Maternelle,Public,116 rue des Cités,48.909662,2.388096,,numéro,écart 466 m : Rue des Cités 93300 Aubervilliers,2026-12-23,1
+0930463Y,École maternelle Pierre Brossolette,Maternelle,Public,50 rue Hélène Cochennec,48.918326,2.400469,,numéro,écart 60 m : 50 Rue Hélène Cochennec 93300 Aubervilliers,2026-12-23,1
+0930504T,École maternelle Saint Just,Maternelle,Public,Rue Adrien Huzard,48.920348,2.390672,,rue seulement,écart 25 m,2026-12-23,1
+0930529V,École maternelle Stendhal,Maternelle,Public,2 rue Louis Fourrier,48.912553,2.379613,,numéro,écart 59 m,2026-12-23,1
+0932566J,École maternelle Taos Amrouche,Maternelle,Public,19 rue de Presles,48.908578,2.392548,,numéro,écart 0 m,2026-12-23,1
+0932657H,École maternelle Vandana Shiva,Maternelle,Public,2 rue du Port Chemin Vert,48.918759,2.377589,,numéro,écart 0 m,2026-12-23,1
+0932614L,École primaire Malala Yousafzai,Maternelle et élémentaire,Public,40 rue Gaëtan Lamy,48.916766,2.367031,,numéro,écart 0 m,2026-12-23,1
+0932776M,École primaire Montessori 21 Aubervilliers-Villette,Maternelle et élémentaire,Privé,2 rue Auvry,48.902633,2.390742,,numéro,écart 9 m,2026-12-23,1
+0931137F,École primaire privée Chné Or,Maternelle et élémentaire,Privé,17 rue du Clos Bénard,48.91119,2.38646,,numéro,écart 0 m,2026-12-23,1
+0931140J,École primaire privée Notre Dame des Vertus,Maternelle et élémentaire,Privé,11 rue des Noyers,48.915825,2.382495,,numéro,écart 5 m,2026-12-23,1
+0930302Y,École élémentaire Albert Mathiez,Élémentaire,Public,2 rue Edgar Quinet,48.917331,2.378948,,numéro,écart 93 m : 2 Rue Edgar Quinet 93300 Aubervilliers,2026-12-23,1
+0930357H,École élémentaire Babeuf,Élémentaire,Public,Rue Adrien Huzard,48.920348,2.390672,,rue seulement,écart 25 m,2026-12-23,1
+0932563F,École élémentaire Charlotte Delbo,Élémentaire,Public,19 rue de Presles,48.908578,2.392548,,numéro,écart 0 m,2026-12-23,1
+0930315M,École élémentaire Condorcet,Élémentaire,Public,44 rue Henri Barbusse,48.904629,2.389326,,numéro,écart 10 m,2026-12-23,1
+0930178N,École élémentaire Edgar Quinet,Élémentaire,Public,2 rue Edgar Quinet,48.917331,2.378948,,numéro,écart 93 m : 2 Rue Edgar Quinet 93300 Aubervilliers,2026-12-23,1
+0930605C,École élémentaire Eugène Varlin,Élémentaire,Public,5 rue Hémet,48.915375,2.390501,,numéro,écart 21 m,2026-12-23,1
+0931239S,École élémentaire Firmin Gémier,Élémentaire,Public,14 rue Firmin Gémier,48.909669,2.382213,,numéro,écart 79 m : Rue Firmin Gémier 93300 Aubervilliers,2026-12-23,1
+0932574T,École élémentaire Fort School,Maternelle et élémentaire,Privé,115 rue Danielle Casanova,48.917238,2.396047,,numéro,écart 1 m,2026-12-23,1
+0932663P,École élémentaire Frida Kahlo,Élémentaire,Public,2-4 rue du Chemin Vert,48.918803,2.377538,,numéro,écart 0 m,2026-12-23,1
+0930379G,École élémentaire Honoré de Balzac,Élémentaire,Public,2 rue Louis Fourrier,48.912553,2.379613,,numéro,écart 59 m,2026-12-23,1
+0930232X,École élémentaire Jean Jaurès,Élémentaire,Public,5 rue Paul Bert,48.909367,2.388158,,numéro,écart 63 m : 5 Rue Paul Bert 93300 Aubervilliers,2026-12-23,1
+0930194F,École élémentaire Jean Macé,Élémentaire,Public,46 rue Henri Barbusse,48.90469,2.389723,,numéro,écart 30 m,2026-12-23,1
+0930215D,École élémentaire Joliot-Curie,Élémentaire,Public,26 rue de la Maladrerie,48.913952,2.399596,,numéro,écart 1 m,2026-12-23,1
+0930348Y,École élémentaire Jules Guesde,Élémentaire,Public,3 rue Paul Bert,48.909126,2.38942,,numéro,écart 62 m : 3 Rue Paul Bert 93300 Aubervilliers,2026-12-23,1
+0930869P,École élémentaire Jules Vallès,Élémentaire,Public,5 rue Hémet,48.915375,2.390501,,numéro,écart 21 m,2026-12-23,1
+0930336K,École élémentaire Paul Langevin,Élémentaire,Public,26 rue de la Maladrerie,48.913952,2.399596,,numéro,écart 1 m,2026-12-23,1
+0930243J,École élémentaire Robespierre,Élémentaire,Public,Rue Adrien Huzard,48.920348,2.390672,,rue seulement,écart 25 m,2026-12-23,1
+0930258A,École élémentaire Victor Hugo,Élémentaire,Public,15 rue du Goulet,48.912291,2.37767,,rue seulement,écart 127 m : 15 Rue du Goulet 93300 Aubervilliers,2026-12-23,1
+0932483U,École élémentaire Wangari Maathai,Élémentaire,Public,18 rue Paul Doumer,48.916289,2.387015,,numéro,écart 109 m : 18 Rue Paul Doumer 93300 Aubervilliers,2026-12-23,1

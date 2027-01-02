@@ -1,0 +1,751 @@
+﻿hypothese;cas;mesure;moyenne_pct;ecart_type_5_tirages
+Réglage publié;1;q;-20,5;6,3
+Réglage publié;1;loc;-6,1;2
+Réglage publié;1;int;0,5;1,1
+Réglage publié;1;des;-0,2;0,4
+Réglage publié;1;ext;-0,6;0,1
+Réglage publié;4;q;-6,9;8
+Réglage publié;4;loc;-1,9;1,1
+Réglage publié;4;int;1,5;1,2
+Réglage publié;4;des;0,3;0,3
+Réglage publié;4;ext;-0,9;0,3
+Réglage publié;5;q;-14,1;10,1
+Réglage publié;5;loc;-9,3;1,3
+Réglage publié;5;int;4,8;1,9
+Réglage publié;5;des;0,9;0,3
+Réglage publié;5;ext;-0,7;0,4
+Réglage publié;2;q;-42,9;5,6
+Réglage publié;2;loc;1,1;4,3
+Réglage publié;2;int;47,5;2,5
+Réglage publié;2;des;9,4;1,5
+Réglage publié;2;ext;-1;0,3
+Réglage publié;3;q;-47,2;3,5
+Réglage publié;3;loc;-6,2;4
+Réglage publié;3;int;50,4;2,5
+Réglage publié;3;des;9,9;1,5
+Réglage publié;3;ext;-0,9;0,3
+Réglage publié;r;q;-6,8;5,5
+Réglage publié;r;loc;-1,5;1,3
+Réglage publié;r;int;2,3;0,6
+Réglage publié;r;des;-0,1;0,3
+Réglage publié;r;ext;-1,7;0,3
+Aucun trajet ne disparaît ni ne change de mode;1;q;-21,6;6,8
+Aucun trajet ne disparaît ni ne change de mode;1;loc;-3,6;2,2
+Aucun trajet ne disparaît ni ne change de mode;1;int;1,5;1
+Aucun trajet ne disparaît ni ne change de mode;1;des;0,1;0,4
+Aucun trajet ne disparaît ni ne change de mode;1;ext;0,1;0,1
+Aucun trajet ne disparaît ni ne change de mode;4;q;-9;7,7
+Aucun trajet ne disparaît ni ne change de mode;4;loc;2,1;1,1
+Aucun trajet ne disparaît ni ne change de mode;4;int;3,2;1,2
+Aucun trajet ne disparaît ni ne change de mode;4;des;0,9;0,3
+Aucun trajet ne disparaît ni ne change de mode;4;ext;0,4;0,2
+Aucun trajet ne disparaît ni ne change de mode;5;q;-15,6;8,8
+Aucun trajet ne disparaît ni ne change de mode;5;loc;-4,6;1,4
+Aucun trajet ne disparaît ni ne change de mode;5;int;6,6;1,9
+Aucun trajet ne disparaît ni ne change de mode;5;des;1,5;0,3
+Aucun trajet ne disparaît ni ne change de mode;5;ext;0,6;0,3
+Aucun trajet ne disparaît ni ne change de mode;2;q;-46,8;6,1
+Aucun trajet ne disparaît ni ne change de mode;2;loc;13,1;4,7
+Aucun trajet ne disparaît ni ne change de mode;2;int;56,2;3,3
+Aucun trajet ne disparaît ni ne change de mode;2;des;11,9;1,5
+Aucun trajet ne disparaît ni ne change de mode;2;ext;3,1;0,6
+Aucun trajet ne disparaît ni ne change de mode;3;q;-49,2;5,2
+Aucun trajet ne disparaît ni ne change de mode;3;loc;6,5;4,8
+Aucun trajet ne disparaît ni ne change de mode;3;int;59,1;2,9
+Aucun trajet ne disparaît ni ne change de mode;3;des;12,4;1,6
+Aucun trajet ne disparaît ni ne change de mode;3;ext;3,3;0,6
+Aucun trajet ne disparaît ni ne change de mode;r;q;-8,8;5,3
+Aucun trajet ne disparaît ni ne change de mode;r;loc;2,3;1,1
+Aucun trajet ne disparaît ni ne change de mode;r;int;3,8;0,8
+Aucun trajet ne disparaît ni ne change de mode;r;des;0,5;0,3
+Aucun trajet ne disparaît ni ne change de mode;r;ext;0;0,2
+22 % des trajets passant par une rue fermée ou inversée disparaissent;1;q;-20,8;7,8
+22 % des trajets passant par une rue fermée ou inversée disparaissent;1;loc;-9,7;1,4
+22 % des trajets passant par une rue fermée ou inversée disparaissent;1;int;-1;1
+22 % des trajets passant par une rue fermée ou inversée disparaissent;1;des;-0,8;0,5
+22 % des trajets passant par une rue fermée ou inversée disparaissent;1;ext;-2,2;0,3
+22 % des trajets passant par une rue fermée ou inversée disparaissent;4;q;-7,3;6,8
+22 % des trajets passant par une rue fermée ou inversée disparaissent;4;loc;-4,3;0,9
+22 % des trajets passant par une rue fermée ou inversée disparaissent;4;int;0,8;1,1
+22 % des trajets passant par une rue fermée ou inversée disparaissent;4;des;0;0,2
+22 % des trajets passant par une rue fermée ou inversée disparaissent;4;ext;-1,9;0,2
+22 % des trajets passant par une rue fermée ou inversée disparaissent;5;q;-15,2;8,4
+22 % des trajets passant par une rue fermée ou inversée disparaissent;5;loc;-11,6;1,4
+22 % des trajets passant par une rue fermée ou inversée disparaissent;5;int;4;1,7
+22 % des trajets passant par une rue fermée ou inversée disparaissent;5;des;0,5;0,3
+22 % des trajets passant par une rue fermée ou inversée disparaissent;5;ext;-1,7;0,4
+22 % des trajets passant par une rue fermée ou inversée disparaissent;2;q;-41,8;4,1
+22 % des trajets passant par une rue fermée ou inversée disparaissent;2;loc;-8,4;3,6
+22 % des trajets passant par une rue fermée ou inversée disparaissent;2;int;40,2;2,2
+22 % des trajets passant par une rue fermée ou inversée disparaissent;2;des;7;1,5
+22 % des trajets passant par une rue fermée ou inversée disparaissent;2;ext;-6,4;0,4
+22 % des trajets passant par une rue fermée ou inversée disparaissent;3;q;-48,1;2,5
+22 % des trajets passant par une rue fermée ou inversée disparaissent;3;loc;-15,2;3,4
+22 % des trajets passant par une rue fermée ou inversée disparaissent;3;int;42,6;2,1
+22 % des trajets passant par une rue fermée ou inversée disparaissent;3;des;7,4;1,5
+22 % des trajets passant par une rue fermée ou inversée disparaissent;3;ext;-6,2;0,4
+22 % des trajets passant par une rue fermée ou inversée disparaissent;r;q;-5,7;5,1
+22 % des trajets passant par une rue fermée ou inversée disparaissent;r;loc;-4;1,2
+22 % des trajets passant par une rue fermée ou inversée disparaissent;r;int;1,2;0,6
+22 % des trajets passant par une rue fermée ou inversée disparaissent;r;des;-0,5;0,2
+22 % des trajets passant par une rue fermée ou inversée disparaissent;r;ext;-2,7;0,4
+Les conducteurs renoncent deux fois moins;1;q;-20,5;6,3
+Les conducteurs renoncent deux fois moins;1;loc;-6,1;2
+Les conducteurs renoncent deux fois moins;1;int;0,5;1,1
+Les conducteurs renoncent deux fois moins;1;des;-0,2;0,4
+Les conducteurs renoncent deux fois moins;1;ext;-0,6;0,1
+Les conducteurs renoncent deux fois moins;4;q;-7,1;8,2
+Les conducteurs renoncent deux fois moins;4;loc;-1,9;1,1
+Les conducteurs renoncent deux fois moins;4;int;1,5;1,2
+Les conducteurs renoncent deux fois moins;4;des;0,3;0,3
+Les conducteurs renoncent deux fois moins;4;ext;-0,9;0,3
+Les conducteurs renoncent deux fois moins;5;q;-14,3;10,2
+Les conducteurs renoncent deux fois moins;5;loc;-9,1;1,3
+Les conducteurs renoncent deux fois moins;5;int;4,8;1,9
+Les conducteurs renoncent deux fois moins;5;des;0,9;0,3
+Les conducteurs renoncent deux fois moins;5;ext;-0,7;0,4
+Les conducteurs renoncent deux fois moins;2;q;-43,7;6
+Les conducteurs renoncent deux fois moins;2;loc;4,6;4,6
+Les conducteurs renoncent deux fois moins;2;int;49,9;2,5
+Les conducteurs renoncent deux fois moins;2;des;10,1;1,5
+Les conducteurs renoncent deux fois moins;2;ext;0,3;0,4
+Les conducteurs renoncent deux fois moins;3;q;-47,4;3,8
+Les conducteurs renoncent deux fois moins;3;loc;-2,3;4,3
+Les conducteurs renoncent deux fois moins;3;int;52,9;2,4
+Les conducteurs renoncent deux fois moins;3;des;10,6;1,5
+Les conducteurs renoncent deux fois moins;3;ext;0,4;0,3
+Les conducteurs renoncent deux fois moins;r;q;-6,7;5,5
+Les conducteurs renoncent deux fois moins;r;loc;-1,4;1,3
+Les conducteurs renoncent deux fois moins;r;int;2,3;0,6
+Les conducteurs renoncent deux fois moins;r;des;-0,1;0,3
+Les conducteurs renoncent deux fois moins;r;ext;-1,6;0,3
+Les conducteurs renoncent une fois et demie plus;1;q;-20,6;6,1
+Les conducteurs renoncent une fois et demie plus;1;loc;-6,2;1,9
+Les conducteurs renoncent une fois et demie plus;1;int;0,5;1,1
+Les conducteurs renoncent une fois et demie plus;1;des;-0,2;0,4
+Les conducteurs renoncent une fois et demie plus;1;ext;-0,6;0,1
+Les conducteurs renoncent une fois et demie plus;4;q;-7;8,2
+Les conducteurs renoncent une fois et demie plus;4;loc;-2;1,1
+Les conducteurs renoncent une fois et demie plus;4;int;1,5;1,2
+Les conducteurs renoncent une fois et demie plus;4;des;0,3;0,3
+Les conducteurs renoncent une fois et demie plus;4;ext;-0,9;0,2
+Les conducteurs renoncent une fois et demie plus;5;q;-14,1;10,4
+Les conducteurs renoncent une fois et demie plus;5;loc;-9,5;1,3
+Les conducteurs renoncent une fois et demie plus;5;int;4,7;1,8
+Les conducteurs renoncent une fois et demie plus;5;des;0,9;0,3
+Les conducteurs renoncent une fois et demie plus;5;ext;-0,7;0,4
+Les conducteurs renoncent une fois et demie plus;2;q;-42,5;5,3
+Les conducteurs renoncent une fois et demie plus;2;loc;-0,6;4,4
+Les conducteurs renoncent une fois et demie plus;2;int;46,3;2,6
+Les conducteurs renoncent une fois et demie plus;2;des;9,1;1,4
+Les conducteurs renoncent une fois et demie plus;2;ext;-2;0,3
+Les conducteurs renoncent une fois et demie plus;3;q;-47,8;3,3
+Les conducteurs renoncent une fois et demie plus;3;loc;-7,6;4,2
+Les conducteurs renoncent une fois et demie plus;3;int;49,2;2,7
+Les conducteurs renoncent une fois et demie plus;3;des;9,5;1,5
+Les conducteurs renoncent une fois et demie plus;3;ext;-2;0,3
+Les conducteurs renoncent une fois et demie plus;r;q;-6,7;5,5
+Les conducteurs renoncent une fois et demie plus;r;loc;-1,5;1,3
+Les conducteurs renoncent une fois et demie plus;r;int;2,3;0,6
+Les conducteurs renoncent une fois et demie plus;r;des;-0,2;0,3
+Les conducteurs renoncent une fois et demie plus;r;ext;-1,7;0,3
+Report vers le vélo prudent;1;q;-21;6,5
+Report vers le vélo prudent;1;loc;-5,2;2,1
+Report vers le vélo prudent;1;int;0,9;1,1
+Report vers le vélo prudent;1;des;-0,1;0,4
+Report vers le vélo prudent;1;ext;-0,3;0,1
+Report vers le vélo prudent;4;q;-7,8;7,8
+Report vers le vélo prudent;4;loc;-0,4;1,1
+Report vers le vélo prudent;4;int;2,1;1,2
+Report vers le vélo prudent;4;des;0,5;0,3
+Report vers le vélo prudent;4;ext;-0,4;0,2
+Report vers le vélo prudent;5;q;-14,6;10
+Report vers le vélo prudent;5;loc;-7,7;1,3
+Report vers le vélo prudent;5;int;5,4;1,8
+Report vers le vélo prudent;5;des;1,1;0,3
+Report vers le vélo prudent;5;ext;-0,2;0,3
+Report vers le vélo prudent;2;q;-43,6;5,9
+Report vers le vélo prudent;2;loc;2,4;4,3
+Report vers le vélo prudent;2;int;48,4;2,5
+Report vers le vélo prudent;2;des;9,7;1,4
+Report vers le vélo prudent;2;ext;-0,5;0,3
+Report vers le vélo prudent;3;q;-47,5;3,4
+Report vers le vélo prudent;3;loc;-5;4,2
+Report vers le vélo prudent;3;int;51,3;2,6
+Report vers le vélo prudent;3;des;10,2;1,5
+Report vers le vélo prudent;3;ext;-0,4;0,3
+Report vers le vélo prudent;r;q;-6,8;5,5
+Report vers le vélo prudent;r;loc;-1,3;1,3
+Report vers le vélo prudent;r;int;2,4;0,6
+Report vers le vélo prudent;r;des;-0,1;0,3
+Report vers le vélo prudent;r;ext;-1,6;0,3
+Report vers le vélo optimiste;1;q;-20,2;6,4
+Report vers le vélo optimiste;1;loc;-7,2;1,9
+Report vers le vélo optimiste;1;int;0,1;1,1
+Report vers le vélo optimiste;1;des;-0,4;0,4
+Report vers le vélo optimiste;1;ext;-0,9;0,1
+Report vers le vélo optimiste;4;q;-6,4;7,9
+Report vers le vélo optimiste;4;loc;-3,5;1,1
+Report vers le vélo optimiste;4;int;0,9;1,3
+Report vers le vélo optimiste;4;des;0,1;0,2
+Report vers le vélo optimiste;4;ext;-1,4;0,3
+Report vers le vélo optimiste;5;q;-13,9;9,8
+Report vers le vélo optimiste;5;loc;-12,7;1,3
+Report vers le vélo optimiste;5;int;3,3;1,9
+Report vers le vélo optimiste;5;des;0,4;0,3
+Report vers le vélo optimiste;5;ext;-1,8;0,4
+Report vers le vélo optimiste;2;q;-42,1;5,3
+Report vers le vélo optimiste;2;loc;-0,2;4,3
+Report vers le vélo optimiste;2;int;46,6;2,5
+Report vers le vélo optimiste;2;des;9,2;1,5
+Report vers le vélo optimiste;2;ext;-1,4;0,3
+Report vers le vélo optimiste;3;q;-46,5;2,8
+Report vers le vélo optimiste;3;loc;-8,9;4
+Report vers le vélo optimiste;3;int;48,3;2,6
+Report vers le vélo optimiste;3;des;9,3;1,6
+Report vers le vélo optimiste;3;ext;-1,8;0,3
+Report vers le vélo optimiste;r;q;-6,5;5,6
+Report vers le vélo optimiste;r;loc;-1,6;1,3
+Report vers le vélo optimiste;r;int;2,2;0,6
+Report vers le vélo optimiste;r;des;-0,2;0,3
+Report vers le vélo optimiste;r;ext;-1,7;0,3
+30 % de transit, trajets locaux inchangés;1;q;-19,4;3
+30 % de transit, trajets locaux inchangés;1;loc;-5,7;2,2
+30 % de transit, trajets locaux inchangés;1;int;0,7;1,1
+30 % de transit, trajets locaux inchangés;1;des;-0,1;0,4
+30 % de transit, trajets locaux inchangés;1;ext;-0,4;0,1
+30 % de transit, trajets locaux inchangés;4;q;-5,7;3,9
+30 % de transit, trajets locaux inchangés;4;loc;-2,6;1,1
+30 % de transit, trajets locaux inchangés;4;int;1,5;0,9
+30 % de transit, trajets locaux inchangés;4;des;0,4;0,4
+30 % de transit, trajets locaux inchangés;4;ext;-0,6;0,2
+30 % de transit, trajets locaux inchangés;5;q;-11,7;3
+30 % de transit, trajets locaux inchangés;5;loc;-9;1
+30 % de transit, trajets locaux inchangés;5;int;4,6;1,4
+30 % de transit, trajets locaux inchangés;5;des;0,8;0,4
+30 % de transit, trajets locaux inchangés;5;ext;-0,5;0,3
+30 % de transit, trajets locaux inchangés;2;q;-32,2;6
+30 % de transit, trajets locaux inchangés;2;loc;-1,4;4,6
+30 % de transit, trajets locaux inchangés;2;int;48,9;2,7
+30 % de transit, trajets locaux inchangés;2;des;10,1;1,1
+30 % de transit, trajets locaux inchangés;2;ext;-0,7;0,7
+30 % de transit, trajets locaux inchangés;3;q;-37;4,8
+30 % de transit, trajets locaux inchangés;3;loc;-7,8;4,2
+30 % de transit, trajets locaux inchangés;3;int;51,4;2,4
+30 % de transit, trajets locaux inchangés;3;des;10,4;1,1
+30 % de transit, trajets locaux inchangés;3;ext;-0,6;0,6
+30 % de transit, trajets locaux inchangés;r;q;-8,9;3,3
+30 % de transit, trajets locaux inchangés;r;loc;-1,6;0,7
+30 % de transit, trajets locaux inchangés;r;int;2,2;0,6
+30 % de transit, trajets locaux inchangés;r;des;0,2;0,3
+30 % de transit, trajets locaux inchangés;r;ext;-1,1;0,3
+50 % de transit, trajets locaux inchangés;1;q;-6,3;2,5
+50 % de transit, trajets locaux inchangés;1;loc;-1,9;1,6
+50 % de transit, trajets locaux inchangés;1;int;1,1;1,2
+50 % de transit, trajets locaux inchangés;1;des;0,2;0,2
+50 % de transit, trajets locaux inchangés;1;ext;0;0,2
+50 % de transit, trajets locaux inchangés;4;q;-4;1,2
+50 % de transit, trajets locaux inchangés;4;loc;-6,1;1,7
+50 % de transit, trajets locaux inchangés;4;int;1,4;1,1
+50 % de transit, trajets locaux inchangés;4;des;0,9;0,4
+50 % de transit, trajets locaux inchangés;4;ext;0;0,3
+50 % de transit, trajets locaux inchangés;5;q;-9,4;1,7
+50 % de transit, trajets locaux inchangés;5;loc;-11,8;1,7
+50 % de transit, trajets locaux inchangés;5;int;3,7;1,3
+50 % de transit, trajets locaux inchangés;5;des;1,4;0,4
+50 % de transit, trajets locaux inchangés;5;ext;0;0,3
+50 % de transit, trajets locaux inchangés;2;q;-37,8;7,9
+50 % de transit, trajets locaux inchangés;2;loc;-17,1;5,5
+50 % de transit, trajets locaux inchangés;2;int;60,7;5,6
+50 % de transit, trajets locaux inchangés;2;des;15,2;1,3
+50 % de transit, trajets locaux inchangés;2;ext;-0,5;0,4
+50 % de transit, trajets locaux inchangés;3;q;-40,8;7,6
+50 % de transit, trajets locaux inchangés;3;loc;-21,5;5,3
+50 % de transit, trajets locaux inchangés;3;int;62,9;5,3
+50 % de transit, trajets locaux inchangés;3;des;15,4;1,1
+50 % de transit, trajets locaux inchangés;3;ext;-0,4;0,5
+50 % de transit, trajets locaux inchangés;r;q;-7,4;3,8
+50 % de transit, trajets locaux inchangés;r;loc;1,8;1,3
+50 % de transit, trajets locaux inchangés;r;int;1,9;1,6
+50 % de transit, trajets locaux inchangés;r;des;0,2;0,2
+50 % de transit, trajets locaux inchangés;r;ext;-0,1;0,2
+70 % de transit, trajets locaux inchangés;1;q;0,1;1,4
+70 % de transit, trajets locaux inchangés;1;loc;0;0,5
+70 % de transit, trajets locaux inchangés;1;int;1,1;2,1
+70 % de transit, trajets locaux inchangés;1;des;0,3;0,9
+70 % de transit, trajets locaux inchangés;1;ext;0;0,2
+70 % de transit, trajets locaux inchangés;4;q;-13,9;2
+70 % de transit, trajets locaux inchangés;4;loc;-12,5;0,8
+70 % de transit, trajets locaux inchangés;4;int;4,9;2,6
+70 % de transit, trajets locaux inchangés;4;des;3,5;1,1
+70 % de transit, trajets locaux inchangés;4;ext;0,7;0,2
+70 % de transit, trajets locaux inchangés;5;q;-17,1;1,1
+70 % de transit, trajets locaux inchangés;5;loc;-15,2;0,4
+70 % de transit, trajets locaux inchangés;5;int;4,5;2,4
+70 % de transit, trajets locaux inchangés;5;des;3;0,8
+70 % de transit, trajets locaux inchangés;5;ext;0,7;0,2
+70 % de transit, trajets locaux inchangés;2;q;-40,5;2,9
+70 % de transit, trajets locaux inchangés;2;loc;-37,7;1,9
+70 % de transit, trajets locaux inchangés;2;int;85,4;5,6
+70 % de transit, trajets locaux inchangés;2;des;26,7;1,9
+70 % de transit, trajets locaux inchangés;2;ext;-1,5;0,5
+70 % de transit, trajets locaux inchangés;3;q;-42,3;2,5
+70 % de transit, trajets locaux inchangés;3;loc;-39,3;2,2
+70 % de transit, trajets locaux inchangés;3;int;85,7;5,2
+70 % de transit, trajets locaux inchangés;3;des;26,9;2,4
+70 % de transit, trajets locaux inchangés;3;ext;-1,4;0,6
+70 % de transit, trajets locaux inchangés;r;q;-8,4;1,8
+70 % de transit, trajets locaux inchangés;r;loc;-2,5;1
+70 % de transit, trajets locaux inchangés;r;int;2,4;2,8
+70 % de transit, trajets locaux inchangés;r;des;-2,5;0,4
+70 % de transit, trajets locaux inchangés;r;ext;-0,7;0,2
+30 % de transit, total des voitures inchangé;1;q;-20,2;3,4
+30 % de transit, total des voitures inchangé;1;loc;-6,6;1,6
+30 % de transit, total des voitures inchangé;1;int;0,6;1,1
+30 % de transit, total des voitures inchangé;1;des;-0,2;0,5
+30 % de transit, total des voitures inchangé;1;ext;-0,4;0,2
+30 % de transit, total des voitures inchangé;4;q;-4,8;4,3
+30 % de transit, total des voitures inchangé;4;loc;-2,1;0,9
+30 % de transit, total des voitures inchangé;4;int;1,6;1,1
+30 % de transit, total des voitures inchangé;4;des;0,4;0,2
+30 % de transit, total des voitures inchangé;4;ext;-0,7;0,2
+30 % de transit, total des voitures inchangé;5;q;-11,9;4,3
+30 % de transit, total des voitures inchangé;5;loc;-9,6;1,8
+30 % de transit, total des voitures inchangé;5;int;4,7;1,7
+30 % de transit, total des voitures inchangé;5;des;0,9;0,2
+30 % de transit, total des voitures inchangé;5;ext;-0,4;0,3
+30 % de transit, total des voitures inchangé;2;q;-30;2,8
+30 % de transit, total des voitures inchangé;2;loc;0,8;4,3
+30 % de transit, total des voitures inchangé;2;int;47;2
+30 % de transit, total des voitures inchangé;2;des;9,2;1,2
+30 % de transit, total des voitures inchangé;2;ext;-0,7;0,3
+30 % de transit, total des voitures inchangé;3;q;-36,1;3,4
+30 % de transit, total des voitures inchangé;3;loc;-6,4;3,7
+30 % de transit, total des voitures inchangé;3;int;49,6;2,3
+30 % de transit, total des voitures inchangé;3;des;9,5;1,1
+30 % de transit, total des voitures inchangé;3;ext;-0,6;0,4
+30 % de transit, total des voitures inchangé;r;q;-6,4;3,4
+30 % de transit, total des voitures inchangé;r;loc;-1,5;1,7
+30 % de transit, total des voitures inchangé;r;int;2,5;0,5
+30 % de transit, total des voitures inchangé;r;des;-0,1;0
+30 % de transit, total des voitures inchangé;r;ext;-1,3;0,4
+50 % de transit, total des voitures inchangé;1;q;-15,7;3,5
+50 % de transit, total des voitures inchangé;1;loc;-6,7;1,5
+50 % de transit, total des voitures inchangé;1;int;1,1;1
+50 % de transit, total des voitures inchangé;1;des;-0,2;0,4
+50 % de transit, total des voitures inchangé;1;ext;-0,3;0,2
+50 % de transit, total des voitures inchangé;4;q;-2,8;1,2
+50 % de transit, total des voitures inchangé;4;loc;-3,4;1,5
+50 % de transit, total des voitures inchangé;4;int;1,5;0,8
+50 % de transit, total des voitures inchangé;4;des;0,3;0,3
+50 % de transit, total des voitures inchangé;4;ext;-0,4;0,2
+50 % de transit, total des voitures inchangé;5;q;-13;4,1
+50 % de transit, total des voitures inchangé;5;loc;-11;0,8
+50 % de transit, total des voitures inchangé;5;int;4,7;1,4
+50 % de transit, total des voitures inchangé;5;des;0,7;0,2
+50 % de transit, total des voitures inchangé;5;ext;-0,2;0,2
+50 % de transit, total des voitures inchangé;2;q;-16,3;8,7
+50 % de transit, total des voitures inchangé;2;loc;-1,4;5,3
+50 % de transit, total des voitures inchangé;2;int;46,7;2,2
+50 % de transit, total des voitures inchangé;2;des;8,5;1
+50 % de transit, total des voitures inchangé;2;ext;-0,6;0,6
+50 % de transit, total des voitures inchangé;3;q;-28,6;7,1
+50 % de transit, total des voitures inchangé;3;loc;-9,6;4,5
+50 % de transit, total des voitures inchangé;3;int;48,6;2
+50 % de transit, total des voitures inchangé;3;des;8,8;0,9
+50 % de transit, total des voitures inchangé;3;ext;-0,4;0,5
+50 % de transit, total des voitures inchangé;r;q;-11,3;2,4
+50 % de transit, total des voitures inchangé;r;loc;-2,9;0,5
+50 % de transit, total des voitures inchangé;r;int;2,6;1,1
+50 % de transit, total des voitures inchangé;r;des;0;0,3
+50 % de transit, total des voitures inchangé;r;ext;-0,7;0,4
+70 % de transit, total des voitures inchangé;1;q;-7,2;4,4
+70 % de transit, total des voitures inchangé;1;loc;-4,6;1,9
+70 % de transit, total des voitures inchangé;1;int;2,3;1,5
+70 % de transit, total des voitures inchangé;1;des;0,1;0,6
+70 % de transit, total des voitures inchangé;1;ext;-0,1;0,1
+70 % de transit, total des voitures inchangé;4;q;-3,9;1,6
+70 % de transit, total des voitures inchangé;4;loc;-4,7;1,5
+70 % de transit, total des voitures inchangé;4;int;1,3;0,6
+70 % de transit, total des voitures inchangé;4;des;0,5;0,2
+70 % de transit, total des voitures inchangé;4;ext;-0,1;0,1
+70 % de transit, total des voitures inchangé;5;q;-11;1,6
+70 % de transit, total des voitures inchangé;5;loc;-10,9;1
+70 % de transit, total des voitures inchangé;5;int;5,5;1,4
+70 % de transit, total des voitures inchangé;5;des;1,2;0,1
+70 % de transit, total des voitures inchangé;5;ext;0;0,2
+70 % de transit, total des voitures inchangé;2;q;-11,7;7,9
+70 % de transit, total des voitures inchangé;2;loc;-6,2;6,3
+70 % de transit, total des voitures inchangé;2;int;47;3,9
+70 % de transit, total des voitures inchangé;2;des;8,4;0,5
+70 % de transit, total des voitures inchangé;2;ext;-0,1;0,6
+70 % de transit, total des voitures inchangé;3;q;-19;6,5
+70 % de transit, total des voitures inchangé;3;loc;-14,2;3,4
+70 % de transit, total des voitures inchangé;3;int;48,8;4,4
+70 % de transit, total des voitures inchangé;3;des;8,5;0,5
+70 % de transit, total des voitures inchangé;3;ext;0,1;0,6
+70 % de transit, total des voitures inchangé;r;q;-11,4;5,4
+70 % de transit, total des voitures inchangé;r;loc;-3,9;1,4
+70 % de transit, total des voitures inchangé;r;int;2,1;1
+70 % de transit, total des voitures inchangé;r;des;0,3;0,3
+70 % de transit, total des voitures inchangé;r;ext;0;0,2
+15 % de voitures en moins partout;1;q;-6;3,8
+15 % de voitures en moins partout;1;loc;-0,8;1,2
+15 % de voitures en moins partout;1;int;0,5;0,8
+15 % de voitures en moins partout;1;des;0,1;0,2
+15 % de voitures en moins partout;1;ext;-0,8;0,3
+15 % de voitures en moins partout;4;q;0,8;6,6
+15 % de voitures en moins partout;4;loc;-1,5;0,8
+15 % de voitures en moins partout;4;int;2,1;1
+15 % de voitures en moins partout;4;des;0,6;0,2
+15 % de voitures en moins partout;4;ext;-0,9;0,3
+15 % de voitures en moins partout;5;q;2,6;3,4
+15 % de voitures en moins partout;5;loc;-8,4;2,5
+15 % de voitures en moins partout;5;int;5,8;1,3
+15 % de voitures en moins partout;5;des;1,3;0,1
+15 % de voitures en moins partout;5;ext;-0,8;0,2
+15 % de voitures en moins partout;2;q;-14,4;10,7
+15 % de voitures en moins partout;2;loc;14,5;7,1
+15 % de voitures en moins partout;2;int;37,1;2,2
+15 % de voitures en moins partout;2;des;7,7;1,1
+15 % de voitures en moins partout;2;ext;-0,7;0,7
+15 % de voitures en moins partout;3;q;-15,6;10,5
+15 % de voitures en moins partout;3;loc;5,9;6,7
+15 % de voitures en moins partout;3;int;40,8;2,3
+15 % de voitures en moins partout;3;des;8,3;1
+15 % de voitures en moins partout;3;ext;-0,6;0,7
+15 % de voitures en moins partout;r;q;-7,4;8,3
+15 % de voitures en moins partout;r;loc;0;2,3
+15 % de voitures en moins partout;r;int;2,6;0,6
+15 % de voitures en moins partout;r;des;0,4;0,4
+15 % de voitures en moins partout;r;ext;-1,4;0,4
+15 % de voitures en plus partout;1;q;-9,1;2
+15 % de voitures en plus partout;1;loc;-1,8;0,9
+15 % de voitures en plus partout;1;int;1,3;0,7
+15 % de voitures en plus partout;1;des;-0,2;0,3
+15 % de voitures en plus partout;1;ext;-0,8;0,2
+15 % de voitures en plus partout;4;q;-0,4;2,2
+15 % de voitures en plus partout;4;loc;-5,7;2
+15 % de voitures en plus partout;4;int;1,5;1
+15 % de voitures en plus partout;4;des;0,2;0,3
+15 % de voitures en plus partout;4;ext;-0,9;0,3
+15 % de voitures en plus partout;5;q;-8,4;2,9
+15 % de voitures en plus partout;5;loc;-10,7;2,4
+15 % de voitures en plus partout;5;int;4,4;1,1
+15 % de voitures en plus partout;5;des;0,6;0,2
+15 % de voitures en plus partout;5;ext;-0,8;0,3
+15 % de voitures en plus partout;2;q;-44,3;6
+15 % de voitures en plus partout;2;loc;-13,2;2,9
+15 % de voitures en plus partout;2;int;67,8;4
+15 % de voitures en plus partout;2;des;13,2;1,5
+15 % de voitures en plus partout;2;ext;1;0,3
+15 % de voitures en plus partout;3;q;-50,4;3,7
+15 % de voitures en plus partout;3;loc;-18,1;2,3
+15 % de voitures en plus partout;3;int;71,3;4,1
+15 % de voitures en plus partout;3;des;13,5;1,6
+15 % de voitures en plus partout;3;ext;1,2;0,3
+15 % de voitures en plus partout;r;q;-12,4;2,2
+15 % de voitures en plus partout;r;loc;0,1;1,4
+15 % de voitures en plus partout;r;int;1,5;1,8
+15 % de voitures en plus partout;r;des;-0,2;0,2
+15 % de voitures en plus partout;r;ext;-1,1;0,2
+Rues et feux : 20 % de capacité en moins;1;q;-18,5;5,6
+Rues et feux : 20 % de capacité en moins;1;loc;-5,7;2,1
+Rues et feux : 20 % de capacité en moins;1;int;0,9;1,3
+Rues et feux : 20 % de capacité en moins;1;des;0;0,5
+Rues et feux : 20 % de capacité en moins;1;ext;-0,5;0,2
+Rues et feux : 20 % de capacité en moins;4;q;-6,8;6,5
+Rues et feux : 20 % de capacité en moins;4;loc;-2,8;1,3
+Rues et feux : 20 % de capacité en moins;4;int;1,6;1,1
+Rues et feux : 20 % de capacité en moins;4;des;0,4;0,2
+Rues et feux : 20 % de capacité en moins;4;ext;-0,8;0,3
+Rues et feux : 20 % de capacité en moins;5;q;-12,4;6,6
+Rues et feux : 20 % de capacité en moins;5;loc;-8,4;1,1
+Rues et feux : 20 % de capacité en moins;5;int;5;1,5
+Rues et feux : 20 % de capacité en moins;5;des;1;0,2
+Rues et feux : 20 % de capacité en moins;5;ext;-0,7;0,3
+Rues et feux : 20 % de capacité en moins;2;q;-46,6;4,3
+Rues et feux : 20 % de capacité en moins;2;loc;-2,1;4,7
+Rues et feux : 20 % de capacité en moins;2;int;51,1;3,6
+Rues et feux : 20 % de capacité en moins;2;des;11,4;1,1
+Rues et feux : 20 % de capacité en moins;2;ext;-1,1;0,4
+Rues et feux : 20 % de capacité en moins;3;q;-49,5;3,7
+Rues et feux : 20 % de capacité en moins;3;loc;-7,4;4,6
+Rues et feux : 20 % de capacité en moins;3;int;54,9;3,4
+Rues et feux : 20 % de capacité en moins;3;des;12,2;1,2
+Rues et feux : 20 % de capacité en moins;3;ext;-1;0,4
+Rues et feux : 20 % de capacité en moins;r;q;-9,5;6,1
+Rues et feux : 20 % de capacité en moins;r;loc;-1,2;0,8
+Rues et feux : 20 % de capacité en moins;r;int;1,8;0,6
+Rues et feux : 20 % de capacité en moins;r;des;0;0,3
+Rues et feux : 20 % de capacité en moins;r;ext;-1,5;0,3
+Rues et feux : 20 % de capacité en plus;1;q;-21,1;7,8
+Rues et feux : 20 % de capacité en plus;1;loc;-6,3;1,4
+Rues et feux : 20 % de capacité en plus;1;int;0;1,2
+Rues et feux : 20 % de capacité en plus;1;des;-0,1;0,4
+Rues et feux : 20 % de capacité en plus;1;ext;-0,4;0,2
+Rues et feux : 20 % de capacité en plus;4;q;-6,8;8,1
+Rues et feux : 20 % de capacité en plus;4;loc;-2,6;1,3
+Rues et feux : 20 % de capacité en plus;4;int;1,4;1,5
+Rues et feux : 20 % de capacité en plus;4;des;0,2;0,2
+Rues et feux : 20 % de capacité en plus;4;ext;-1;0,3
+Rues et feux : 20 % de capacité en plus;5;q;-15,9;9,7
+Rues et feux : 20 % de capacité en plus;5;loc;-10,5;1,5
+Rues et feux : 20 % de capacité en plus;5;int;4,4;2
+Rues et feux : 20 % de capacité en plus;5;des;0,5;0,2
+Rues et feux : 20 % de capacité en plus;5;ext;-0,8;0,3
+Rues et feux : 20 % de capacité en plus;2;q;-38,3;5,7
+Rues et feux : 20 % de capacité en plus;2;loc;2,3;4,9
+Rues et feux : 20 % de capacité en plus;2;int;45,3;2,9
+Rues et feux : 20 % de capacité en plus;2;des;8;1,5
+Rues et feux : 20 % de capacité en plus;2;ext;-1,3;0,5
+Rues et feux : 20 % de capacité en plus;3;q;-46;5,9
+Rues et feux : 20 % de capacité en plus;3;loc;-5,4;4,2
+Rues et feux : 20 % de capacité en plus;3;int;48,3;2,3
+Rues et feux : 20 % de capacité en plus;3;des;8,4;1,6
+Rues et feux : 20 % de capacité en plus;3;ext;-1,1;0,4
+Rues et feux : 20 % de capacité en plus;r;q;-0,2;0,9
+Rues et feux : 20 % de capacité en plus;r;loc;-1,1;1,7
+Rues et feux : 20 % de capacité en plus;r;int;2,8;0,5
+Rues et feux : 20 % de capacité en plus;r;des;-0,2;0,2
+Rues et feux : 20 % de capacité en plus;r;ext;-1,5;0,3
+Bouchons 30 % moins pénalisants dans les rues;1;q;-20,2;5
+Bouchons 30 % moins pénalisants dans les rues;1;loc;-6,4;1,3
+Bouchons 30 % moins pénalisants dans les rues;1;int;0,6;1
+Bouchons 30 % moins pénalisants dans les rues;1;des;0;0,5
+Bouchons 30 % moins pénalisants dans les rues;1;ext;-0,6;0,2
+Bouchons 30 % moins pénalisants dans les rues;4;q;-6,3;8,1
+Bouchons 30 % moins pénalisants dans les rues;4;loc;-2,1;0,8
+Bouchons 30 % moins pénalisants dans les rues;4;int;1,4;1
+Bouchons 30 % moins pénalisants dans les rues;4;des;0,3;0,3
+Bouchons 30 % moins pénalisants dans les rues;4;ext;-0,9;0,2
+Bouchons 30 % moins pénalisants dans les rues;5;q;-15,1;8,1
+Bouchons 30 % moins pénalisants dans les rues;5;loc;-9,9;1,2
+Bouchons 30 % moins pénalisants dans les rues;5;int;4,8;1,9
+Bouchons 30 % moins pénalisants dans les rues;5;des;1;0,3
+Bouchons 30 % moins pénalisants dans les rues;5;ext;-0,6;0,1
+Bouchons 30 % moins pénalisants dans les rues;2;q;-39,7;7,6
+Bouchons 30 % moins pénalisants dans les rues;2;loc;0,4;4,9
+Bouchons 30 % moins pénalisants dans les rues;2;int;46,7;2,4
+Bouchons 30 % moins pénalisants dans les rues;2;des;10,1;1,6
+Bouchons 30 % moins pénalisants dans les rues;2;ext;-0,7;0,5
+Bouchons 30 % moins pénalisants dans les rues;3;q;-44,8;5,1
+Bouchons 30 % moins pénalisants dans les rues;3;loc;-7,2;4,2
+Bouchons 30 % moins pénalisants dans les rues;3;int;49;2,1
+Bouchons 30 % moins pénalisants dans les rues;3;des;10,5;1,6
+Bouchons 30 % moins pénalisants dans les rues;3;ext;-0,6;0,4
+Bouchons 30 % moins pénalisants dans les rues;r;q;-5,4;2,6
+Bouchons 30 % moins pénalisants dans les rues;r;loc;-1,8;1,7
+Bouchons 30 % moins pénalisants dans les rues;r;int;2,5;0,5
+Bouchons 30 % moins pénalisants dans les rues;r;des;0;0,3
+Bouchons 30 % moins pénalisants dans les rues;r;ext;-1,4;0,3
+Bouchons 30 % plus pénalisants dans les rues;1;q;-18,9;9,2
+Bouchons 30 % plus pénalisants dans les rues;1;loc;-6,3;1,9
+Bouchons 30 % plus pénalisants dans les rues;1;int;0,5;1,1
+Bouchons 30 % plus pénalisants dans les rues;1;des;-0,2;0,5
+Bouchons 30 % plus pénalisants dans les rues;1;ext;-0,5;0,1
+Bouchons 30 % plus pénalisants dans les rues;4;q;-5,3;5,3
+Bouchons 30 % plus pénalisants dans les rues;4;loc;-2,2;1,1
+Bouchons 30 % plus pénalisants dans les rues;4;int;1,5;1,3
+Bouchons 30 % plus pénalisants dans les rues;4;des;0,2;0,2
+Bouchons 30 % plus pénalisants dans les rues;4;ext;-0,9;0,2
+Bouchons 30 % plus pénalisants dans les rues;5;q;-14;9,4
+Bouchons 30 % plus pénalisants dans les rues;5;loc;-9,3;1,3
+Bouchons 30 % plus pénalisants dans les rues;5;int;4,6;1,8
+Bouchons 30 % plus pénalisants dans les rues;5;des;0,7;0,2
+Bouchons 30 % plus pénalisants dans les rues;5;ext;-0,6;0,3
+Bouchons 30 % plus pénalisants dans les rues;2;q;-44,4;4,5
+Bouchons 30 % plus pénalisants dans les rues;2;loc;0,9;3,6
+Bouchons 30 % plus pénalisants dans les rues;2;int;48;2,3
+Bouchons 30 % plus pénalisants dans les rues;2;des;9;1,4
+Bouchons 30 % plus pénalisants dans les rues;2;ext;-1,1;0,3
+Bouchons 30 % plus pénalisants dans les rues;3;q;-47,7;4,1
+Bouchons 30 % plus pénalisants dans les rues;3;loc;-6,1;3,6
+Bouchons 30 % plus pénalisants dans les rues;3;int;50,8;2,2
+Bouchons 30 % plus pénalisants dans les rues;3;des;9,4;1,4
+Bouchons 30 % plus pénalisants dans les rues;3;ext;-1;0,2
+Bouchons 30 % plus pénalisants dans les rues;r;q;-8,5;6,3
+Bouchons 30 % plus pénalisants dans les rues;r;loc;-1,6;1
+Bouchons 30 % plus pénalisants dans les rues;r;int;2;0,4
+Bouchons 30 % plus pénalisants dans les rues;r;des;0;0,2
+Bouchons 30 % plus pénalisants dans les rues;r;ext;-1,5;0,5
+Aucun transit guidé par GPS;1;q;-18,2;6,7
+Aucun transit guidé par GPS;1;loc;-6;1,9
+Aucun transit guidé par GPS;1;int;0,6;1,1
+Aucun transit guidé par GPS;1;des;-0,2;0,4
+Aucun transit guidé par GPS;1;ext;-0,6;0,2
+Aucun transit guidé par GPS;4;q;-6,3;9,7
+Aucun transit guidé par GPS;4;loc;-2,1;1,1
+Aucun transit guidé par GPS;4;int;1,5;1,2
+Aucun transit guidé par GPS;4;des;0,3;0,3
+Aucun transit guidé par GPS;4;ext;-0,9;0,3
+Aucun transit guidé par GPS;5;q;-13,8;10,7
+Aucun transit guidé par GPS;5;loc;-9,4;1,2
+Aucun transit guidé par GPS;5;int;4,7;1,9
+Aucun transit guidé par GPS;5;des;0,9;0,4
+Aucun transit guidé par GPS;5;ext;-0,7;0,3
+Aucun transit guidé par GPS;2;q;-46,2;11,6
+Aucun transit guidé par GPS;2;loc;1,3;4,5
+Aucun transit guidé par GPS;2;int;47,6;2,6
+Aucun transit guidé par GPS;2;des;9,4;1,5
+Aucun transit guidé par GPS;2;ext;-0,9;0,3
+Aucun transit guidé par GPS;3;q;-54,2;10,3
+Aucun transit guidé par GPS;3;loc;-6,1;4,3
+Aucun transit guidé par GPS;3;int;50,4;2,6
+Aucun transit guidé par GPS;3;des;9,8;1,5
+Aucun transit guidé par GPS;3;ext;-0,8;0,3
+Aucun transit guidé par GPS;r;q;-2,7;2,7
+Aucun transit guidé par GPS;r;loc;-1,4;1,3
+Aucun transit guidé par GPS;r;int;2,3;0,6
+Aucun transit guidé par GPS;r;des;-0,2;0,2
+Aucun transit guidé par GPS;r;ext;-1,7;0,4
+Tout le transit guidé par GPS;1;q;-20,7;6,5
+Tout le transit guidé par GPS;1;loc;-6,2;1,7
+Tout le transit guidé par GPS;1;int;0,5;1,2
+Tout le transit guidé par GPS;1;des;-0,3;0,4
+Tout le transit guidé par GPS;1;ext;-0,6;0,1
+Tout le transit guidé par GPS;4;q;-8,5;9,5
+Tout le transit guidé par GPS;4;loc;-2,1;1,1
+Tout le transit guidé par GPS;4;int;1,5;1,2
+Tout le transit guidé par GPS;4;des;0,3;0,2
+Tout le transit guidé par GPS;4;ext;-0,9;0,3
+Tout le transit guidé par GPS;5;q;-13,7;8,8
+Tout le transit guidé par GPS;5;loc;-9,1;1,1
+Tout le transit guidé par GPS;5;int;4,7;1,9
+Tout le transit guidé par GPS;5;des;0,8;0,2
+Tout le transit guidé par GPS;5;ext;-0,7;0,3
+Tout le transit guidé par GPS;2;q;-39,2;5,3
+Tout le transit guidé par GPS;2;loc;1;4,3
+Tout le transit guidé par GPS;2;int;47,6;2,5
+Tout le transit guidé par GPS;2;des;9,5;1,5
+Tout le transit guidé par GPS;2;ext;-0,9;0,3
+Tout le transit guidé par GPS;3;q;-41,8;5,1
+Tout le transit guidé par GPS;3;loc;-6,4;3,9
+Tout le transit guidé par GPS;3;int;50,3;2,5
+Tout le transit guidé par GPS;3;des;9,9;1,5
+Tout le transit guidé par GPS;3;ext;-0,9;0,3
+Tout le transit guidé par GPS;r;q;-9,9;8,7
+Tout le transit guidé par GPS;r;loc;-1,7;1,3
+Tout le transit guidé par GPS;r;int;2,1;0,5
+Tout le transit guidé par GPS;r;des;-0,2;0,4
+Tout le transit guidé par GPS;r;ext;-1,5;0,4
+Autre estimation du trafic régional (v72);1;q;-19,5;6,7
+Autre estimation du trafic régional (v72);1;loc;-6,4;2,7
+Autre estimation du trafic régional (v72);1;int;0,2;0,8
+Autre estimation du trafic régional (v72);1;des;-0,1;0,4
+Autre estimation du trafic régional (v72);1;ext;-0,4;0,3
+Autre estimation du trafic régional (v72);4;q;-4,5;6,2
+Autre estimation du trafic régional (v72);4;loc;-1,8;1,3
+Autre estimation du trafic régional (v72);4;int;1,5;1,1
+Autre estimation du trafic régional (v72);4;des;0,2;0,4
+Autre estimation du trafic régional (v72);4;ext;-0,9;0,4
+Autre estimation du trafic régional (v72);5;q;-12,2;8,8
+Autre estimation du trafic régional (v72);5;loc;-10,2;2
+Autre estimation du trafic régional (v72);5;int;4,7;1,7
+Autre estimation du trafic régional (v72);5;des;0,8;0,4
+Autre estimation du trafic régional (v72);5;ext;-0,7;0,3
+Autre estimation du trafic régional (v72);2;q;-48,3;6,7
+Autre estimation du trafic régional (v72);2;loc;4,6;4,9
+Autre estimation du trafic régional (v72);2;int;44,8;3
+Autre estimation du trafic régional (v72);2;des;7,4;1,4
+Autre estimation du trafic régional (v72);2;ext;-0,3;0,3
+Autre estimation du trafic régional (v72);3;q;-50;5,9
+Autre estimation du trafic régional (v72);3;loc;-3;4,8
+Autre estimation du trafic régional (v72);3;int;47,9;2,7
+Autre estimation du trafic régional (v72);3;des;7,9;1,4
+Autre estimation du trafic régional (v72);3;ext;-0,2;0,3
+Autre estimation du trafic régional (v72);r;q;-4,3;2,3
+Autre estimation du trafic régional (v72);r;loc;-1,6;1,2
+Autre estimation du trafic régional (v72);r;int;2,1;0,6
+Autre estimation du trafic régional (v72);r;des;-0,1;0,5
+Autre estimation du trafic régional (v72);r;ext;-1,5;0,3
+Métro 15 ouvert, avant et après le plan;1;q;-16,7;5,3
+Métro 15 ouvert, avant et après le plan;1;loc;-5,6;1,4
+Métro 15 ouvert, avant et après le plan;1;int;0,4;1,2
+Métro 15 ouvert, avant et après le plan;1;des;0;0,3
+Métro 15 ouvert, avant et après le plan;1;ext;-0,5;0,3
+Métro 15 ouvert, avant et après le plan;4;q;-3,2;4
+Métro 15 ouvert, avant et après le plan;4;loc;-2,3;1,1
+Métro 15 ouvert, avant et après le plan;4;int;1,5;1,5
+Métro 15 ouvert, avant et après le plan;4;des;0,4;0,2
+Métro 15 ouvert, avant et après le plan;4;ext;-0,9;0,2
+Métro 15 ouvert, avant et après le plan;5;q;-11,5;6,3
+Métro 15 ouvert, avant et après le plan;5;loc;-10;0,9
+Métro 15 ouvert, avant et après le plan;5;int;4,9;2
+Métro 15 ouvert, avant et après le plan;5;des;1;0,2
+Métro 15 ouvert, avant et après le plan;5;ext;-0,6;0,2
+Métro 15 ouvert, avant et après le plan;2;q;-36;7
+Métro 15 ouvert, avant et après le plan;2;loc;4,7;5,4
+Métro 15 ouvert, avant et après le plan;2;int;46,5;2,5
+Métro 15 ouvert, avant et après le plan;2;des;10,2;1,7
+Métro 15 ouvert, avant et après le plan;2;ext;0,8;0,3
+Métro 15 ouvert, avant et après le plan;3;q;-41,1;5,9
+Métro 15 ouvert, avant et après le plan;3;loc;-2,8;5
+Métro 15 ouvert, avant et après le plan;3;int;49,3;2,4
+Métro 15 ouvert, avant et après le plan;3;des;10,7;1,7
+Métro 15 ouvert, avant et après le plan;3;ext;1;0,3
+Métro 15 ouvert, avant et après le plan;r;q;-4;3,4
+Métro 15 ouvert, avant et après le plan;r;loc;-1,2;1,7
+Métro 15 ouvert, avant et après le plan;r;int;2,9;0,7
+Métro 15 ouvert, avant et après le plan;r;des;0,3;0,5
+Métro 15 ouvert, avant et après le plan;r;ext;-1,4;0,4
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;1;q;-19,4;7,9
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;1;loc;-6;2,1
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;1;int;0,5;1
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;1;des;0,1;0,3
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;1;ext;-0,5;0,2
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;4;q;-8,6;6,7
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;4;loc;-1,5;0,9
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;4;int;1,3;1,4
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;4;des;0,4;0,3
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;4;ext;-0,8;0,3
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;5;q;-15,3;8
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;5;loc;-8,6;0,8
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;5;int;4,6;1,8
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;5;des;0,9;0,3
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;5;ext;-0,5;0,4
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;2;q;-43;5,9
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;2;loc;5,3;3,5
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;2;int;47;2,1
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;2;des;8,9;1
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;2;ext;-1,5;0,6
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;3;q;-47,4;4,5
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;3;loc;-2,9;3
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;3;int;50;2,1
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;3;des;9,4;1,1
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;3;ext;-1,3;0,6
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;r;q;-6,4;2,5
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;r;loc;-0,8;1,6
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;r;int;2,3;0,7
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;r;des;0;0,3
+Matin : 30 % d'entrées en plus, 30 % de sorties en moins;r;ext;-1,4;0,3
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;1;q;-21,4;11,3
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;1;loc;-6,1;2,1
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;1;int;0,5;1,3
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;1;des;-0,1;0,4
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;1;ext;-0,5;0,3
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;4;q;-4,2;4,6
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;4;loc;-3,7;2
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;4;int;1,3;1,6
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;4;des;0,3;0,5
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;4;ext;-0,8;0,4
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;5;q;-12,4;8
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;5;loc;-9,8;1,4
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;5;int;4,7;1,8
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;5;des;0,9;0,4
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;5;ext;-0,6;0,3
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;2;q;-40,3;9
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;2;loc;-2,9;4,9
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;2;int;48,9;2,5
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;2;des;10,2;1,2
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;2;ext;-0,9;0,4
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;3;q;-46,3;7,4
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;3;loc;-9,7;4,9
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;3;int;51,8;2,5
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;3;des;10,6;1,2
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;3;ext;-0,8;0,5
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;r;q;-8,6;6,7
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;r;loc;-1,4;0,3
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;r;int;2,3;0,3
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;r;des;0;0,2
+Soir : 30 % de sorties en plus, 30 % d'entrées en moins;r;ext;-1,5;0,3
