@@ -2,7 +2,7 @@
 
 Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circulation : sens uniques, filtres, fermetures, travaux. Les chiffres sont des ordres de grandeur issus d'un modèle.
 
-`index.html` ouvre la dernière version, la **v107**. Ce qu'elle change et ses limites : [notes de la v107](versions/v107/LISEZMOI.md).
+`index.html` ouvre la dernière version, la **v108**. Ce qu'elle change et ses limites : [notes de la v108](versions/v108/LISEZMOI.md).
 
 ## Où trouver quoi
 
@@ -17,17 +17,18 @@ Le site public reprend toutes les pages, mais pas les fichiers de travail des ve
 
 ## Sources et méthodes
 
-- **Toutes les sources** : [registre des sources](versions/v107/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
-- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v107](versions/v107).
-- **Fiabilité** : [audit de la v92](versions/v107/audit_v92.md), [rapport de validation et de robustesse](versions/v107/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v107/hypotheses_et_limites.md), [données manquantes](versions/v107/donnees_manquantes.md).
-- **Influence de chaque source** : [méthode et résultats](versions/v107/methode_influence_sources.md), [tous les chiffres](versions/v107/influence_sources.csv).
-- **Place à végétaliser** : [méthode, sources et limites](versions/v107/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v107/calcul/largeurs_rues.csv), [règles de plantation](versions/v107/calcul/regles_plantation.json).
-- **CO2 absorbé par des arbres** : [méthode, sources et limites](versions/v107/methode_co2_arbres.md), [valeurs du calcul](versions/v107/calcul/carbone_arbres.json).
-- **Bus animés en direct** : [méthode, contrôles et limites](versions/v107/methode_bus_animes.md), [installer le relais](versions/v107/relais/INSTALLATION.md).
-- **Travaux datés** : [règle, sources et limites](versions/v107/methode_travaux_dates.md), [tableau des chantiers](versions/v107/calcul/travaux.csv).
-- **Coût des plans** : [calcul, sources et limites](versions/v107/methode_couts.md), [prix et liens](versions/v107/calcul/couts_prix.csv), [recherche et cas réels](recherches/couts_v1/sources_et_prix.md).
-- **Bruit du trafic** : [calcul, sources et limites](versions/v107/methode_bruit.md), [valeurs et liens](versions/v107/calcul/bruit_parametres.json).
-- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v107/calcul/audit_qualite_donnees.txt).
+- **Toutes les sources** : [registre des sources](versions/v108/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
+- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v108](versions/v108).
+- **Fiabilité** : [audit de la v92](versions/v108/audit_v92.md), [rapport de validation et de robustesse](versions/v108/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v108/hypotheses_et_limites.md), [données manquantes](versions/v108/donnees_manquantes.md).
+- **Influence de chaque source** : [méthode et résultats](versions/v108/methode_influence_sources.md), [tous les chiffres](versions/v108/influence_sources.csv).
+- **Place à végétaliser** : [méthode, sources et limites](versions/v108/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v108/calcul/largeurs_rues.csv), [règles de plantation](versions/v108/calcul/regles_plantation.json).
+- **CO2 absorbé par des arbres** : [méthode, sources et limites](versions/v108/methode_co2_arbres.md), [valeurs du calcul](versions/v108/calcul/carbone_arbres.json).
+- **Bus animés en direct** : [méthode, contrôles et limites](versions/v108/methode_bus_animes.md), [installer le relais](versions/v108/relais/INSTALLATION.md).
+- **Travaux datés** : [règle, sources et limites](versions/v108/methode_travaux_dates.md), [tableau des chantiers](versions/v108/calcul/travaux.csv).
+- **Coût des plans** : [calcul, sources et limites](versions/v108/methode_couts.md), [prix et liens](versions/v108/calcul/couts_prix.csv), [recherche et cas réels](recherches/couts_v1/sources_et_prix.md).
+- **Bruit du trafic** : [calcul, sources et limites](versions/v108/methode_bruit.md), [valeurs et liens](versions/v108/calcul/bruit_parametres.json).
+- **Écoles** : [liste, calcul et limites](versions/v108/methode_ecoles.md), [tableau des écoles](versions/v108/calcul/ecoles.csv), [préparation](recherches/maquette_ecoles/LISEZMOI.md).
+- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v108/calcul/audit_qualite_donnees.txt).
 
 Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs d'OpenStreetMap, licence ODbL), d'Île-de-France Mobilités, de la Base Adresse Nationale, de la base des accidents BAAC, du Département de la Seine-Saint-Denis, de la DRIEAT et de la Ville de Paris. Chaque donnée garde la licence de sa source. Les horaires et tracés de bus (`sources/bus/bus_animes.json`) contiennent des informations de « Réseaux urbains et interurbains d'Île-de-France Mobilités », sous Licence Mobilités.
 
@@ -35,6 +36,7 @@ Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs 
 
 | Version | Page | Notes |
 |---|---|---|
+| v108 | [simulateur_v108.html](versions/v108/simulateur_v108.html) | [notes](versions/v108/LISEZMOI.md) |
 | v107 | [simulateur_v107.html](versions/v107/simulateur_v107.html) | [notes](versions/v107/LISEZMOI.md) |
 | v106 | [simulateur_v106.html](versions/v106/simulateur_v106.html) | [notes](versions/v106/LISEZMOI.md) |
 | v105 | [simulateur_v105.html](versions/v105/simulateur_v105.html) | [notes](versions/v105/LISEZMOI.md) |
