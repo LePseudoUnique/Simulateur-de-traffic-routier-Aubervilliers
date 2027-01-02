@@ -10,8 +10,10 @@ Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circul
 |---|---|
 | `versions/` | Chaque version, avec sa page, son calcul, ses données, ses méthodes et ses contrôles |
 | `recherches/` | Essais, diagnostics, maquettes et préparations |
-| `outils/` | Ajouter une version, reconstituer un dossier complet |
+| `outils/` | Ajouter une version, reconstituer un dossier complet, préparer le site public |
 | Trois PDF | Documents du Département sur le projet de l'avenue de la République (RD 20) |
+
+Le site public reprend toutes les pages, mais pas les fichiers de travail des versions (`sources/`, `calcul/`…), qui se lisent ici. Raison : [GitHub Pages limite un site à 1 Go](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Le tri est fait par `outils/site.py` à chaque mise en ligne.
 
 ## Sources et méthodes
 
