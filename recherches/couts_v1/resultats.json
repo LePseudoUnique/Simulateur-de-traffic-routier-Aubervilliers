@@ -1,0 +1,46 @@
+{
+ "unitaires": {
+  "sens_unique": [
+   432,
+   4000
+  ],
+  "filtre_fixe": [
+   757,
+   4960
+  ],
+  "filtre_escamotable": [
+   2585,
+   6838
+  ],
+  "filtre_bus": [
+   6846,
+   10960
+  ],
+  "arbre": [
+   2000,
+   7000
+  ]
+ },
+ "plans": {
+  "12 rues": [
+   5184,
+   96000
+  ],
+  "13 rues": [
+   5616,
+   104000
+  ],
+  "15 filtres": [
+   23968,
+   90400
+  ],
+  "35 filtres": [
+   52153,
+   209600
+  ],
+  "19 arbres (en option, plan à 12 rues)": [
+   38000,
+   133000
+  ]
+ }
+}

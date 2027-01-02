@@ -1,0 +1,4 @@
+actif;rue;noeud_a;noeud_b;action;ancienne_valeur;valeur;vitesse;source;date;remarque
+1;Quai Adrien Agnés;;;type_voie;tertiary;secondary;35;Systra, éléments de diagnostic technique, plan de circulation d'Aubervilliers, p. 9 et 10 : volume et taux d'occupation lus sur la carte, soit environ 900 à 1 260 véhicules par heure et par sens;2026-12-27;OpenStreetMap classe le quai « tertiary », ce que le modèle traduit par 600 véhicules par heure. Même catégorie que le quai Lucien Lefranc, qui le prolonge.
+1;Rue du Landy;256242199;256242213;double_sens;;2;;https://www.openstreetmap.org/way/23652155/history;2026-12-25;Entre la rue du Port et la rue Heurtault. Double sens rétabli à la fin des travaux, vérifié le 22/12/2026 selon OpenStreetMap. valeur : nombre de voies, deux sens réunis.
+1;Rue du Landy;256242213;13572483216;double_sens;;2;;https://www.openstreetmap.org/way/23652155/history;2026-12-25;Même tronçon, suite.

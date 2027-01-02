@@ -1,0 +1,27 @@
+{
+ "note": "Règles de l'onglet « Végétaliser » (v95). Modifier une valeur ici, puis relancer sources/construire.sh. Unités : mètres, sauf mention contraire.",
+ "voie_gardee": {"valeurs": [3, 3.5, 4], "defaut": 3.5, "sources": [
+  {"texte": "3 m : largeur minimale d'une voie engins de secours, stationnement exclu", "titre": "SDIS de la Marne, fiche technique voie engins", "url": "https://www.marne.gouv.fr/index.php/contenu/telechargement/39990/296176/file/Avis%20d%C3%A9favorable%20SDIS%20Annexe%20Fiche%20technique%2020%20-%20Voie%20engins.pdf"},
+  {"texte": "3,5 à 4,5 m : en zone 30 et sous 1 000 voitures par jour, un double sens cyclable passe sans marquage séparatif. 4 m si un bus passe", "titre": "Ville de Paris, guide des aménagements cyclables, partie 2, avec le tableau du Cerema", "url": "https://cdn.paris.fr/paris/2024/09/30/guide-amenagements-cyclables-partie-2-dsc-juin-2023-5TMK.pdf"}]},
+ "file_stationnement": 2,
+ "file_note": "Largeur d'une file de stationnement le long du trottoir : 2 m recommandés, guide de la Ville de Paris ci-dessus.",
+ "place_longueur": 5,
+ "gain_mini": 4,
+ "gain_mini_note": "Choix : une file n'est remplacée que si elle fait gagner au moins un arbre pour 4 places. Une place compte 5 m de long, hypothèse courante.",
+ "carrefour": 10,
+ "carrefour_note": "Hypothèse : rien n'est planté à moins de 10 m d'un bout de tronçon, pour la visibilité et les passages piétons.",
+ "bande_mini": 1.5,
+ "limite_propriete": 2,
+ "marge_lecture": {"nette": 0.5, "incertaine": 1},
+ "ecart_constate": 8,
+ "ecart_constate_note": "Écart médian entre arbres d'alignement à Aubervilliers : 7,7 m, la moitié entre 5,8 et 10,8 m (1 735 arbres, fichier de Plaine Commune du 27 mai 2026, calcul de sources/vegetal/ecart_arbres.py).",
+ "pluie_mm_an": 634,
+ "pluie_source": {"titre": "Normale 1991-2020 de Paris-Montsouris, Météo-France, citée par Wikipédia", "url": "https://en.wikipedia.org/wiki/Climate_of_Paris"},
+ "arbres": [
+  {"id": "petit", "nom": "petit", "facade": 4, "bande": 1.5, "ecart": 5, "houppier": 4},
+  {"id": "moyen", "nom": "moyen", "facade": 5, "bande": 2, "ecart": 8, "houppier": 7},
+  {"id": "grand", "nom": "grand", "facade": 6, "bande": 3, "ecart": 10, "houppier": 8}],
+ "arbres_sources": [
+  {"texte": "4 à 6 m entre le tronc et la façade selon la taille adulte, 2 m de la limite de propriété, ouverture d'au moins 1,5 m de large, 12 m³ de terre par arbre", "titre": "Plaine Commune, Plan Arbre 2030, annexe 3", "url": "https://plainecommune.fr/fileadmin/user_upload/Portail_Plaine_Commune/2_Projets/Plan_Arbre/Plan_Arbre_2030.pdf"},
+  {"texte": "Écart entre arbres de 5, 8 ou 10 m, entourage de 1,5, 2 ou 3 m, houppier de 2 à 6 m, 6 à 8 m ou plus de 8 m", "titre": "Ville de Montpellier, distances de plantation selon l'espace aérien", "url": "https://montpellier.fr/sites/default/files/2024-12/Distances-de-plantation-suivant-l-espace-aerien.pdf"}]
+}
