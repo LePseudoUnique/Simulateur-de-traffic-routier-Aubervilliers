@@ -1,0 +1,35 @@
+
+/* coût des aménagements (v106) */
+.cot { max-width: 760px; padding: 16px 18px 12px; border-radius: 12px; background: var(--soft); }
+.cot p { margin: 0 0 6px; }
+.cog b { font-size: clamp(28px, 4.4vw, 42px); font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; display: block; }
+.coav { max-width: 760px; margin: 12px 0; padding: 12px 16px; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--mid); }
+.coav ul { margin: 6px 0 0; }
+.coc { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; max-width: 760px; margin: 14px 0; }
+.coc section { padding: 12px 16px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); border-top: 5px solid var(--c); }
+.coc .oui { --c: var(--ok); --s: '✓'; }
+.coc .non { --c: var(--ko); --s: '✕'; }
+.coc h3 { margin: 0 0 8px; }
+#pane .coc ul { list-style: none; margin: 0; padding: 0; }
+#pane .coc li { position: relative; margin: 0 0 8px; padding-left: 26px; }
+.coc li::before { content: var(--s) / ''; position: absolute; left: 0; font-weight: 800; color: var(--c); }
+#pane .cod { list-style: none; margin: 10px 0; padding: 0; max-width: 760px; }
+#pane .cod li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: baseline; margin: 0 0 16px; }
+.cod b { font-variant-numeric: tabular-nums; text-align: end; }
+.cob, .cod small { grid-column: 1 / -1; }
+.cod small { font-size: 14px; color: var(--mute); }
+.cob { position: relative; height: 14px; border-radius: 7px; background: var(--soft); overflow: hidden; }
+.cob i { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--link); }
+.cod .rep .cob i { background: var(--mute); }
+.cod .arb .cob i { background: var(--vert); }
+#pane .cofi { list-style: none; margin: 10px 0; padding: 0; max-width: 760px; }
+#pane .cofi li { display: flex; gap: 14px; margin: 0 0 12px; }
+.cop { display: flex; gap: 4px; padding-top: 5px; flex: none; }
+.cop i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--mute); }
+.cop .on { background: var(--ink); box-shadow: none; }
+.col { max-width: 760px; }
+#pane .cod a, #pane .src a { color: var(--link); }
+@media (max-width: 640px) {
+  #pane .cod li { grid-template-columns: 1fr; }
+  .cod b { text-align: start; }
+}

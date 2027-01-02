@@ -1,0 +1,39 @@
+﻿variante;type;rue;troncons;sens_inverse
+12 rues;sens unique;Allée Jane Evrard / Rue Rosa Bonheur;1;non
+12 rues;sens unique;Cours du Fort;1;non
+12 rues;sens unique;Rue Alfred Jarry;6;non
+12 rues;sens unique;Rue Anna Coleman Ladd;2;non
+12 rues;sens unique;Rue Auvry;1;oui
+12 rues;sens unique;Rue Colette;1;non
+12 rues;sens unique;Rue Gaétan Lamy;3;oui
+12 rues;sens unique;Rue Henri Barbusse;2;oui
+12 rues;sens unique;Rue Hémet;1;oui
+12 rues;sens unique;Rue Lécuyer;2;oui
+12 rues;sens unique;Rue des Quatre Chemins;1;oui
+12 rues;sens unique;Rue des Écoles;3;oui
+12 rues et la boucle André Karman;sens unique;Allée Jane Evrard / Rue Rosa Bonheur;1;non
+12 rues et la boucle André Karman;sens unique;Cours du Fort;1;non
+12 rues et la boucle André Karman;sens unique;Rue Alfred Jarry;6;non
+12 rues et la boucle André Karman;sens unique;Rue Anna Coleman Ladd;2;non
+12 rues et la boucle André Karman;sens unique;Rue Auvry;1;oui
+12 rues et la boucle André Karman;sens unique;Rue Colette;1;non
+12 rues et la boucle André Karman;sens unique;Rue Gaétan Lamy;3;oui
+12 rues et la boucle André Karman;sens unique;Rue Henri Barbusse;2;oui
+12 rues et la boucle André Karman;sens unique;Rue Hémet;1;oui
+12 rues et la boucle André Karman;sens unique;Rue Lécuyer;2;oui
+12 rues et la boucle André Karman;sens unique;Rue des Quatre Chemins;1;oui
+12 rues et la boucle André Karman;sens unique;Rue des Écoles;3;oui
+12 rues et la boucle André Karman;tourner obligatoire;Rue André Karman / Rue des Écoles;1;
+13 rues, sans rue de déviation;sens unique;Allée Jane Evrard / Rue Rosa Bonheur;1;non
+13 rues, sans rue de déviation;sens unique;Cours du Fort;1;non
+13 rues, sans rue de déviation;sens unique;Rue Alexandre Dumas;1;non
+13 rues, sans rue de déviation;sens unique;Rue Alfred Jarry;6;non
+13 rues, sans rue de déviation;sens unique;Rue Anna Coleman Ladd;2;non
+13 rues, sans rue de déviation;sens unique;Rue Auvry;2;oui
+13 rues, sans rue de déviation;sens unique;Rue Colette;1;non
+13 rues, sans rue de déviation;sens unique;Rue Hémet;2;oui
+13 rues, sans rue de déviation;sens unique;Rue Lécuyer;2;oui
+13 rues, sans rue de déviation;sens unique;Rue de la Courneuve;3;oui
+13 rues, sans rue de déviation;sens unique;Rue des Écoles;3;oui
+13 rues, sans rue de déviation;sens unique;Rue du Buisson;1;oui
+13 rues, sans rue de déviation;sens unique;Rue du Long Sentier;1;oui
