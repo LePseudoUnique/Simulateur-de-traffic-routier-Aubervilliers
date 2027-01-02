@@ -1,0 +1,149 @@
+{
+ "note": "v73 : chaque tronçon ferme le sens u -> v. inverse : la rue était déjà à sens unique, elle passe de v vers u.",
+ "troncons": [
+  {
+   "u": 10738186085,
+   "v": 10738186077,
+   "rue": "Allée Jane Evrard / Rue Rosa Bonheur",
+   "inverse": false
+  },
+  {
+   "u": 10738186075,
+   "v": 10738186082,
+   "rue": "Cours du Fort",
+   "inverse": false
+  },
+  {
+   "u": 485598748,
+   "v": 6399996903,
+   "rue": "Rue Alfred Jarry",
+   "inverse": false
+  },
+  {
+   "u": 6399996903,
+   "v": 599914851,
+   "rue": "Rue Alfred Jarry",
+   "inverse": false
+  },
+  {
+   "u": 599914851,
+   "v": 485598745,
+   "rue": "Rue Alfred Jarry",
+   "inverse": false
+  },
+  {
+   "u": 485598745,
+   "v": 255691254,
+   "rue": "Rue Alfred Jarry",
+   "inverse": false
+  },
+  {
+   "u": 255691254,
+   "v": 255691223,
+   "rue": "Rue Alfred Jarry",
+   "inverse": false
+  },
+  {
+   "u": 255691223,
+   "v": 255691225,
+   "rue": "Rue Alfred Jarry",
+   "inverse": false
+  },
+  {
+   "u": 10738186083,
+   "v": 10738186079,
+   "rue": "Rue Anna Coleman Ladd",
+   "inverse": false
+  },
+  {
+   "u": 10738186083,
+   "v": 10738186082,
+   "rue": "Rue Anna Coleman Ladd",
+   "inverse": false
+  },
+  {
+   "u": 988600446,
+   "v": 256325802,
+   "rue": "Rue Auvry",
+   "inverse": true
+  },
+  {
+   "u": 10738186078,
+   "v": 10738186077,
+   "rue": "Rue Colette",
+   "inverse": false
+  },
+  {
+   "u": 1908583277,
+   "v": 1908583310,
+   "rue": "Rue Gaétan Lamy",
+   "inverse": true
+  },
+  {
+   "u": 5376822298,
+   "v": 1908583262,
+   "rue": "Rue Gaétan Lamy",
+   "inverse": true
+  },
+  {
+   "u": 1908583282,
+   "v": 5376822298,
+   "rue": "Rue Gaétan Lamy",
+   "inverse": true
+  },
+  {
+   "u": 348221693,
+   "v": 256325469,
+   "rue": "Rue Henri Barbusse",
+   "inverse": true
+  },
+  {
+   "u": 256325469,
+   "v": 346735210,
+   "rue": "Rue Henri Barbusse",
+   "inverse": true
+  },
+  {
+   "u": 256242712,
+   "v": 348206767,
+   "rue": "Rue Hémet",
+   "inverse": true
+  },
+  {
+   "u": 255094434,
+   "v": 255094446,
+   "rue": "Rue Lécuyer",
+   "inverse": true
+  },
+  {
+   "u": 255094446,
+   "v": 255094444,
+   "rue": "Rue Lécuyer",
+   "inverse": true
+  },
+  {
+   "u": 3450444044,
+   "v": 256325803,
+   "rue": "Rue des Quatre Chemins",
+   "inverse": true
+  },
+  {
+   "u": 7832082295,
+   "v": 256325225,
+   "rue": "Rue des Écoles",
+   "inverse": true
+  },
+  {
+   "u": 256325225,
+   "v": 256325469,
+   "rue": "Rue des Écoles",
+   "inverse": true
+  },
+  {
+   "u": 256325469,
+   "v": 256325468,
+   "rue": "Rue des Écoles",
+   "inverse": true
+  }
+ ]
+}

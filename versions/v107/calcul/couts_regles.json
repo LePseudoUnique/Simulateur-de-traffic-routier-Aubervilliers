@@ -1,0 +1,28 @@
+{
+ "note": "Coût des aménagements (v106). Les prix sont dans couts_prix.csv. Ici : ce que l'on compte pour chaque aménagement. Les quantités sont des hypothèses. Modifier, puis relancer sources/construire.sh.",
+ "date": "2027-01-01",
+ "elements": {
+  "sens": {"nom": "Sens unique créé ou inversé", "un": "rue", "des": "rues", "bas": {"panneau_pose_mat": 4, "picto_velo": 2}, "haut": {"panneau_pose_mat": 8, "picto_velo": 6, "fleche_velo": 6}, "contenu": "4 à 8 panneaux avec leur mât, 2 à 6 vélos peints au sol"},
+  "double": {"nom": "Rue remise à double sens", "un": "rue", "des": "rues", "bas": {"panneau_pose_mat": 4, "picto_velo": 2}, "haut": {"panneau_pose_mat": 8, "picto_velo": 6, "fleche_velo": 6}, "contenu": "Compté comme un changement de sens"},
+  "filtre": {"nom": "Filtre fixe", "un": "filtre", "des": "filtres", "bas": {"potelet_fixe": 3, "panneau_pose_mat": 4}, "haut": {"jardiniere": 5, "panneau_pose_mat": 6}, "contenu": "3 potelets et 4 panneaux, ou 5 jardinières et 6 panneaux"},
+  "filtre_bus": {"nom": "Filtre sur une ligne de bus", "un": "filtre", "des": "filtres", "bas": {"borne_auto_achat": 1, "borne_auto_genie_civil": 1, "panneau_pose_mat": 4}, "haut": {"borne_auto_achat": 1, "borne_auto_genie_civil": 1, "panneau_pose_mat": 6}, "contenu": "Une borne qui s'abaisse, ses travaux de sol, 4 à 6 panneaux. C'est un minimum : branchement et lecteur de badge non trouvés"},
+  "lent": {"nom": "Rue à 20 km/h", "un": "rue", "des": "rues", "bas": {"panneau_pose_mat": 2}, "haut": {"panneau_pose_mat": 4, "marquage_entree": 2}, "contenu": "2 à 4 panneaux, et 2 marquages au sol au plus"}
+ },
+ "arbre": {"bas": "arbre_rue_paris", "haut": "arbre_rue"},
+ "reperes": {"rue": "rue_zone30_quesnoy", "chantier": "rd20_landy"},
+ "compris": ["Les panneaux, avec leur mât et la pose", "Les vélos et les flèches peints au sol", "Les potelets ou les jardinières des filtres", "Une borne simple là où passe un bus"],
+ "exclus": [["Les études et la concertation", "Montreuil a payé 97 164 € TTC en 2023 pour étudier la circulation de toute la ville."], ["Les travaux de chaussée et de trottoir", "C'est ce qui coûte le plus cher quand il faut refaire la rue."], ["Les feux et l'éclairage", "À vérifier carrefour par carrefour."], ["L'entretien et les remplacements", "Panneaux abîmés, bornes en panne, arrosage."], ["Les imprévus", "Réseaux enterrés, hausse des prix, retards."]],
+ "fiabilite": [
+  ["Le prix d'un panneau ou d'un potelet", 3, "Le guide national et un tarif public de 2026 se recoupent."],
+  ["Le prix d'un arbre", 2, "Deux sources proches, mais le sous-sol peut tout changer."],
+  ["Le nombre de panneaux par rue", 1, "C'est notre hypothèse. Un technicien de voirie doit la vérifier sur place."],
+  ["Le prix d'une borne pour les bus", 1, "Sol et achat seulement. Aucun prix complet trouvé."]
+ ],
+ "limites": [
+  ["Le bas est sans doute trop optimiste.", "Il suppose très peu de panneaux, et un seul changement par rue."],
+  ["Ce ne sont pas les prix d'Aubervilliers.", "Ceux payés par la Ville ou Plaine Commune n'ont pas été trouvés. Ils rendraient ces montants bien plus sûrs."],
+  ["La TVA n'est pas toujours précisée.", "Le total peut bouger de 20 %."],
+  ["Les prix datent de 2020 à 2026.", "Ils ne sont pas corrigés de la hausse des prix."],
+  ["Les effets sur les habitants ne sont pas comptés en euros.", "Temps perdu ou gagné, bruit et accidents sont à regarder à part."]
+ ]
+}
