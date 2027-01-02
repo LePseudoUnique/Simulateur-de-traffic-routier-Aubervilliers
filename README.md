@@ -2,7 +2,7 @@
 
 Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circulation : sens uniques, filtres, fermetures, travaux. Les chiffres sont des ordres de grandeur issus d'un modèle.
 
-`index.html` ouvre la dernière version, la **v103**. Ce qu'elle change et ses limites : [notes de la v103](versions/v103/LISEZMOI.md).
+`index.html` ouvre la dernière version, la **v104**. Ce qu'elle change et ses limites : [notes de la v104](versions/v104/LISEZMOI.md).
 
 ## Où trouver quoi
 
@@ -15,14 +15,14 @@ Outil réalisé par Léo Hardi-Bost. Il estime l'effet d'un changement de circul
 
 ## Sources et méthodes
 
-- **Toutes les sources** : [registre des sources](versions/v103/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
-- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v103](versions/v103).
-- **Fiabilité** : [audit de la v92](versions/v103/audit_v92.md), [rapport de validation et de robustesse](versions/v103/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v103/hypotheses_et_limites.md), [données manquantes](versions/v103/donnees_manquantes.md).
-- **Influence de chaque source** : [méthode et résultats](versions/v103/methode_influence_sources.md), [tous les chiffres](versions/v103/influence_sources.csv).
-- **Place à végétaliser** : [méthode, sources et limites](versions/v103/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v103/calcul/largeurs_rues.csv), [règles de plantation](versions/v103/calcul/regles_plantation.json).
-- **CO2 absorbé par des arbres** : [méthode, sources et limites](versions/v103/methode_co2_arbres.md), [valeurs du calcul](versions/v103/calcul/carbone_arbres.json).
-- **Bus animés en direct** : [méthode, contrôles et limites](versions/v103/methode_bus_animes.md), [installer le relais](versions/v103/relais/INSTALLATION.md).
-- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v103/calcul/audit_qualite_donnees.txt).
+- **Toutes les sources** : [registre des sources](versions/v104/calcul/registre_sources_transparence.csv), une ligne par donnée ou hypothèse.
+- **Méthodologie du calcul** : [methodologie_calculs.txt](versions/v83/calcul/methodologie_calculs.txt), et les fichiers `methode_*.md` de [la v104](versions/v104).
+- **Fiabilité** : [audit de la v92](versions/v104/audit_v92.md), [rapport de validation et de robustesse](versions/v104/rapport_validation_et_robustesse.md), [hypothèses et limites](versions/v104/hypotheses_et_limites.md), [données manquantes](versions/v104/donnees_manquantes.md).
+- **Influence de chaque source** : [méthode et résultats](versions/v104/methode_influence_sources.md), [tous les chiffres](versions/v104/influence_sources.csv).
+- **Place à végétaliser** : [méthode, sources et limites](versions/v104/methode_vegetalisation.md), [largeurs lues sur la photo](versions/v104/calcul/largeurs_rues.csv), [règles de plantation](versions/v104/calcul/regles_plantation.json).
+- **CO2 absorbé par des arbres** : [méthode, sources et limites](versions/v104/methode_co2_arbres.md), [valeurs du calcul](versions/v104/calcul/carbone_arbres.json).
+- **Bus animés en direct** : [méthode, contrôles et limites](versions/v104/methode_bus_animes.md), [installer le relais](versions/v104/relais/INSTALLATION.md).
+- **Contrôle des données** : [audit_qualite_donnees.txt](versions/v104/calcul/audit_qualite_donnees.txt).
 
 Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs d'OpenStreetMap, licence ODbL), d'Île-de-France Mobilités, de la Base Adresse Nationale, de la base des accidents BAAC, du Département de la Seine-Saint-Denis, de la DRIEAT et de la Ville de Paris. Chaque donnée garde la licence de sa source. Les horaires et tracés de bus (`sources/bus/bus_animes.json`) contiennent des informations de « Réseaux urbains et interurbains d'Île-de-France Mobilités », sous Licence Mobilités.
 
@@ -30,6 +30,7 @@ Les données viennent surtout de l'Insee, d'OpenStreetMap (© les contributeurs 
 
 | Version | Page | Notes |
 |---|---|---|
+| v104 | [simulateur_v104.html](versions/v104/simulateur_v104.html) | [notes](versions/v104/LISEZMOI.md) |
 | v103 | [simulateur_v103.html](versions/v103/simulateur_v103.html) | [notes](versions/v103/LISEZMOI.md) |
 | v102 | [simulateur_v102.html](versions/v102/simulateur_v102.html) | [notes](versions/v102/LISEZMOI.md) |
 | v101 | [simulateur_v101.html](versions/v101/simulateur_v101.html) | [notes](versions/v101/LISEZMOI.md) |
@@ -95,6 +96,7 @@ Les pages s'ouvrent dans un navigateur, après téléchargement. La v88, un essa
 | [maquette_filtres_remis_en_question](recherches/maquette_filtres_remis_en_question) | Maquette avant la v85 : filtres remis en question |
 | [maquette_liste_de_rues](recherches/maquette_liste_de_rues) | Maquette avant la v85 : liste de rues |
 | [maquette_detail_v96](recherches/maquette_detail_v96) | Captures de travail de la v96 : détails, résumé, volets à masquer |
+| [maquette_etapes_bandeau](recherches/maquette_etapes_bandeau) | Maquettes avant la v104 : bandeau en deux parties |
 | [maquette_niveaux_de_changement](recherches/maquette_niveaux_de_changement) | Maquette avant la v85 : niveaux de changement |
 | [maquette_reponse_ville](recherches/maquette_reponse_ville) | Maquette avant la v85 : réponse pour toute la ville |
 | [notes](recherches/notes) | Liste des fonctions prévues et leur état |

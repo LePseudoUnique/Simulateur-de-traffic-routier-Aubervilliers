@@ -1,0 +1,42 @@
+4 att "1\nVotre scénario\nce que vous décidez\nVille et heure\nHeure de pointe, avec les travaux\nProjets\nAucun\nVos changements de rues\nAucun\n2\nCe que l'outil suggère\nrepensé à chaque calcul, pour votre scénario\nNiveau de changement\nLéger (+1,5 % de trajet au plus)\nRues suggérées\n12 rues à repenser\nRepenser les rues\nVotre scénario a changé"
+258 ok "1\nVotre scénario\nce que vous décidez\nVille et heure\nHeure de pointe, avec les travaux\nProjets\nAucun\nVos changements de rues\nAucun\n2\nCe que l'outil suggère\nrepensé à chaque calcul, pour votre scénario\nNiveau de changement\nLéger (+1,5 % de trajet au plus)\nRues suggérées\n6 rues repensées : 7 changements\nRepenser les rues\nL'outil cherche mieux"
+Suggérées par l'outil (6)
+
+L'outil a repensé cette liste pour votre scénario : 1 sens changé, 6 rues retirées. Retirées : Rue des Quatre Chemins, Rue Alfred Jarry, Rue Anna Coleman Ladd, Rue Colette, Allée Jane Evrard / Rue Rosa Bonheur, Rue Gaétan Lamy.
+
+Gardez celles qui vous vont : elles passent dans votre scénario et l'outil n'y touche plus. Les autres peuvent changer au prochain calcul.
+
+Rue des Écoles
+Sens unique vers l'ouest
+Garder
+Inverser
+Retirer
+Rue Hémet
+Sens unique vers le sud
+Garder
+Inverser
+Retirer
+Rue Henri Barbusse
+Sens unique vers le sud
+Garder
+Inverser
+Retirer
+Rue Lécuyer
+Sens unique vers le sud
+Garder
+Retirer
+Rue Auvry
+Sens unique vers l'est
+Garder
+Inverser
+Retirer
+Cours du FortSens changé
+Sens unique vers l'est
+Garder
+Inverser
+Retirer
+Tout garder
+Exporter en CSV
+Tout retirer
+Repenser les rues
+FIN
